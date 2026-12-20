@@ -336,9 +336,19 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       <p><span class="pill" id="vaultCount" role="status"></span></p>
       <div id="vaultList" aria-live="polite"></div>
       <div id="ocrPanel" class="hidden">
-        <h3 data-i18n="ocrTitle">辨認圖片文字（OCR，可選）</h3>
+        <h3 data-i18n="ocrTitle">辨認文字（OCR，可選）</h3>
         <p class="small"><strong id="ocrFileName"></strong></p>
         <p class="small muted" id="ocrHint"></p>
+        <div id="pdfOcrControls" class="hidden">
+          <div class="btnrow"><button class="btn secondary" id="pdfLoadBtn" data-i18n="pdfLoadBtn">讀取 PDF 頁數</button></div>
+          <p class="small" id="pdfPageInfo" role="status"></p>
+          <div class="grid">
+            <div><label for="pdfFrom" data-i18n="pdfFrom">由第幾頁</label><input type="number" class="field" id="pdfFrom" min="1" value="1"></div>
+            <div><label for="pdfTo" data-i18n="pdfTo">至第幾頁</label><input type="number" class="field" id="pdfTo" min="1" value="1"></div>
+          </div>
+          <label for="pdfPassword"><span data-i18n="pdfPassword">PDF 開啟密碼（如有）</span><span class="hint" data-i18n="pdfPasswordHint">只會喺呢部裝置用嚟開啟呢份 PDF，唔儲存、唔上傳。程式唔會破解密碼；唔知密碼就請先喺其他程式解密</span></label>
+          <input type="password" class="field" id="pdfPassword" autocomplete="off">
+        </div>
         <label for="ocrLang" data-i18n="ocrLang">辨認語言</label>
         <select class="field" id="ocrLang">
           <option value="chi_tra+eng" data-i18n="ocrLangTc">繁體中文＋英文</option>
@@ -428,7 +438,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
     </div>
     <div class="card">
       <h2 data-i18n="aboutTitle">關於</h2>
-      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.5.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
+      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.6.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
       <p class="small muted" data-i18n="disclaimer">呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。</p>
       <p class="small"><a href="https://sense.edb.gov.hk/tc/integrated-education/commonforms.html" target="_blank" rel="noopener" data-i18n="edbLink">教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）</a></p>
     </div>

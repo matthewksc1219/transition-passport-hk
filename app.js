@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.6.0";
 const STORE_KEY = "transitionPassportHK.v1";
 
 const I18N = {
@@ -54,7 +54,7 @@ contrast:"高對比", reduceMotion:"減少動畫", wipe:"清除呢部裝置所�
 wipeConfirm:"確定清除呢部裝置上面所有檔案，連本機文件庫嘅檔案？呢個動作冇得還原（已匯出嘅備份唔受影響）。",
 wiped:"已清除，可以重新開始",
 aboutTitle:"關於",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.5.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.6.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
 disclaimer:"呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。",
 edbLink:"教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）",
 footer:"免費 · 冇廣告 · MIT 開源 · 只存你部裝置",
@@ -170,7 +170,7 @@ vaultImportFail:"匯入唔到文件庫包：密碼唔啱、檔案損壞或者格
 vaultImportTooBig:"文件庫包太大（匯入上限總共 50 MB、每個檔案 10 MB），未匯入。",
 backupVaultNote:"留意：呢度嘅 JSON 備份只包文字檔案同清單，唔包本機文件庫嘅檔案本體。文件庫要另外用上面嘅加密匯出包備份。",
 docInVault:"已存文件庫",
-ocrBtn:"辨認文字（OCR）", ocrTitle:"辨認圖片文字（OCR，可選）",
+ocrBtn:"辨認文字（OCR）", ocrTitle:"辨認文字（OCR，可選）",
 ocrHint:"撳「開始辨認」先會下載辨認引擎同語言數據（第一次約 {size} MB，需要網絡；之後瀏覽器會快取語言數據）。影像全程喺呢部裝置辨認，唔會上傳。引擎係開源 Tesseract.js（Apache-2.0），經 jsDelivr 下載。",
 ocrLang:"辨認語言", ocrLangTc:"繁體中文＋英文", ocrLangSc:"簡體中文＋英文", ocrLangEn:"英文",
 ocrStart:"開始辨認", ocrCancel:"取消辨認", ocrClose:"收起",
@@ -183,10 +183,22 @@ ocrReviewHint:"OCR 可能認錯字，尤其手寫、歪斜或者細字。請逐�
 ocrSaveNote:"存去文件備註", ocrSaveIndex:"存做搜尋文字", ocrCopyText:"複製文字",
 ocrSavedNote:"已存去文件備註，全檔案搜尋搵得到。", ocrSavedIndex:"已存做搜尋文字，全檔案搜尋搵得到。",
 ocrNoLinkedDoc:"呢個檔案未連結文件清單，未有備註可存。可以先存做搜尋文字，或者複製文字。",
-ocrPdfNote:"PDF 未支援 OCR：請先將嗰頁轉做圖片（PNG／JPG）加入文件庫，再辨認。",
+ocrPdfNote:"PDF 可以辨認：撳「辨認文字」揀頁數，有文字層嘅頁直接抽文字，掃描頁先做 OCR。",
 ocrEmpty:"辨認唔到文字。可以試吓影清楚啲、光線足啲，或者自己打字記錄。",
 ocrPlainWarn:"呢個檔案係加密存入嘅。儲存 OCR 文字會以明文存喺呢部裝置（唔再受檔案密碼保護）。確定要儲存？",
 ocrHasText:"已存 OCR 搜尋文字", ocrNoteTag:"OCR 備註",
+pdfOcrHint:"撳「讀取 PDF 頁數」先會下載 PDF 閱讀引擎 PDF.js（第一次約 1.7 MB，需要網絡；開源 Apache-2.0，經 jsDelivr 下載並核實檔案指紋）。PDF 全程喺呢部裝置處理，唔會上傳。有文字層嘅頁直接抽文字（快又準，唔使下載 OCR 引擎）；掃描頁先下載 OCR 引擎同語言數據（第一次約 {size} MB）。",
+pdfLoadBtn:"讀取 PDF 頁數", pdfLoading:"讀取緊 PDF…",
+pdfPages:"呢份 PDF 共 {total} 頁。揀要處理嘅頁數，一次最多 10 頁。",
+pdfFrom:"由第幾頁", pdfTo:"至第幾頁", pdfRangeBad:"頁數範圍唔啱：請揀 1 至 {total} 頁之間、一次最多 10 頁。",
+pdfPassword:"PDF 開啟密碼（如有）", pdfPasswordHint:"只會喺呢部裝置用嚟開啟呢份 PDF，唔儲存、唔上傳。程式唔會破解密碼；唔知密碼就請先喺其他程式解密",
+pdfPasswordNeeded:"呢份 PDF 有開啟密碼。請喺上面輸入你自己嘅密碼，再撳「讀取 PDF 頁數」。程式唔會破解密碼。",
+pdfPasswordWrong:"PDF 密碼唔啱，開唔到。請核對後再試，或者先喺其他程式解密。",
+pdfCorrupt:"呢份 PDF 開唔到：檔案可能損壞或者唔係完整 PDF。檔案冇被改動，可以自己打字記錄。",
+pdfPageProgress:"處理緊第 {page}／{total} 頁…",
+pdfSourceText:"文字層抽取", pdfSourceOcr:"OCR 辨認", pdfPageFail:"呢頁處理唔到（已跳過，其他頁照常）",
+pdfPageHeading:"第 {page} 頁 · {source}",
+pdfDonePartial:"處理完成，有 {failed} 頁處理唔到已標示。請逐字核對先至儲存或者使用。",
 agenda:["孩子近況同強項（家長分享）","新學校支援安排（SENCO／班主任）","溝通同感官需要點配合","轉交文件同同意書進度","跟進事項同下次聯絡時間"],
 questions:["邊位係主要聯絡人（SENCO／班主任）？","有冇學生支援摘要／個別學習計劃？幾時檢討？","測驗考試有冇特別安排？點申請？","孩子唔舒服或者情緒唔好時，學校會點做、點聯絡家長？","家長可以用咩方式同學校保持聯絡？"],
 checkPrimary:["更新交接一頁紙（強項、溝通、感官、策略）","同幼稚園老師傾轉交資料同意書","準備評估／治療報告副本清單","參觀小學，影相俾孩子預習環境","同小學 SENCO／班主任約見面","練習新返學路線同校車安排","準備安慰物／耳機等安心用品","開學後兩星期跟進孩子適應"],
@@ -244,7 +256,7 @@ contrast:"高对比", reduceMotion:"减少动画", wipe:"清除这部装置所�
 wipeConfirm:"确定清除这部装置上所有档案，连本机文件库的文件？这个动作不能还原（已汇出的备份不受影响）。",
 wiped:"已清除，可以重新开始",
 aboutTitle:"关于",
-aboutText:"SEN转衔护照 Transition Passport HK v1.5.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
+aboutText:"SEN转衔护照 Transition Passport HK v1.6.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
 disclaimer:"这个工具帮家长整理自己的纪录，不取代学校的学生支援摘要、个别学习计划（IEP）或者专业评估。医疗和紧急安排请跟医生／学校指引。",
 edbLink:"教育局融合教育常用表格（学生支援摘要、IEP、转交资料同意书）",
 footer:"免费 · 没有广告 · MIT 开源 · 只存你部装置",
@@ -360,7 +372,7 @@ vaultImportFail:"汇入不到文件库包：密码不对、文件损坏或者格
 vaultImportTooBig:"文件库包太大（汇入上限总共 50 MB、每个文件 10 MB），未汇入。",
 backupVaultNote:"留意：这里的 JSON 备份只包文字档案和清单，不包本机文件库的文件本体。文件库要另外用上面的加密汇出包备份。",
 docInVault:"已存文件库",
-ocrBtn:"辨认文字（OCR）", ocrTitle:"辨认图片文字（OCR，可选）",
+ocrBtn:"辨认文字（OCR）", ocrTitle:"辨认文字（OCR，可选）",
 ocrHint:"按「开始辨认」才会下载辨认引擎和语言数据（第一次约 {size} MB，需要网络；之后浏览器会快取语言数据）。影像全程在这部装置辨认，不会上传。引擎是开源 Tesseract.js（Apache-2.0），经 jsDelivr 下载。",
 ocrLang:"辨认语言", ocrLangTc:"繁体中文＋英文", ocrLangSc:"简体中文＋英文", ocrLangEn:"英文",
 ocrStart:"开始辨认", ocrCancel:"取消辨认", ocrClose:"收起",
@@ -373,10 +385,22 @@ ocrReviewHint:"OCR 可能认错字，尤其手写、歪斜或者细字。请逐�
 ocrSaveNote:"存去文件备注", ocrSaveIndex:"存做搜寻文字", ocrCopyText:"复制文字",
 ocrSavedNote:"已存去文件备注，全档案搜寻找得到。", ocrSavedIndex:"已存做搜寻文字，全档案搜寻找得到。",
 ocrNoLinkedDoc:"这个文件未连结文件清单，未有备注可存。可以先存做搜寻文字，或者复制文字。",
-ocrPdfNote:"PDF 未支援 OCR：请先将那页转做图片（PNG／JPG）加入文件库，再辨认。",
+ocrPdfNote:"PDF 可以辨认：按「辨认文字」选页数，有文字层的页直接抽文字，扫描页才做 OCR。",
 ocrEmpty:"辨认不到文字。可以试试拍清楚一点、光线足一点，或者自己打字记录。",
 ocrPlainWarn:"这个文件是加密存入的。储存 OCR 文字会以明文存在这部装置（不再受文件密码保护）。确定要储存？",
 ocrHasText:"已存 OCR 搜寻文字", ocrNoteTag:"OCR 备注",
+pdfOcrHint:"按「读取 PDF 页数」才会下载 PDF 阅读引擎 PDF.js（第一次约 1.7 MB，需要网络；开源 Apache-2.0，经 jsDelivr 下载并核实文件指纹）。PDF 全程在这部装置处理，不会上传。有文字层的页直接抽文字（快又准，不用下载 OCR 引擎）；扫描页才下载 OCR 引擎和语言数据（第一次约 {size} MB）。",
+pdfLoadBtn:"读取 PDF 页数", pdfLoading:"读取中 PDF…",
+pdfPages:"这份 PDF 共 {total} 页。选要处理的页数，一次最多 10 页。",
+pdfFrom:"由第几页", pdfTo:"至第几页", pdfRangeBad:"页数范围不对：请选 1 至 {total} 页之间、一次最多 10 页。",
+pdfPassword:"PDF 开启密码（如有）", pdfPasswordHint:"只会在这部装置用来开启这份 PDF，不储存、不上传。程式不会破解密码；不知道密码就请先在其他程式解密",
+pdfPasswordNeeded:"这份 PDF 有开启密码。请在上面输入你自己的密码，再按「读取 PDF 页数」。程式不会破解密码。",
+pdfPasswordWrong:"PDF 密码不对，打不开。请核对后再试，或者先在其他程式解密。",
+pdfCorrupt:"这份 PDF 打不开：文件可能损坏或者不是完整 PDF。文件没有被改动，可以自己打字记录。",
+pdfPageProgress:"处理中第 {page}／{total} 页…",
+pdfSourceText:"文字层抽取", pdfSourceOcr:"OCR 辨认", pdfPageFail:"这页处理不到（已跳过，其他页照常）",
+pdfPageHeading:"第 {page} 页 · {source}",
+pdfDonePartial:"处理完成，有 {failed} 页处理不到已标示。请逐字核对才储存或者使用。",
 agenda:["孩子近况和强项（家长分享）","新学校支援安排（SENCO／班主任）","沟通和感官需要怎样配合","转交文件和同意书进度","跟进事项和下次联络时间"],
 questions:["哪位是主要联络人（SENCO／班主任）？","有没有学生支援摘要／个别学习计划？何时检讨？","测验考试有没有特别安排？怎样申请？","孩子不舒服或者情绪不好时，学校会怎样做、怎样联络家长？","家长可以用什么方式和学校保持联络？"],
 checkPrimary:["更新交接一页纸（强项、沟通、感官、策略）","和幼稚园老师谈转交资料同意书","准备评估／治疗报告副本清单","参观小学，拍照给孩子预习环境","和小学 SENCO／班主任约见面","练习新上学路线和校车安排","准备安慰物／耳机等安心用品","开学后两星期跟进孩子适应"],
@@ -434,7 +458,7 @@ contrast:"High contrast", reduceMotion:"Reduce motion", wipe:"Erase all profiles
 wipeConfirm:"Erase all profiles on this device, including files in the document vault? This cannot be undone (exported backups are not affected).",
 wiped:"Erased. You can start again",
 aboutTitle:"About",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.5.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.6.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
 disclaimer:"This tool helps parents organise their own records. It does not replace the school's Summary of Support for Student, Individual Education Plan (IEP), or professional assessment. Follow doctor and school guidance for medical and emergency arrangements.",
 edbLink:"Education Bureau common forms (Summary of Support, IEP, transfer consent forms)",
 footer:"Free · No ads · MIT open source · This device only",
@@ -550,7 +574,7 @@ vaultImportFail:"Could not import the vault package: wrong password, damaged fil
 vaultImportTooBig:"That vault package is too large (50 MB total, 10 MB per file) and was not imported.",
 backupVaultNote:"Note: this JSON backup covers text records and lists only, not vault file contents. Back up the vault separately with the encrypted export above.",
 docInVault:"In vault",
-ocrBtn:"Recognise text (OCR)", ocrTitle:"Recognise image text (OCR, optional)",
+ocrBtn:"Recognise text (OCR)", ocrTitle:"Recognise text (OCR, optional)",
 ocrHint:"The recognition engine and language data download only when you press Start (about {size} MB the first time, needs network; language data is then cached by the browser). The image is recognised entirely on this device and is never uploaded. The engine is open-source Tesseract.js (Apache-2.0), downloaded via jsDelivr.",
 ocrLang:"Recognition language", ocrLangTc:"Traditional Chinese + English", ocrLangSc:"Simplified Chinese + English", ocrLangEn:"English",
 ocrStart:"Start recognition", ocrCancel:"Cancel", ocrClose:"Hide",
@@ -563,10 +587,22 @@ ocrReviewHint:"OCR can misread characters, especially handwriting, skewed scans 
 ocrSaveNote:"Save to document note", ocrSaveIndex:"Save as searchable text", ocrCopyText:"Copy text",
 ocrSavedNote:"Saved to the document note; whole-profile search can find it.", ocrSavedIndex:"Saved as searchable text; whole-profile search can find it.",
 ocrNoLinkedDoc:"This file is not linked to a document-list entry, so there is no note to save to. Save it as searchable text, or copy the text instead.",
-ocrPdfNote:"OCR does not support PDF yet: convert that page to an image (PNG/JPG), add it to the vault, then recognise it.",
+ocrPdfNote:"PDFs can be recognised: press Recognise text, choose pages — pages with a text layer are extracted directly, scanned pages go through OCR.",
 ocrEmpty:"No text was recognised. Try a clearer photo with better light, or type notes yourself.",
 ocrPlainWarn:"This file is stored encrypted. Saving OCR text stores it in plain text on this device (no longer protected by the file password). Save anyway?",
 ocrHasText:"OCR text saved", ocrNoteTag:"OCR note",
+pdfOcrHint:"Press \"Read PDF pages\" to download the PDF.js reader engine (about 1.7 MB the first time, needs network; open source, Apache-2.0, via jsDelivr with file fingerprints verified). The PDF is processed entirely on this device and never uploaded. Pages with a text layer are extracted directly (fast and accurate, no OCR download); only scanned pages download the OCR engine and language data (about {size} MB the first time).",
+pdfLoadBtn:"Read PDF pages", pdfLoading:"Reading the PDF…",
+pdfPages:"This PDF has {total} page(s). Choose which pages to process, up to 10 at a time.",
+pdfFrom:"From page", pdfTo:"To page", pdfRangeBad:"That page range does not work: choose pages within 1 to {total}, up to 10 at a time.",
+pdfPassword:"PDF open password (if any)", pdfPasswordHint:"Used only on this device to open this PDF; never stored or uploaded. This app does not crack passwords — if you do not know it, decrypt the PDF in another app first",
+pdfPasswordNeeded:"This PDF has an open password. Enter your own password above, then press \"Read PDF pages\" again. This app does not crack passwords.",
+pdfPasswordWrong:"That PDF password did not open it. Check it and try again, or decrypt the PDF in another app first.",
+pdfCorrupt:"This PDF could not be opened: the file may be damaged or incomplete. The file was not changed; you can type notes yourself.",
+pdfPageProgress:"Processing page {page} of {total}…",
+pdfSourceText:"text layer", pdfSourceOcr:"OCR", pdfPageFail:"This page could not be processed (skipped; other pages continued)",
+pdfPageHeading:"Page {page} · {source}",
+pdfDonePartial:"Finished, with {failed} page(s) marked as not processed. Please check every character before saving or using it.",
 agenda:["How your child is doing and their strengths (parent shares)","Support arrangements at the new school (SENCO / class teacher)","Matching communication and sensory needs","Documents and consent forms progress","Follow-ups and next contact time"],
 questions:["Who is the main contact (SENCO / class teacher)?","Is there a Summary of Support / Individual Education Plan? When is it reviewed?","Are there special arrangements for tests and exams? How do we apply?","If my child is unwell or distressed, what will the school do and how will they contact me?","How can parents stay in touch with the school?"],
 checkPrimary:["Update the handover one-pager (strengths, communication, sensory, strategies)","Talk to the kindergarten about the information-transfer consent form","List copies of assessment / therapy reports","Visit the primary school and take photos to preview the environment","Book a meeting with the primary SENCO / class teacher","Practise the new school route and school-bus arrangement","Prepare comfort items / headphones","Follow up on settling in after two weeks"],
@@ -1317,7 +1353,7 @@ item.appendChild(metaLine);
 const row = document.createElement("div"); row.className = "btnrow";
 const actions = [["vaultPreview", dict.vaultPreview, "btn secondary"],
  ["vaultDownload", dict.vaultDownload, "btn secondary"]];
-if (OCR_IMAGE_TYPES.has(m.type)) actions.push(["vaultOcr", dict.ocrBtn, "btn secondary"]);
+if (OCR_IMAGE_TYPES.has(m.type) || m.type === "application/pdf") actions.push(["vaultOcr", dict.ocrBtn, "btn secondary"]);
 actions.push(["vaultDelete", dict.vaultDelete, "btn warn"]);
 actions.forEach(([action,label,cls])=>{
 const b = document.createElement("button"); b.type = "button"; b.className = cls;
@@ -1635,8 +1671,64 @@ const OCR_ENGINE_SRI = "sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClv
 const OCR_LANG_PATH = "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@87416418657359cb625c412a48b6e1d6d41c29bd";
 const OCR_IMAGE_TYPES = new Set(["image/png","image/jpeg","image/webp"]);
 const OCR_SIZES_MB = {"chi_tra+eng":11, "chi_sim+eng":11, "eng":8};
+// v1.6: PDF.js (Apache-2.0, Mozilla) pinned version; main + worker fetched only
+// on demand and SHA-384-verified before use (dynamic import has no SRI attr).
+const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+const PDFJS_WORKER_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+const PDFJS_SRI = "sha384-+0ti2moQlmLN7WZHE2RHIf5lV8hHxhxEalN0il3YZceG26fUPyOkR0hp9daxk1i7";
+const PDFJS_WORKER_SRI = "sha384-ToeVvShCxKc6CEvhHeMt0Q8A06pSPDbAlngO9nokrDmh914gk/pYd0N7D0a4Lz2o";
+const PDF_OCR_MAX_PAGES = 10;
+const PDF_TEXT_MIN_CHARS = 20; // below this a page is treated as scanned -> OCR
 let ocrMeta = null, ocrWorker = null, ocrRunning = false, ocrCancelled = false;
-let ocrEnginePromise = null, ocrCancelReject = null;
+let ocrEnginePromise = null, ocrCancelReject = null, ocrCancelPromise = null;
+let pdfjsLib = null, pdfjsPromise = null, pdfDoc = null, pdfDocMetaId = null, pdfTotalPages = 0;
+
+function parsePageRange(from, to, total){
+const f = Math.floor(Number(from)), tt = Math.floor(Number(to));
+if (!Number.isFinite(f) || !Number.isFinite(tt) || f < 1 || tt < f || tt > total) return null;
+if (tt - f + 1 > PDF_OCR_MAX_PAGES) return null;
+const pages = [];
+for (let p = f; p <= tt; p++) pages.push(p);
+return pages;
+}
+function pdfTextFromItems(items){
+let out = "";
+(items||[]).forEach(it=>{
+if (!it || typeof it.str !== "string") return;
+out += it.str;
+out += it.hasEOL ? "\n" : " ";
+});
+return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+async function sha384B64(buf){
+const digest = await crypto.subtle.digest("SHA-384", buf);
+return "sha384-" + b64encode(digest);
+}
+async function fetchVerifiedBlobUrl(url, sri){
+const resp = await fetch(url);
+if (!resp.ok) throw new Error("engine-load-fail");
+const buf = await resp.arrayBuffer();
+if (await sha384B64(buf) !== sri) throw new Error("engine-integrity-fail");
+return URL.createObjectURL(new Blob([buf], {type:"text/javascript"}));
+}
+function pdfLoadLib(){
+if (pdfjsLib) return Promise.resolve(pdfjsLib);
+if (pdfjsPromise) return pdfjsPromise;
+pdfjsPromise = (async ()=>{
+const [mainUrl, workerUrl] = await Promise.all([
+fetchVerifiedBlobUrl(PDFJS_URL, PDFJS_SRI),
+fetchVerifiedBlobUrl(PDFJS_WORKER_URL, PDFJS_WORKER_SRI)]);
+const lib = await import(mainUrl);
+lib.GlobalWorkerOptions.workerSrc = workerUrl;
+pdfjsLib = lib;
+return lib;
+})().catch(e=>{ pdfjsPromise = null; throw e; });
+return pdfjsPromise;
+}
+async function pdfCloseDoc(){
+if (pdfDoc){ const d = pdfDoc; pdfDoc = null; pdfDocMetaId = null; pdfTotalPages = 0;
+try{ await d.destroy(); }catch(e){} }
+}
 
 function ocrLoadEngine(){
 if (window.Tesseract) return Promise.resolve();
@@ -1650,9 +1742,11 @@ document.head.appendChild(s);
 });
 return ocrEnginePromise;
 }
+function ocrIsPdf(){ return !!ocrMeta && ocrMeta.type === "application/pdf"; }
 function ocrUpdateHint(){
 const el = $("#ocrHint"); if (!el) return;
-el.textContent = t().ocrHint.replace("{size}", OCR_SIZES_MB[$("#ocrLang").value] || 11);
+const size = OCR_SIZES_MB[$("#ocrLang").value] || 11;
+el.textContent = (ocrIsPdf() ? t().pdfOcrHint : t().ocrHint).replace("{size}", size);
 }
 function ocrSetStatus(msg, pct){
 $("#ocrStatus").textContent = msg;
@@ -1661,35 +1755,70 @@ if (typeof pct === "number"){ bar.classList.remove("hidden"); bar.value = Math.m
 }
 function ocrOpenPanel(meta){
 if (profile().demo){ toast(t().vaultDemoNote); return; }
-if (!OCR_IMAGE_TYPES.has(meta.type)) return;
+if (!OCR_IMAGE_TYPES.has(meta.type) && meta.type !== "application/pdf") return;
+if (pdfDocMetaId !== meta.id) pdfCloseDoc();
 ocrMeta = meta;
 $("#ocrPanel").classList.remove("hidden");
 $("#ocrFileName").textContent = meta.name;
+$("#pdfOcrControls").classList.toggle("hidden", !ocrIsPdf());
+if (ocrIsPdf() && pdfDocMetaId !== meta.id){
+$("#pdfPageInfo").textContent = "";
+$("#pdfPassword").value = "";
+$("#pdfFrom").value = 1; $("#pdfTo").value = 1;
+}
 $("#ocrReview").classList.add("hidden");
 $("#ocrText").value = meta.ocrText || "";
 if (meta.ocrText) $("#ocrReview").classList.remove("hidden");
 $("#ocrStatus").textContent = "";
 $("#ocrProgress").classList.add("hidden");
 ocrUpdateHint();
+ocrSetRunningUI(false);
 $("#ocrPanel").scrollIntoView({block:"nearest"});
 }
-function ocrSetRunningUI(running){
-$("#ocrStart").disabled = running;
-$("#ocrCancel").classList.toggle("hidden", !running);
-$("#ocrLang").disabled = running;
-}
-async function ocrRun(){
-if (ocrRunning || !ocrMeta) return;
+async function pdfLoadPages(){
+if (ocrRunning || !ocrIsPdf()) return;
 const dict = t(); const meta = ocrMeta;
-// Encrypted files: password decrypts in memory on this device only (vaultGetBlob)
 let blob;
 try{ blob = await vaultGetBlob(meta); }catch(e){ return; }
-ocrRunning = true; ocrCancelled = false;
-ocrSetRunningUI(true);
-$("#ocrReview").classList.add("hidden");
-ocrSetStatus(dict.ocrStatusEngine, 2);
-const cancelPromise = new Promise((_, reject)=>{ ocrCancelReject = reject; });
-const job = (async ()=>{
+ocrRunning = true; ocrCancelled = false; ocrSetRunningUI(true);
+ocrSetStatus(dict.pdfLoading, 5);
+try{
+const lib = await pdfLoadLib();
+if (ocrCancelled) throw new Error("cancelled");
+await pdfCloseDoc();
+const data = new Uint8Array(await blob.arrayBuffer());
+const pw = $("#pdfPassword").value || "";
+const task = lib.getDocument(pw ? {data, password: pw} : {data});
+pdfDoc = await task.promise;
+pdfDocMetaId = meta.id;
+pdfTotalPages = pdfDoc.numPages;
+$("#pdfPageInfo").textContent = dict.pdfPages.replace("{total}", pdfTotalPages);
+$("#pdfFrom").value = 1;
+$("#pdfTo").value = Math.min(PDF_OCR_MAX_PAGES, pdfTotalPages);
+$("#pdfFrom").max = pdfTotalPages; $("#pdfTo").max = pdfTotalPages;
+ocrSetStatus("", 100);
+$("#ocrProgress").classList.add("hidden");
+}catch(e){
+await pdfCloseDoc();
+$("#ocrProgress").classList.add("hidden");
+if (ocrCancelled) ocrSetStatus(dict.ocrCancelled);
+else if (e && e.name === "PasswordException")
+ocrSetStatus($("#pdfPassword").value ? dict.pdfPasswordWrong : dict.pdfPasswordNeeded);
+else if (e && (e.name === "InvalidPDFException" || e.name === "MissingPDFException"))
+ocrSetStatus(dict.pdfCorrupt);
+else ocrSetStatus(dict.ocrFail);
+}finally{
+ocrRunning = false; ocrSetRunningUI(false);
+}
+}
+function ocrSetRunningUI(running){
+$("#ocrStart").disabled = running || (ocrIsPdf() && pdfDocMetaId !== (ocrMeta && ocrMeta.id));
+$("#ocrCancel").classList.toggle("hidden", !running);
+$("#ocrLang").disabled = running;
+["pdfLoadBtn","pdfFrom","pdfTo","pdfPassword"].forEach(id=>{ const el = $("#"+id); if (el) el.disabled = running; });
+}
+async function ocrEnsureWorker(dict){
+if (ocrWorker) return ocrWorker;
 await ocrLoadEngine();
 if (ocrCancelled) throw new Error("cancelled");
 ocrWorker = await Tesseract.createWorker($("#ocrLang").value, 1, {
@@ -1698,33 +1827,111 @@ logger: m=>{
 if (ocrCancelled) return;
 if (m.status === "loading language traineddata") ocrSetStatus(dict.ocrStatusLang, 10 + Math.round((m.progress||0)*20));
 else if (m.status && m.status.includes("core")) ocrSetStatus(dict.ocrStatusCore, 5);
-else if (m.status === "recognizing text") ocrSetStatus(dict.ocrStatusRecognizing, 30 + Math.round((m.progress||0)*70));
+else if (m.status === "recognizing text" && !ocrIsPdf()) ocrSetStatus(dict.ocrStatusRecognizing, 30 + Math.round((m.progress||0)*70));
 }});
-if (ocrCancelled){ const w = ocrWorker; ocrWorker = null; try{ await w.terminate(); }catch(e){} throw new Error("cancelled"); }
-const { data } = await ocrWorker.recognize(blob);
-return (data && data.text ? data.text : "").trim();
-})();
+return ocrWorker;
+}
+async function pdfProcessPages(dict, pages){
+const segments = []; let failed = 0;
+for (let i = 0; i < pages.length; i++){
+if (ocrCancelled) break;
+const pageNo = pages[i];
+ocrSetStatus(dict.pdfPageProgress.replace("{page}", i+1).replace("{total}", pages.length),
+Math.round(i/pages.length*100));
 try{
-const text = await Promise.race([job, cancelPromise]);
+const page = await pdfDoc.getPage(pageNo);
+const tc = await page.getTextContent();
+const layerText = pdfTextFromItems(tc.items);
+let text, source;
+if (layerText.replace(/\s/g, "").length >= PDF_TEXT_MIN_CHARS){
+text = layerText; source = dict.pdfSourceText;
+}else{
+if (ocrCancelled) break;
+const base = page.getViewport({scale: 1});
+const scale = Math.min(2.5, 2200 / Math.max(base.width, 1));
+const viewport = page.getViewport({scale});
+const canvas = document.createElement("canvas");
+canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+await page.render({canvasContext: canvas.getContext("2d"), viewport}).promise;
+if (ocrCancelled) break;
+const imgBlob = await new Promise(res=>canvas.toBlob(res, "image/png"));
+if (!imgBlob) throw new Error("render-fail");
+const worker = await ocrEnsureWorker(dict);
+if (ocrCancelled) break;
+const { data } = await Promise.race([worker.recognize(imgBlob), ocrCancelPromise]);
+text = (data && data.text ? data.text : "").trim();
+source = dict.pdfSourceOcr;
+}
+segments.push("【" + dict.pdfPageHeading.replace("{page}", pageNo).replace("{source}", source) + "】\n" + text);
+}catch(e){
+if (ocrCancelled) break;
+failed++;
+segments.push("【" + dict.pdfPageHeading.replace("{page}", pageNo).replace("{source}", dict.pdfPageFail) + "】");
+}
+}
+return { text: segments.join("\n\n"), failed, done: segments.length };
+}
+async function ocrRun(){
+if (ocrRunning || !ocrMeta) return;
+const dict = t(); const meta = ocrMeta;
+const isPdf = ocrIsPdf();
+let pages = null;
+if (isPdf){
+if (!pdfDoc || pdfDocMetaId !== meta.id){ ocrSetStatus(dict.pdfLoading); return; }
+pages = parsePageRange($("#pdfFrom").value, $("#pdfTo").value, pdfTotalPages);
+if (!pages){ ocrSetStatus(dict.pdfRangeBad.replace("{total}", pdfTotalPages)); return; }
+}
+// Encrypted vault files: password decrypts in memory on this device only
+let blob = null;
+if (!isPdf){ try{ blob = await vaultGetBlob(meta); }catch(e){ return; } }
+else if (meta.encrypted){
+const pw = vaultRequirePassword(); if (!pw) return;
+}
+ocrRunning = true; ocrCancelled = false;
+ocrSetRunningUI(true);
+$("#ocrReview").classList.add("hidden");
+ocrSetStatus(dict.ocrStatusEngine, 2);
+const cancelPromise = new Promise((_, reject)=>{ ocrCancelReject = reject; });
+ocrCancelPromise = cancelPromise;
+cancelPromise.catch(()=>{}); // races still see the rejection; avoids unhandled rejection when PDF cancel is flag-only
+const job = (async ()=>{
+if (isPdf) return pdfProcessPages(dict, pages);
+const worker = await ocrEnsureWorker(dict);
+if (ocrCancelled){ const w = ocrWorker; ocrWorker = null; try{ await w.terminate(); }catch(e){} throw new Error("cancelled"); }
+const { data } = await worker.recognize(blob);
+return { text: (data && data.text ? data.text : "").trim(), failed: 0, done: 1 };
+})();
+// PDF jobs check the cancel flag between pages so finished pages are kept;
+// image jobs use the race so Cancel stops a long recognition at once.
+try{
+const result = isPdf ? await job : await Promise.race([job, cancelPromise]);
+const text = result.text || "";
+if (text){
 $("#ocrText").value = text;
 $("#ocrReview").classList.remove("hidden");
-ocrSetStatus(text ? dict.ocrDone : dict.ocrEmpty, 100);
+}
+if (ocrCancelled) ocrSetStatus(dict.ocrCancelled);
+else if (!text.replace(/【[^】]*】/g, "").trim()) ocrSetStatus(dict.ocrEmpty, 100);
+else if (result.failed) ocrSetStatus(dict.pdfDonePartial.replace("{failed}", result.failed), 100);
+else ocrSetStatus(dict.ocrDone, 100);
+if (ocrCancelled) $("#ocrProgress").classList.add("hidden");
 }catch(e){
 ocrSetStatus(ocrCancelled ? dict.ocrCancelled : dict.ocrFail);
 $("#ocrProgress").classList.add("hidden");
 }finally{
-ocrRunning = false; ocrCancelReject = null;
+ocrRunning = false; ocrCancelReject = null; ocrCancelPromise = null;
 ocrSetRunningUI(false);
 if (ocrWorker){ const w = ocrWorker; ocrWorker = null; try{ await w.terminate(); }catch(e){} }
 }
 }
 $("#ocrStart").addEventListener("click", ocrRun);
+$("#pdfLoadBtn").addEventListener("click", pdfLoadPages);
 $("#ocrCancel").addEventListener("click", ()=>{
 ocrCancelled = true;
 if (ocrCancelReject) ocrCancelReject(new Error("cancelled"));
 if (ocrWorker){ const w = ocrWorker; ocrWorker = null; w.terminate().catch(()=>{}); }
 });
-$("#ocrClose").addEventListener("click", ()=>{ $("#ocrPanel").classList.add("hidden"); });
+$("#ocrClose").addEventListener("click", ()=>{ $("#ocrPanel").classList.add("hidden"); pdfCloseDoc(); $("#pdfPassword").value = ""; });
 $("#ocrLang").addEventListener("change", ocrUpdateHint);
 async function ocrSave(kind){
 const dict = t(); const p = profile();

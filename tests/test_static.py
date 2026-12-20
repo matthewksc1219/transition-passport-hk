@@ -14,14 +14,14 @@ html = (ROOT/"index.html").read_text(encoding="utf-8")
 js = (ROOT/"app.js").read_text(encoding="utf-8")
 readme = (ROOT/"README.md").read_text(encoding="utf-8")
 
-check("version.json 1.5.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.5.0")
-check("app version matches", 'APP_VERSION = "1.5.0"' in js)
+check("version.json 1.6.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.6.0")
+check("app version matches", 'APP_VERSION = "1.6.0"' in js)
 check("MIT license", "MIT License" in (ROOT/"LICENSE").read_text())
 check("readme free no-ads MIT", all(k in readme for k in ["MIT","冇廣告","免費"]))
 check("comparison doc with sources", "sense.edb.gov.hk" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
 check("no ads/tracker keywords", not re.search(r"adsense|googletagmanager|analytics|廣告位", html+js, re.I))
 check("no external AI endpoint", not re.search(r"api\.openai|anthropic|generativelanguage", js, re.I))
-check("local persistence, one fetch (version check)", "localStorage" in js and "fetch(" in js and js.count("fetch(")==1)  # only version check
+check("local persistence, fetches only version + pdf.js engine", "localStorage" in js and js.count("fetch(")==2 and 'fetch("version.json"' in js and "fetchVerifiedBlobUrl" in js)
 check("viewport + lang", 'name="viewport"' in html and 'lang="zh-Hant-HK"' in html)
 check("manifest valid + icons exist", all((ROOT/i["src"]).exists() for i in json.loads((ROOT/"manifest.webmanifest").read_text())["icons"]))
 for size in (32,180,192,512):
@@ -69,8 +69,8 @@ check("backup password never stored", "backupPassword" in html and "state.backup
 check("copy text has section headings", "【" in js and "onePageSections" in js)
 check("print A4 page rules", "@page{size:A4" in html and "break-inside:avoid" in html)
 check("comparison v1.1 sources", all(k in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8") for k in ["schoolpassport.org/pricing","tes.com","advocatebinder.com","iep-tracker","未核實"]))
-check("changelog v1.5.0", "v1.5.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
-check("sw cache v1.5.0 same-origin only", "v1.5.0" in (ROOT/"sw.js").read_text() and "location.origin" in (ROOT/"sw.js").read_text())
+check("changelog v1.6.0", "v1.6.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+check("sw cache v1.6.0 same-origin only", "v1.6.0" in (ROOT/"sw.js").read_text() and "location.origin" in (ROOT/"sw.js").read_text())
 # crypto round-trip using the app's own deriveKey/b64 helpers extracted from app.js
 helpers = js[js.index("function b64encode"):js.index('$("#exportEncryptedBtn")')]
 node_crypto = subprocess.run(["node","-e", helpers + """
@@ -152,7 +152,7 @@ check("vault preview image/pdf/text", all(k in js for k in ['startsWith("image/"
 check("vault linked to doc list + in-vault pill", "vaultFileId" in js and "docInVault" in js and "vaultLinkNew" in js)
 check("ocr engine not in initial html (lazy load)", "tesseract" not in html.lower())
 check("comparison v1.4 updated", "v1.4 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
-check("ocr doc v1.4 prototype + v1.5 ocr noted", "v1.4 已做原型" in ocr and "v1.5 已做可選 OCR" in ocr)
+check("ocr doc v1.4 prototype + v1.5/v1.6 noted", "v1.4 已做原型" in ocr and "v1.5 已做可選 OCR" in ocr and "v1.6 已做 PDF OCR" in ocr)
 # vault pure logic in Node: extract whitelist + formatSize + vaultFileType from app.js
 vault_pure = (js[js.index("const VAULT_EXT_TYPES"):js.index("let vaultMetaCache")]
   + js[js.index("function formatSize"):js.index("function vaultFileType")]
@@ -186,8 +186,8 @@ check("ocr panel UI ids", all(k in html for k in ["ocrPanel","ocrLang","ocrStart
 check("ocr language choices tc/sc/en", all(k in html for k in ['value="chi_tra+eng"','value="chi_sim+eng"','value="eng"',"ocrLangTc","ocrLangSc","ocrLangEn"]))
 check("ocr engine pinned version + SRI", "tesseract.js@7.0.0/dist/tesseract.min.js" in js and "sha384-" in js and "s.integrity" in js and 'crossOrigin = "anonymous"' in js)
 check("ocr lang data tessdata_fast pinned commit, gzip off", "tessdata_fast@87416418657359cb625c412a48b6e1d6d41c29bd" in js and "gzip: false" in js and "@tesseract.js-data" not in js)
-check("ocr lazy: script created on demand, no fetch added", "document.createElement(\"script\")" in js and js.count("fetch(")==1)
-check("ocr image types only png/jpg/webp, pdf honest note", 'OCR_IMAGE_TYPES = new Set(["image/png","image/jpeg","image/webp"])' in js and "ocrPdfNote" in js and "image/gif" not in js[js.index("OCR_IMAGE_TYPES"):js.index("OCR_SIZES_MB")])
+check("ocr lazy: script created on demand", "document.createElement(\"script\")" in js and "pdfjs" not in html.lower())
+check("ocr image types png/jpg/webp + pdf button", 'OCR_IMAGE_TYPES = new Set(["image/png","image/jpeg","image/webp"])' in js and 'm.type === "application/pdf") actions.push(["vaultOcr"' in js and "image/gif" not in js[js.index("OCR_IMAGE_TYPES"):js.index("OCR_SIZES_MB")])
 check("ocr size/network/no-upload disclosure", all(k in js for k in ["ocrHint","{size}","OCR_SIZES_MB","Apache-2.0","jsDelivr"]))
 check("ocr progress + cancel race + terminate", all(k in js for k in ["ocrStatusRecognizing","ocrCancelled","Promise.race","terminate()","recognizing text","loading language traineddata"]))
 check("ocr review-first, never auto-fill medical/one-pager", "ocrReviewHint" in js and "ocrText" in js and "p.medical" not in js[js.index("async function ocrSave"):js.index("function renderAll")])
@@ -199,6 +199,31 @@ check("ocr note masked in masked export", 'd.ocrNote = ""' in js)
 check("ocr failure honest fallback", "ocrFail" in js and "ocrEmpty" in js)
 check("comparison v1.5 updated", "v1.5 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
 check("changelog v1.5 ocr", "可選 OCR" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+
+
+# --- v1.6 PDF OCR (PDF.js text layer first, scanned pages via Tesseract) ---
+check("pdf panel UI ids", all(k in html for k in ["pdfOcrControls","pdfLoadBtn","pdfPageInfo","pdfFrom","pdfTo","pdfPassword","pdfLoadBtn","pdfFrom","pdfPassword"]))
+check("pdf.js pinned version + both SRI hashes", "pdfjs-dist@4.10.38/build/pdf.min.mjs" in js and "pdfjs-dist@4.10.38/build/pdf.worker.min.mjs" in js and js.count("sha384-")>=3)
+check("pdf.js fetched + hash-verified before import", all(k in js for k in ["fetchVerifiedBlobUrl","sha384B64","engine-integrity-fail","GlobalWorkerOptions.workerSrc","await import(mainUrl)"]))
+check("pdf size/network/no-upload disclosure", all(k in js for k in ["pdfOcrHint","1.7 MB","PDF.js","Apache-2.0"]))
+check("pdf page range cap 10 + total shown", "PDF_OCR_MAX_PAGES = 10" in js and "pdfPages" in js and "pdfRangeBad" in js and "numPages" in js)
+check("pdf text layer first, threshold, source labels", all(k in js for k in ["getTextContent","pdfTextFromItems","PDF_TEXT_MIN_CHARS = 20","pdfSourceText","pdfSourceOcr","pdfPageHeading"]))
+check("pdf scanned page renders to canvas then tesseract", all(k in js for k in ["getViewport","page.render","toBlob","ocrEnsureWorker","worker.recognize(imgBlob)"]))
+check("pdf per-page progress + cancel keeps finished + page fail continues", all(k in js for k in ["pdfPageProgress","pdfPageFail","pdfDonePartial","if (ocrCancelled) break"]))
+check("pdf password parent-supplied, no cracking, corrupt honest", all(k in js for k in ["PasswordException","pdfPasswordNeeded","pdfPasswordWrong","InvalidPDFException","pdfCorrupt"]) and "pdfPasswordHint" in js)
+check("pdf start gated until pages loaded", "pdfDocMetaId" in js and "ocrIsPdf()" in js)
+check("pdf doc destroyed on close/reload", "pdfCloseDoc" in js and "d.destroy()" in js)
+check("comparison v1.6 updated", "v1.6 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
+check("changelog v1.6 pdf ocr", "PDF OCR" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+# pure logic in Node: page range + text-layer join
+pdf_pure = js[js.index("function parsePageRange"):js.index("async function sha384B64")]
+node_pdf = subprocess.run(["node","-e", "const PDF_OCR_MAX_PAGES=10;\n" + pdf_pure + """
+const cases=[[1,3,5,"1,2,3"],[1,10,20,"1,2,3,4,5,6,7,8,9,10"],[1,11,20,"null"],[0,2,5,"null"],[3,2,5,"null"],[4,9,5,"null"],[2,2,5,"2"],["a",2,5,"null"]];
+console.log(cases.map(([f,t,total,want])=>{const r=parsePageRange(f,t,total);return (r?r.join(","):"null")===want;}).join(","));
+console.log(JSON.stringify(pdfTextFromItems([{str:"評估",hasEOL:false},{str:"報告",hasEOL:true},{str:"Transition",hasEOL:false},{str:"Passport",hasEOL:true},{str:"",hasEOL:false}])));
+"""], capture_output=True, text=True)
+check("pdf page-range logic (node)", node_pdf.stdout.splitlines()[0]=="true,true,true,true,true,true,true,true")
+check("pdf text-layer join logic (node)", "評估 報告" in node_pdf.stdout and "Transition Passport" in node_pdf.stdout)
 
 # secret scan
 alltext = html+js+readme
