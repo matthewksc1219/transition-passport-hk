@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEN轉銜護照 Transition Passport HK</title>
+<meta name="description" content="家長自持的 SEN 轉銜檔案：強項為本、化名本地優先、SENCO 會議包、升小升中交接一頁紙。免費、冇廣告、MIT 開源。">
+<meta name="theme-color" content="#0e6b5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<style>
+:root{--bg:#f4f8f6;--card:#fff;--ink:#17352e;--muted:#4c655e;--brand:#0e6b5c;--brand2:#f2a541;--line:#cfe0da;--soft:#e6f2ee;--danger:#9c2b2b;--radius:18px;--fs:18px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+body.large{--fs:21px}body.xlarge{--fs:24px}
+body.contrast{--bg:#fff;--card:#fff;--ink:#000;--muted:#222;--brand:#004d40;--line:#000;--soft:#e8e8e8}
+body.reduce-motion *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+a{color:var(--brand)}
+:focus-visible{outline:4px solid var(--brand2);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:.55rem .9rem}
+.hrow{max-width:1100px;margin:auto;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.hrow img{width:40px;height:40px;border-radius:10px;background:#fff}
+h1{font-size:1.15rem;margin:0;line-height:1.3}
+.hsub{font-size:.78rem;opacity:.92}
+.hspacer{flex:1}
+select,input,textarea,button{font:inherit;color:inherit}
+header select{min-height:48px;border-radius:12px;border:2px solid #fff;background:#fff;color:#17352e;padding:.3rem .5rem;max-width:46vw}
+main{max-width:1100px;margin:auto;padding:1rem .9rem 6.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin:0 0 1rem;box-shadow:0 2px 10px rgba(14,60,50,.06)}
+.hero{background:linear-gradient(135deg,var(--soft),#fff7ea);border:1px solid var(--line)}
+.hero h2{margin:.1rem 0 .4rem;font-size:1.45rem;line-height:1.35}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:56px;padding:.6rem 1.1rem;border-radius:14px;border:2px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.secondary{background:#fff;color:var(--brand)}
+.btn.warn{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn:active{transform:translateY(1px)}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{min-height:52px;padding:.45rem .95rem;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:.2rem;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1 1 0;min-width:0;max-width:170px;min-height:58px;border:0;border-radius:14px;background:transparent;font-weight:700;color:var(--muted);cursor:pointer;padding:.3rem .1rem;font-size:min(.92rem,15px);overflow-wrap:anywhere;line-height:1.25}
+nav.tabs button[aria-current="page"]{background:var(--soft);color:var(--brand)}
+label{display:block;font-weight:700;margin:.9rem 0 .3rem}
+.hint{font-weight:400;color:var(--muted);font-size:.86rem;display:block}
+input[type=text],input[type=date],textarea,select.field{width:100%;min-height:56px;padding:.65rem .8rem;border:2px solid var(--line);border-radius:14px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr;gap:0 1.2rem}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:.8rem;align-items:flex-start;padding:.85rem .4rem;border-bottom:1px solid var(--line)}
+.check input{width:30px;height:30px;flex:0 0 auto;margin-top:.15rem;accent-color:var(--brand)}
+.check label{margin:0;font-weight:600;cursor:pointer}
+progress{width:100%;height:22px;accent-color:var(--brand)}
+.pill{display:inline-block;background:var(--soft);color:var(--brand);border-radius:999px;padding:.15rem .7rem;font-weight:700;font-size:.86rem}
+.notice{border-left:6px solid var(--brand2);background:#fff8ec;padding:.8rem 1rem;border-radius:12px;margin:.8rem 0}
+body.contrast .notice{background:#fff;border:2px solid #000;border-left:8px solid #000}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem .4rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.onepage{border:3px solid var(--brand);border-radius:var(--radius);padding:1.2rem;background:#fff;color:#17352e}
+.onepage h2{margin:.2rem 0}.onepage h3{margin:1rem 0 .25rem;color:var(--brand);font-size:1.05rem}
+.onepage p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:6.2rem;z-index:30;background:#17352e;color:#fff;padding:.8rem 1.2rem;border-radius:999px;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+dialog{border:2px solid var(--line);border-radius:var(--radius);max-width:min(560px,92vw);padding:1.3rem;color:var(--ink)}
+dialog::backdrop{background:rgba(10,40,34,.5)}
+footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font-size:.86rem}
+.skip{position:absolute;left:-9999px}.skip:focus{left:.5rem;top:.5rem;z-index:99;background:#fff;padding:.6rem 1rem;border-radius:10px}
+@media(max-width:560px){header{padding:.45rem .7rem}.hrow img{width:34px;height:34px}h1{font-size:1.02rem}.hsub{font-size:.72rem}header select{min-height:44px;padding:.2rem .4rem}}
+@media print{
+  header,nav.tabs,.noprint,footer,.toast{display:none!important}
+  body{background:#fff}main{padding:0;max-width:none}
+  section{display:none!important}section#printSection{display:block!important}
+  .onepage{border:2px solid #000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<header>
+  <div class="hrow">
+    <img src="assets/icon.svg" alt="">
+    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.0.0</span></div></div>
+    <div class="hspacer"></div>
+    <label class="hidden" for="langSel" data-i18n="language">語言</label>
+    <select id="langSel" aria-label="Language">
+      <option value="tc">繁體中文</option><option value="sc">简体中文</option><option value="en">English</option>
+    </select>
+    <label class="hidden" for="modeSel" data-i18n="mode">模式</label>
+    <select id="modeSel" aria-label="Mode">
+      <option value="simple" data-i18n="modeSimple">一般模式</option>
+      <option value="advanced" data-i18n="modeAdvanced">進階模式</option>
+    </select>
+  </div>
+</header>
+
+<main id="main">
+  <div id="updateBanner" class="notice hidden noprint" role="status">
+    <span data-i18n="updateAvailable">有新版本可用，重新整理頁面即可更新。你的檔案只存喺呢部裝置，唔會受影響。</span>
+    <div class="btnrow"><button class="btn" id="updateNow" data-i18n="updateNow">立即更新</button>
+    <button class="btn secondary" id="updateLater" data-i18n="updateLater">稍後 7 日</button></div>
+  </div>
+
+  <!-- HOME / PROFILE -->
+  <section id="sec-home" aria-labelledby="homeH">
+    <div class="card hero">
+      <span class="pill" data-i18n="heroPill">家長自持 · 化名 · 只存呢部裝置</span>
+      <h2 id="homeH" data-i18n="heroTitle">唔使每次由頭講過</h2>
+      <p data-i18n="heroText">將孩子嘅強項、溝通方式同有效支援寫低一次。升小、升中、轉校或者見 SENCO 嗰陣，一頁紙交接，慢慢嚟，唔使急。</p>
+      <p class="small muted" data-i18n="privacyNote">私隱：所有內容只存喺你呢部裝置嘅瀏覽器，唔上傳、冇帳號、冇廣告、唔接外部 AI。建議用化名，唔好寫身份證號碼。</p>
+      <div class="btnrow">
+        <button class="btn" data-goto="onepage" data-i18n="goOnePage">睇交接一頁紙</button>
+        <button class="btn secondary" data-goto="transition" data-i18n="goChecklist">轉銜清單</button>
+        <button class="btn secondary" id="readHome" data-i18n="readAloud">朗讀呢頁</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="profiles">孩子檔案（化名）</h2>
+      <p class="muted small" data-i18n="profilesHint">可以為每個孩子開一份檔案。示範檔案係虛構人物，隨時可以刪除。</p>
+      <div class="chips" id="profileChips" role="group" aria-label="profiles"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="addProfile" data-i18n="addProfile">＋ 新增檔案</button>
+        <button class="btn warn adv-only" id="deleteProfile" data-i18n="deleteProfile">刪除目前檔案</button>
+      </div>
+      <p class="small muted" id="savedAt" role="status"></p>
+    </div>
+
+    <form class="card" id="profileForm" autocomplete="off">
+      <h2 data-i18n="profileTitle">孩子簡介（強項為本）</h2>
+      <div class="grid">
+        <div><label for="f-alias"><span data-i18n="alias">化名</span><span class="hint" data-i18n="aliasHint">例如「小明（化名）」，唔使真名</span></label>
+        <input type="text" id="f-alias" data-field="alias"></div>
+        <div><label for="f-stage" data-i18n="stage">而家階段</label>
+        <select class="field" id="f-stage" data-field="stage">
+          <option value="kindergarten" data-i18n="stageK">幼稚園</option>
+          <option value="primary" data-i18n="stageP">小學</option>
+          <option value="secondary" data-i18n="stageS">中學</option>
+          <option value="other" data-i18n="stageO">其他</option>
+        </select></div>
+        <div><label for="f-schoolNow" data-i18n="schoolNow">而家學校／中心（可留空）</label>
+        <input type="text" id="f-schoolNow" data-field="schoolNow"></div>
+        <div><label for="f-schoolNext" data-i18n="schoolNext">下一間學校／中心（可留空）</label>
+        <input type="text" id="f-schoolNext" data-field="schoolNext"></div>
+      </div>
+      <label for="f-strengths"><span data-i18n="strengths">強項同閃光點</span><span class="hint" data-i18n="strengthsHint">先寫叻嘅地方：記性、畫畫、幫人、專注嘅興趣……</span></label>
+      <textarea id="f-strengths" data-field="strengths"></textarea>
+      <label for="f-likes" data-i18n="likes">喜好同令佢安心嘅事物</label>
+      <textarea id="f-likes" data-field="likes"></textarea>
+      <label for="f-communication"><span data-i18n="communication">溝通方式</span><span class="hint" data-i18n="communicationHint">點樣表達需要、點樣最容易明白指示、需唔需要圖卡／手語／輔助工具</span></label>
+      <textarea id="f-communication" data-field="communication"></textarea>
+      <label for="f-sensory"><span data-i18n="sensory">感官需要</span><span class="hint" data-i18n="sensoryHint">聲音、光線、人多、觸感、轉換活動時嘅需要</span></label>
+      <textarea id="f-sensory" data-field="sensory"></textarea>
+      <label for="f-strategies"><span data-i18n="strategies">有效支援策略</span><span class="hint" data-i18n="strategiesHint">邊啲方法真係幫到：預告、視覺時間表、安靜角、獎勵方式……</span></label>
+      <textarea id="f-strategies" data-field="strategies"></textarea>
+      <div class="adv-only">
+        <label for="f-tricky"><span data-i18n="tricky">遇到困難時點幫</span><span class="hint" data-i18n="trickyHint">唔係標籤，係俾新老師嘅實用提示：先兆、安撫方法、唔好做嘅事</span></label>
+        <textarea id="f-tricky" data-field="tricky"></textarea>
+        <label for="f-medical"><span data-i18n="medical">醫療／緊急注意（家長自填）</span><span class="hint" data-i18n="medicalHint">只寫你想交俾學校知嘅；呢度唔係醫療建議，緊急情況請即刻求助</span></label>
+        <textarea id="f-medical" data-field="medical"></textarea>
+        <label for="f-parentNote" data-i18n="parentNote">家長想講嘅話</label>
+        <textarea id="f-parentNote" data-field="parentNote"></textarea>
+      </div>
+      <p class="small muted" data-i18n="autosave">打字即自動儲存喺呢部裝置，唔使撳儲存掣。</p>
+    </form>
+  </section>
+
+  <!-- TRANSITION -->
+  <section id="sec-transition" class="hidden" aria-labelledby="transH">
+    <div class="card">
+      <h2 id="transH" data-i18n="transitionTitle">轉銜清單</h2>
+      <p class="muted" data-i18n="transitionHint">揀轉銜類型，逐項慢慢做。做唔晒都唔緊要，唔扣分、唔催促。</p>
+      <label for="transType" data-i18n="transitionType">轉銜類型</label>
+      <select class="field" id="transType">
+        <option value="primary" data-i18n="transPrimary">升小（幼稚園 → 小學）</option>
+        <option value="secondary" data-i18n="transSecondary">升中（小六 → 中一）</option>
+        <option value="transfer" data-i18n="transTransfer">轉校</option>
+      </select>
+      <p><span class="pill" id="progressText"></span></p>
+      <progress id="progressBar" max="100" value="0" aria-label="progress"></progress>
+      <div id="checklist"></div>
+      <div class="notice small" data-i18n="consentNote">提提你：學校之間轉交 SEN 資料通常要家長同意書。你可以向原校查詢教育局「轉交有特殊教育需要學生資料」家長同意書，簽唔簽由你決定。</div>
+    </div>
+  </section>
+
+  <!-- MEETING -->
+  <section id="sec-meeting" class="hidden" aria-labelledby="meetH">
+    <div class="card">
+      <h2 id="meetH" data-i18n="meetingTitle">SENCO 會議包</h2>
+      <p class="muted" data-i18n="meetingHint">開會前準備議程同問題，開會後記低決定同跟進。唔使一次寫晒。</p>
+      <h3 data-i18n="agendaTemplate">建議議程</h3>
+      <ol id="agendaList"></ol>
+      <h3 data-i18n="questionTemplate">可以問嘅問題</h3>
+      <ul id="questionList"></ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="meetingRecords">會議紀錄</h3>
+      <div id="meetingList"></div>
+      <div class="btnrow"><button class="btn" id="addMeeting" data-i18n="addMeeting">＋ 新增會議紀錄</button></div>
+    </div>
+  </section>
+
+  <!-- ONE PAGE -->
+  <section id="sec-onepage" class="hidden" aria-labelledby="oneH">
+    <div class="card noprint">
+      <h2 id="oneH" data-i18n="onePageTitle">交接一頁紙</h2>
+      <p class="muted" data-i18n="onePageHint">俾新老師／SENCO 快速認識孩子。列印或者儲存做 PDF 前，請先檢查內容係咪啱俾對方睇。</p>
+      <div class="btnrow">
+        <button class="btn" id="printBtn" data-i18n="print">列印／儲存 PDF</button>
+        <button class="btn secondary" id="copyOnePage" data-i18n="copyText">複製文字</button>
+        <button class="btn secondary" id="readOnePage" data-i18n="readAloud">朗讀呢頁</button>
+      </div>
+      <label class="check" style="border:0"><input type="checkbox" id="hideMedical"><span data-i18n="hideMedical">列印時遮蔽醫療／緊急注意</span></label>
+    </div>
+    <div id="printSection"><div class="onepage" id="onePageBody"></div></div>
+  </section>
+
+  <!-- DOCUMENTS + BACKUP (advanced) -->
+  <section id="sec-docs" class="hidden" aria-labelledby="docsH">
+    <div class="card">
+      <h2 id="docsH" data-i18n="docsTitle">文件清單</h2>
+      <p class="muted" data-i18n="docsHint">只記文件名稱同狀態，唔上傳檔案本身。評估報告等正本請自己妥善保管。</p>
+      <div id="docList"></div>
+      <div class="grid">
+        <div><label for="docName" data-i18n="docName">文件名稱</label><input type="text" id="docName"></div>
+        <div><label for="docStatus" data-i18n="docStatus">狀態</label>
+          <select class="field" id="docStatus">
+            <option value="have" data-i18n="docHave">已有</option>
+            <option value="requested" data-i18n="docRequested">已申請／等緊</option>
+            <option value="given" data-i18n="docGiven">已交俾學校</option>
+          </select></div>
+      </div>
+      <div class="btnrow"><button class="btn" id="addDoc" data-i18n="addDoc">＋ 加入清單</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="backupTitle">備份同還原</h2>
+      <div class="notice small" data-i18n="exportWarn">匯出檔案包含你寫嘅內容。請存喺安全地方，唔好隨便傳俾其他人。遮蔽版會刪走醫療／緊急注意。</div>
+      <label class="check" style="border:0"><input type="checkbox" id="maskExport"><span data-i18n="maskExport">遮蔽版匯出（刪走醫療／緊急注意）</span></label>
+      <div class="btnrow">
+        <button class="btn" id="exportBtn" data-i18n="exportBtn">匯出備份 JSON</button>
+        <label class="btn secondary" for="importFile" data-i18n="importBtn">匯入備份</label>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </div>
+      <p class="small muted" data-i18n="backupHint">換手機／平板前先匯出；匯入會取代目前所有檔案，請先確認。</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="sec-settings" class="hidden" aria-labelledby="setH">
+    <div class="card">
+      <h2 id="setH" data-i18n="settings">設定同無障礙</h2>
+      <label for="fontSel" data-i18n="fontSize">字體大小</label>
+      <select class="field" id="fontSel">
+        <option value="normal" data-i18n="fontNormal">標準</option>
+        <option value="large" data-i18n="fontLarge">大字</option>
+        <option value="xlarge" data-i18n="fontXLarge">特大字</option>
+      </select>
+      <label class="check"><input type="checkbox" id="contrastChk"><span data-i18n="contrast">高對比</span></label>
+      <label class="check"><input type="checkbox" id="motionChk"><span data-i18n="reduceMotion">減少動畫</span></label>
+      <div class="btnrow"><button class="btn warn" id="wipeBtn" data-i18n="wipe">清除呢部裝置所有檔案</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="aboutTitle">關於</h2>
+      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.0.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
+      <p class="small muted" data-i18n="disclaimer">呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。</p>
+      <p class="small"><a href="https://sense.edb.gov.hk/tc/integrated-education/commonforms.html" target="_blank" rel="noopener" data-i18n="edbLink">教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><span data-i18n="footer">免費 · 冇廣告 · MIT 開源 · 只存你部裝置</span></footer>
+
+<nav class="tabs noprint" aria-label="main">
+  <button data-nav="home" aria-current="page" data-i18n="navHome">檔案</button>
+  <button data-nav="transition" data-i18n="navTransition">轉銜</button>
+  <button data-nav="onepage" data-i18n="navOnePage">一頁紙</button>
+  <button data-nav="meeting" class="adv-only" data-i18n="navMeeting">會議包</button>
+  <button data-nav="docs" class="adv-only" data-i18n="navDocs">文件</button>
+  <button data-nav="settings" data-i18n="navSettings">設定</button>
+</nav>
+
+<dialog id="confirmDlg" aria-labelledby="confirmText">
+  <p id="confirmText"></p>
+  <div class="btnrow"><button class="btn warn" id="confirmYes" data-i18n="confirmYes">確定</button>
+  <button class="btn secondary" id="confirmNo" data-i18n="confirmNo">取消</button></div>
+</dialog>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

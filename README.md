@@ -1,0 +1,39 @@
+# SEN轉銜護照 Transition Passport HK
+
+家長自持的 SEN 轉銜檔案：唔使每次由頭講過。
+
+- **強項為本**：先寫孩子的強項、喜好、溝通方式、感官需要同有效支援策略，再寫困難時點幫。
+- **交接一頁紙**：升小、升中、轉校、見 SENCO，一頁紙列印／儲存 PDF／複製文字，可遮蔽醫療注意。
+- **轉銜清單**：升小／升中／轉校三套清單，逐項慢慢做，唔扣分、唔催促。
+- **SENCO 會議包**（進階模式）：建議議程、可以問的問題、會議紀錄同跟進事項。
+- **文件清單**（進階模式）：只記名稱同狀態，唔上傳檔案。
+- **多孩子檔案**：化名切換；示範檔案係虛構人物。
+- **備份還原**：匯出／匯入 JSON，遮蔽版刪走醫療注意。
+
+## 私隱
+
+所有內容只存喺用戶裝置嘅瀏覽器（localStorage），唔上傳、冇帳號、冇追蹤、冇廣告、唔接外部 AI，唔需要 AI Key。建議用化名，唔好寫身份證號碼。匯出檔案包含你寫嘅內容，請存喺安全地方。
+
+呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。學校之間轉交 SEN 資料通常要家長同意書，詳見教育局融合教育常用表格：https://sense.edb.gov.hk/tc/integrated-education/commonforms.html
+
+## 使用
+
+直接開 `index.html`，或者用任何靜態伺服器。首次開啟需要網絡（GitHub Pages 版）；之後 PWA 可離線重開（瀏覽器支援時）。
+
+雙模式：一般模式（大字大掣、少步驟）／進階模式（會議包、文件、備份、詳細欄位）。
+三語：繁體中文（香港用字，預設）／简体中文／English，即時切換並記住選擇。
+無障礙：字體大小、高對比、減少動畫、鍵盤焦點、螢幕閱讀器標籤、朗讀（zh-HK／zh-CN／en，視裝置語音而定）。
+
+## 產品比較
+
+見 [docs/COMPARISON.md](docs/COMPARISON.md)。
+
+## 授權
+
+MIT 開源，免費、冇廣告、任何人都可以用。見 [LICENSE](LICENSE)。
+
+---
+
+简体中文：家长自持的 SEN 转衔档案。强项为本、化名、只存本机；升小／升中／转校交接一页纸、转衔清单、SENCO 会议包。免费、没有广告、MIT 开源。
+
+English: A parent-held SEN transition record. Strengths-first, pseudonym by default, stored only on your device. One-page handover, transition checklists and a SENCO meeting pack for Primary 1, Secondary 1 and school transfers. Free, no ads, MIT open source.
