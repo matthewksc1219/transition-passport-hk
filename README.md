@@ -2,13 +2,13 @@
 
 家長自持的 SEN 轉銜檔案：唔使每次由頭講過。
 
-- **強項為本**：先寫孩子的強項、喜好、溝通方式、感官需要同有效支援策略，再寫困難時點幫。
+- **強項為本**：先寫孩子的強項、孩子自己點講、喜好、溝通方式、感官需要同有效支援策略，再寫好日子／困難日子點幫；有三語範例句開頭幫手起筆（自己改，唔代替家長判斷）。
 - **交接一頁紙**：升小、升中、轉校、見 SENCO，一頁紙列印／儲存 PDF／複製文字，可遮蔽醫療注意。
-- **轉銜清單**：升小／升中／轉校三套清單，逐項慢慢做，唔扣分、唔催促。
-- **SENCO 會議包**（進階模式）：建議議程、可以問的問題、會議紀錄同跟進事項。
+- **轉銜清單**：升小／升中／轉校三套清單，逐項慢慢做，唔扣分、唔催促；可填轉銜目標日子，本地顯示倒數（唔推送）。
+- **SENCO 會議包**（進階模式）：建議議程、可以問的問題、會議紀錄、跟進事項連到期日同完成標示。
 - **文件清單**（進階模式）：只記名稱同狀態，唔上傳檔案。
 - **多孩子檔案**：化名切換；示範檔案係虛構人物。
-- **備份還原**：匯出／匯入 JSON，遮蔽版刪走醫療注意。
+- **備份還原**：匯出／匯入 JSON，遮蔽版刪走醫療注意；另有密碼加密備份（WebCrypto AES-GCM，密碼只喺裝置用、唔儲存唔上傳，唔記得密碼就開唔返）。
 
 ## 私隱
 
@@ -36,4 +36,4 @@ MIT 開源，免費、冇廣告、任何人都可以用。見 [LICENSE](LICENSE)
 
 简体中文：家长自持的 SEN 转衔档案。强项为本、化名、只存本机；升小／升中／转校交接一页纸、转衔清单、SENCO 会议包。免费、没有广告、MIT 开源。
 
-English: A parent-held SEN transition record. Strengths-first, pseudonym by default, stored only on your device. One-page handover, transition checklists and a SENCO meeting pack for Primary 1, Secondary 1 and school transfers. Free, no ads, MIT open source.
+English: A parent-held SEN transition record. Strengths-first with the child's own voice, pseudonym by default, stored only on your device. One-page handover, transition checklists with a target-date countdown, a SENCO meeting pack with follow-up due dates, and password-encrypted backup. Free, no ads, MIT open source.

@@ -14,8 +14,8 @@ html = (ROOT/"index.html").read_text(encoding="utf-8")
 js = (ROOT/"app.js").read_text(encoding="utf-8")
 readme = (ROOT/"README.md").read_text(encoding="utf-8")
 
-check("version.json 1.0.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.0.0")
-check("app version matches", 'APP_VERSION = "1.0.0"' in js)
+check("version.json 1.1.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.1.0")
+check("app version matches", 'APP_VERSION = "1.1.0"' in js)
 check("MIT license", "MIT License" in (ROOT/"LICENSE").read_text())
 check("readme free no-ads MIT", all(k in readme for k in ["MIT","冇廣告","免費"]))
 check("comparison doc with sources", "sense.edb.gov.hk" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
@@ -42,7 +42,7 @@ import subprocess
 i18n_src = js[js.index("const I18N = ")+len("const I18N = "):js.index("\nconst $ =")]
 i18n_src = i18n_src.rstrip().rstrip(";")
 node_out = subprocess.run(["node","-e",
-  f"const I18N={i18n_src};const o={{}};for(const l of ['tc','sc','en'])o[l]={{keys:Object.keys(I18N[l]),lens:Object.fromEntries(['agenda','questions','checkPrimary','checkSecondary','checkTransfer'].map(k=>[k,I18N[l][k].length]))}};console.log(JSON.stringify(o))"],
+  f"const I18N={i18n_src};const o={{}};for(const l of ['tc','sc','en'])o[l]={{keys:Object.keys(I18N[l]),lens:Object.fromEntries(['agenda','questions','checkPrimary','checkSecondary','checkTransfer','startersStrengths','startersChildVoice','startersCommunication','startersStrategies'].map(k=>[k,I18N[l][k].length]))}};console.log(JSON.stringify(o))"],
   capture_output=True, text=True)
 i18n = json.loads(node_out.stdout)
 tc, sc, en = (set(i18n[l]["keys"]) for l in ("tc","sc","en"))
@@ -51,12 +51,46 @@ def lang_keys(lang):
 check(f"i18n keys tc==sc ({len(tc)} keys)", tc==sc)
 check(f"i18n keys tc==en ({len(en)} keys)", tc==en)
 # array lengths equal across languages
-for arr in ["agenda","questions","checkPrimary","checkSecondary","checkTransfer"]:
+for arr in ["agenda","questions","checkPrimary","checkSecondary","checkTransfer","startersStrengths","startersChildVoice","startersCommunication","startersStrategies"]:
     lens = [i18n[l]["lens"][arr] for l in ("tc","sc","en")]
     check(f"i18n array {arr} lengths {lens}", len(set(lens))==1)
 # every data-i18n key exists in tc
 used = set(re.findall(r'data-i18n="(\w+)"', html))
 check(f"all data-i18n keys defined ({len(used)})", used <= tc)
+
+# --- v1.1 features ---
+check("child voice + good/hard day fields", all(k in html for k in ["f-childVoice","f-goodDay","f-hardDay"]))
+check("child voice in one-pager", "dict.childVoice" in js and "dict.goodDay" in js and "dict.hardDay" in js)
+check("sentence starters UI", html.count("data-starters=")==4 and "renderStarters" in js)
+check("transition countdown local only", "transitionDate" in html and "countdownFuture" in js and "Notification" not in js)
+check("meeting follow-up due + done", "followDate" in js and "followDone" in js and "followDueSoon" in js)
+check("encrypted backup WebCrypto AES-GCM PBKDF2", all(k in js for k in ["AES-GCM","PBKDF2","210000","exportEncryptedBtn","decryptFail"]))
+check("backup password never stored", "backupPassword" in html and "state.backupPassword" not in js and "localStorage.setItem(STORE_KEY, JSON.stringify(state))" in js)
+check("copy text has section headings", "【" in js and "onePageSections" in js)
+check("print A4 page rules", "@page{size:A4" in html and "break-inside:avoid" in html)
+check("comparison v1.1 sources", all(k in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8") for k in ["schoolpassport.org/pricing","tes.com","advocatebinder.com","iep-tracker","未核實"]))
+check("changelog v1.1.0", "v1.1.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+check("sw cache v1.1.0", "v1.1.0" in (ROOT/"sw.js").read_text())
+# crypto round-trip using the app's own deriveKey/b64 helpers extracted from app.js
+helpers = js[js.index("const b64encode"):js.index('$("#exportEncryptedBtn")')]
+node_crypto = subprocess.run(["node","-e", helpers + """
+(async()=>{
+const salt=crypto.getRandomValues(new Uint8Array(16));
+const iv=crypto.getRandomValues(new Uint8Array(12));
+const key=await deriveKey("test-password-123",salt);
+const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify({hello:'SEN'})));
+const key2=await deriveKey("test-password-123",b64decode(b64encode(salt)));
+const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64decode(b64encode(iv))},key2,b64decode(b64encode(ct)));
+console.log(new TextDecoder().decode(pt));
+let wrongFailed=false;
+try{const k3=await deriveKey("wrong-password",salt);
+await crypto.subtle.decrypt({name:"AES-GCM",iv},k3,ct);}catch(e){wrongFailed=true;}
+console.log("wrongFailed="+wrongFailed);
+})();
+"""], capture_output=True, text=True)
+check("crypto round-trip + wrong password rejected",
+      '"hello":"SEN"' in node_crypto.stdout and "wrongFailed=true" in node_crypto.stdout)
+
 # secret scan
 alltext = html+js+readme
 check("no secret patterns", not re.search(r"(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN)", alltext))

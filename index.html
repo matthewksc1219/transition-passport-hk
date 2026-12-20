@@ -46,7 +46,7 @@ nav.tabs button{flex:1 1 0;min-width:0;max-width:170px;min-height:58px;border:0;
 nav.tabs button[aria-current="page"]{background:var(--soft);color:var(--brand)}
 label{display:block;font-weight:700;margin:.9rem 0 .3rem}
 .hint{font-weight:400;color:var(--muted);font-size:.86rem;display:block}
-input[type=text],input[type=date],textarea,select.field{width:100%;min-height:56px;padding:.65rem .8rem;border:2px solid var(--line);border-radius:14px;background:#fff}
+input[type=text],input[type=date],input[type=password],textarea,select.field{width:100%;min-height:56px;padding:.65rem .8rem;border:2px solid var(--line);border-radius:14px;background:#fff}
 textarea{min-height:96px;resize:vertical}
 .grid{display:grid;grid-template-columns:1fr;gap:0 1.2rem}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
@@ -62,17 +62,24 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem .4
 .onepage h2{margin:.2rem 0}.onepage h3{margin:1rem 0 .25rem;color:var(--brand);font-size:1.05rem}
 .onepage p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .hidden{display:none!important}
+.starters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.45rem 0 .2rem}
+.starter{min-height:48px;padding:.4rem .8rem;border-radius:999px;border:2px dashed var(--brand);background:#fff;color:var(--brand);cursor:pointer;font-size:.9rem;text-align:left}
+.countdown{font-weight:700;color:var(--brand)}
+.pill.due{background:#fff3d6;color:#7a4d00}
+body.contrast .pill.due{background:#fff;color:#000;border:2px solid #000}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:6.2rem;z-index:30;background:#17352e;color:#fff;padding:.8rem 1.2rem;border-radius:999px;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 dialog{border:2px solid var(--line);border-radius:var(--radius);max-width:min(560px,92vw);padding:1.3rem;color:var(--ink)}
 dialog::backdrop{background:rgba(10,40,34,.5)}
 footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font-size:.86rem}
 .skip{position:absolute;left:-9999px}.skip:focus{left:.5rem;top:.5rem;z-index:99;background:#fff;padding:.6rem 1rem;border-radius:10px}
 @media(max-width:560px){header{padding:.45rem .7rem}.hrow img{width:34px;height:34px}h1{font-size:1.02rem}.hsub{font-size:.72rem}header select{min-height:44px;padding:.2rem .4rem}}
+@page{size:A4;margin:14mm}
 @media print{
   header,nav.tabs,.noprint,footer,.toast{display:none!important}
   body{background:#fff}main{padding:0;max-width:none}
   section{display:none!important}section#printSection{display:block!important}
   .onepage{border:2px solid #000}
+  .onepage h3{break-after:avoid}.onepage p{break-inside:avoid}
 }
 </style>
 </head>
@@ -81,7 +88,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
 <header>
   <div class="hrow">
     <img src="assets/icon.svg" alt="">
-    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.0.0</span></div></div>
+    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.1.0</span></div></div>
     <div class="hspacer"></div>
     <label class="hidden" for="langSel" data-i18n="language">語言</label>
     <select id="langSel" aria-label="Language">
@@ -146,17 +153,28 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       </div>
       <label for="f-strengths"><span data-i18n="strengths">強項同閃光點</span><span class="hint" data-i18n="strengthsHint">先寫叻嘅地方：記性、畫畫、幫人、專注嘅興趣……</span></label>
       <textarea id="f-strengths" data-field="strengths"></textarea>
+      <div class="starters" data-starters="strengths" aria-label="sentence starters"></div>
+      <label for="f-childVoice"><span data-i18n="childVoice">孩子自己點講</span><span class="hint" data-i18n="childVoiceHint">用孩子自己嘅說話：咩對我重要、我想老師知啲乜。寫唔到都唔緊要，家長代記都可以標明</span></label>
+      <textarea id="f-childVoice" data-field="childVoice"></textarea>
+      <div class="starters" data-starters="childVoice" aria-label="sentence starters"></div>
       <label for="f-likes" data-i18n="likes">喜好同令佢安心嘅事物</label>
       <textarea id="f-likes" data-field="likes"></textarea>
       <label for="f-communication"><span data-i18n="communication">溝通方式</span><span class="hint" data-i18n="communicationHint">點樣表達需要、點樣最容易明白指示、需唔需要圖卡／手語／輔助工具</span></label>
       <textarea id="f-communication" data-field="communication"></textarea>
+      <div class="starters" data-starters="communication" aria-label="sentence starters"></div>
       <label for="f-sensory"><span data-i18n="sensory">感官需要</span><span class="hint" data-i18n="sensoryHint">聲音、光線、人多、觸感、轉換活動時嘅需要</span></label>
       <textarea id="f-sensory" data-field="sensory"></textarea>
       <label for="f-strategies"><span data-i18n="strategies">有效支援策略</span><span class="hint" data-i18n="strategiesHint">邊啲方法真係幫到：預告、視覺時間表、安靜角、獎勵方式……</span></label>
       <textarea id="f-strategies" data-field="strategies"></textarea>
+      <div class="starters" data-starters="strategies" aria-label="sentence starters"></div>
+      <p class="small muted" data-i18n="starterHint">虛線掣係範例句開頭，撳咗會加入欄位俾你改，唔會代替你判斷。</p>
       <div class="adv-only">
         <label for="f-tricky"><span data-i18n="tricky">遇到困難時點幫</span><span class="hint" data-i18n="trickyHint">唔係標籤，係俾新老師嘅實用提示：先兆、安撫方法、唔好做嘅事</span></label>
         <textarea id="f-tricky" data-field="tricky"></textarea>
+        <label for="f-goodDay"><span data-i18n="goodDay">好日子係點</span><span class="hint" data-i18n="goodDayHint">狀態好嗰陣有咩跡象、咩安排最幫到佢發揮</span></label>
+        <textarea id="f-goodDay" data-field="goodDay"></textarea>
+        <label for="f-hardDay"><span data-i18n="hardDay">困難日子點幫</span><span class="hint" data-i18n="hardDayHint">狀態唔好嗰陣先做咩、減少咩要求、幾時聯絡家長</span></label>
+        <textarea id="f-hardDay" data-field="hardDay"></textarea>
         <label for="f-medical"><span data-i18n="medical">醫療／緊急注意（家長自填）</span><span class="hint" data-i18n="medicalHint">只寫你想交俾學校知嘅；呢度唔係醫療建議，緊急情況請即刻求助</span></label>
         <textarea id="f-medical" data-field="medical"></textarea>
         <label for="f-parentNote" data-i18n="parentNote">家長想講嘅話</label>
@@ -177,6 +195,9 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
         <option value="secondary" data-i18n="transSecondary">升中（小六 → 中一）</option>
         <option value="transfer" data-i18n="transTransfer">轉校</option>
       </select>
+      <label for="transitionDate"><span data-i18n="transitionDate">轉銜目標日子（可留空）</span><span class="hint" data-i18n="transitionDateHint">例如開學日。只喺呢部裝置顯示倒數，唔會推送、唔催促</span></label>
+      <input type="date" id="transitionDate">
+      <p class="countdown" id="countdownText" role="status"></p>
       <p><span class="pill" id="progressText"></span></p>
       <progress id="progressBar" max="100" value="0" aria-label="progress"></progress>
       <div id="checklist"></div>
@@ -237,8 +258,11 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       <h2 data-i18n="backupTitle">備份同還原</h2>
       <div class="notice small" data-i18n="exportWarn">匯出檔案包含你寫嘅內容。請存喺安全地方，唔好隨便傳俾其他人。遮蔽版會刪走醫療／緊急注意。</div>
       <label class="check" style="border:0"><input type="checkbox" id="maskExport"><span data-i18n="maskExport">遮蔽版匯出（刪走醫療／緊急注意）</span></label>
+      <label for="backupPassword"><span data-i18n="backupPassword">備份密碼（加密匯出／匯入用）</span><span class="hint" data-i18n="backupPasswordHint">密碼只喺呢部裝置用嚟加密，唔會儲存、唔會上傳。唔記得密碼就開唔返加密備份，請自己記好</span></label>
+      <input type="password" id="backupPassword" autocomplete="new-password">
       <div class="btnrow">
         <button class="btn" id="exportBtn" data-i18n="exportBtn">匯出備份 JSON</button>
+        <button class="btn secondary" id="exportEncryptedBtn" data-i18n="exportEncryptedBtn">加密匯出備份</button>
         <label class="btn secondary" for="importFile" data-i18n="importBtn">匯入備份</label>
         <input type="file" id="importFile" accept="application/json,.json" class="hidden">
       </div>
@@ -262,7 +286,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
     </div>
     <div class="card">
       <h2 data-i18n="aboutTitle">關於</h2>
-      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.0.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
+      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.1.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
       <p class="small muted" data-i18n="disclaimer">呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。</p>
       <p class="small"><a href="https://sense.edb.gov.hk/tc/integrated-education/commonforms.html" target="_blank" rel="noopener" data-i18n="edbLink">教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）</a></p>
     </div>
