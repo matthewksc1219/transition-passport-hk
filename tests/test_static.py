@@ -14,8 +14,8 @@ html = (ROOT/"index.html").read_text(encoding="utf-8")
 js = (ROOT/"app.js").read_text(encoding="utf-8")
 readme = (ROOT/"README.md").read_text(encoding="utf-8")
 
-check("version.json 1.4.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.4.0")
-check("app version matches", 'APP_VERSION = "1.4.0"' in js)
+check("version.json 1.5.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.5.0")
+check("app version matches", 'APP_VERSION = "1.5.0"' in js)
 check("MIT license", "MIT License" in (ROOT/"LICENSE").read_text())
 check("readme free no-ads MIT", all(k in readme for k in ["MIT","冇廣告","免費"]))
 check("comparison doc with sources", "sense.edb.gov.hk" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
@@ -69,8 +69,8 @@ check("backup password never stored", "backupPassword" in html and "state.backup
 check("copy text has section headings", "【" in js and "onePageSections" in js)
 check("print A4 page rules", "@page{size:A4" in html and "break-inside:avoid" in html)
 check("comparison v1.1 sources", all(k in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8") for k in ["schoolpassport.org/pricing","tes.com","advocatebinder.com","iep-tracker","未核實"]))
-check("changelog v1.4.0", "v1.4.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
-check("sw cache v1.4.0", "v1.4.0" in (ROOT/"sw.js").read_text())
+check("changelog v1.5.0", "v1.5.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+check("sw cache v1.5.0 same-origin only", "v1.5.0" in (ROOT/"sw.js").read_text() and "location.origin" in (ROOT/"sw.js").read_text())
 # crypto round-trip using the app's own deriveKey/b64 helpers extracted from app.js
 helpers = js[js.index("function b64encode"):js.index('$("#exportEncryptedBtn")')]
 node_crypto = subprocess.run(["node","-e", helpers + """
@@ -123,7 +123,7 @@ check("voice privacy disclosure + local request + fallback", all(k in js for k i
 check("voice no recording stored", "MediaRecorder" not in js and "getUserMedia" not in js)
 check("backup health gentle local", all(k in js for k in ["lastExportAt","renderBackupHealth","backupOld","backupNever"]) and "backupHealth" in html)
 ocr = (ROOT/"docs/文件庫OCR評估.md").read_text(encoding="utf-8")
-check("ocr assessment staged conclusion + sources", all(k in ocr for k in ["分階段","IndexedDB","Tesseract.js","Apache-2.0","唔加大型 OCR"]))
+check("ocr assessment staged conclusion + sources", all(k in ocr for k in ["分階段","IndexedDB","Tesseract.js","Apache-2.0","tessdata_fast"]))
 name = (ROOT/"docs/名稱查冊.md").read_text(encoding="utf-8")
 check("name search preliminary not legal advice", all(k in name for k in ["唔係法律意見","未見同名","Transition Passport","冇申請任何嘢","esearch.ipd.gov.hk"]))
 check("comparison v1.3 updated", "v1.3 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
@@ -150,9 +150,9 @@ check("vault XSS-safe name + text preview not executed", "title.textContent = m.
 check("vault object URL revoked", "URL.revokeObjectURL" in js and "vaultRevokePreview" in js)
 check("vault preview image/pdf/text", all(k in js for k in ['startsWith("image/")','"application/pdf"',"createElement(\"iframe\")","createElement(\"img\")"]))
 check("vault linked to doc list + in-vault pill", "vaultFileId" in js and "docInVault" in js and "vaultLinkNew" in js)
-check("no OCR engine added", not re.search(r"tesseract|ocr\.js", html+js, re.I))
+check("ocr engine not in initial html (lazy load)", "tesseract" not in html.lower())
 check("comparison v1.4 updated", "v1.4 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
-check("ocr doc v1.4 prototype noted", "v1.4 已做原型" in ocr)
+check("ocr doc v1.4 prototype + v1.5 ocr noted", "v1.4 已做原型" in ocr and "v1.5 已做可選 OCR" in ocr)
 # vault pure logic in Node: extract whitelist + formatSize + vaultFileType from app.js
 vault_pure = (js[js.index("const VAULT_EXT_TYPES"):js.index("let vaultMetaCache")]
   + js[js.index("function formatSize"):js.index("function vaultFileType")]
@@ -180,6 +180,25 @@ console.log(back.length===big.length && back[123456]===big[123456] && back[29999
 """], capture_output=True, text=True)
 check("chunked b64 large round-trip", node_b64.stdout.strip()=="true")
 
+
+# --- v1.5 optional on-device OCR (Tesseract.js, lazy download, review-first) ---
+check("ocr panel UI ids", all(k in html for k in ["ocrPanel","ocrLang","ocrStart","ocrCancel","ocrClose","ocrStatus","ocrProgress","ocrReview","ocrText","ocrSaveNote","ocrSaveIndex","ocrCopyText","ocrHint"]))
+check("ocr language choices tc/sc/en", all(k in html for k in ['value="chi_tra+eng"','value="chi_sim+eng"','value="eng"',"ocrLangTc","ocrLangSc","ocrLangEn"]))
+check("ocr engine pinned version + SRI", "tesseract.js@7.0.0/dist/tesseract.min.js" in js and "sha384-" in js and "s.integrity" in js and 'crossOrigin = "anonymous"' in js)
+check("ocr lang data tessdata_fast pinned commit, gzip off", "tessdata_fast@87416418657359cb625c412a48b6e1d6d41c29bd" in js and "gzip: false" in js and "@tesseract.js-data" not in js)
+check("ocr lazy: script created on demand, no fetch added", "document.createElement(\"script\")" in js and js.count("fetch(")==1)
+check("ocr image types only png/jpg/webp, pdf honest note", 'OCR_IMAGE_TYPES = new Set(["image/png","image/jpeg","image/webp"])' in js and "ocrPdfNote" in js and "image/gif" not in js[js.index("OCR_IMAGE_TYPES"):js.index("OCR_SIZES_MB")])
+check("ocr size/network/no-upload disclosure", all(k in js for k in ["ocrHint","{size}","OCR_SIZES_MB","Apache-2.0","jsDelivr"]))
+check("ocr progress + cancel race + terminate", all(k in js for k in ["ocrStatusRecognizing","ocrCancelled","Promise.race","terminate()","recognizing text","loading language traineddata"]))
+check("ocr review-first, never auto-fill medical/one-pager", "ocrReviewHint" in js and "ocrText" in js and "p.medical" not in js[js.index("async function ocrSave"):js.index("function renderAll")])
+check("ocr save destinations note/index/copy", all(k in js for k in ["ocrSaveNote","ocrSaveIndex","ocrCopyText","doc.ocrNote","ocrMeta.ocrText","ocrNoLinkedDoc"]))
+check("ocr encrypted plaintext warning before save", "ocrPlainWarn" in js and "ocrMeta.encrypted" in js and "askConfirm(dict.ocrPlainWarn" in js)
+check("ocr demo profile blocked", "function ocrOpenPanel" in js and "profile().demo" in js[js.index("function ocrOpenPanel"):js.index("function ocrSetRunningUI")])
+check("ocr text searchable (doc note + vault index)", "d.ocrNote" in js[js.index("function searchIndex"):js.index("function runGlobalSearch")] and "m.ocrText" in js[js.index("function searchIndex"):js.index("function runGlobalSearch")])
+check("ocr note masked in masked export", 'd.ocrNote = ""' in js)
+check("ocr failure honest fallback", "ocrFail" in js and "ocrEmpty" in js)
+check("comparison v1.5 updated", "v1.5 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
+check("changelog v1.5 ocr", "可選 OCR" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
 
 # secret scan
 alltext = html+js+readme

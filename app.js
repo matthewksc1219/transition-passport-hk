@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.5.0";
 const STORE_KEY = "transitionPassportHK.v1";
 
 const I18N = {
@@ -44,7 +44,7 @@ docName:"文件名稱", docStatus:"狀態", docHave:"已有", docRequested:"已�
 addDoc:"＋ 加入清單", deleteDoc:"刪除", noDocs:"未有文件紀錄。",
 docNameRequired:"請先寫文件名稱",
 backupTitle:"備份同還原",
-exportWarn:"匯出檔案包含你寫嘅內容。請存喺安全地方，唔好隨便傳俾其他人。遮蔽版會刪走醫療／緊急注意。",
+exportWarn:"匯出檔案包含你寫嘅內容。請存喺安全地方，唔好隨便傳俾其他人。遮蔽版會刪走醫療／緊急注意同 OCR 備註。",
 maskExport:"遮蔽版匯出（刪走醫療／緊急注意）", exportBtn:"匯出備份 JSON", importBtn:"匯入備份",
 backupHint:"換手機／平板前先匯出；匯入會取代目前所有檔案，請先確認。",
 importOk:"匯入完成", importFail:"匯入唔到：檔案格式唔啱，現有檔案冇被改動",
@@ -54,7 +54,7 @@ contrast:"高對比", reduceMotion:"減少動畫", wipe:"清除呢部裝置所�
 wipeConfirm:"確定清除呢部裝置上面所有檔案，連本機文件庫嘅檔案？呢個動作冇得還原（已匯出嘅備份唔受影響）。",
 wiped:"已清除，可以重新開始",
 aboutTitle:"關於",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.4.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.5.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
 disclaimer:"呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。",
 edbLink:"教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）",
 footer:"免費 · 冇廣告 · MIT 開源 · 只存你部裝置",
@@ -170,6 +170,23 @@ vaultImportFail:"匯入唔到文件庫包：密碼唔啱、檔案損壞或者格
 vaultImportTooBig:"文件庫包太大（匯入上限總共 50 MB、每個檔案 10 MB），未匯入。",
 backupVaultNote:"留意：呢度嘅 JSON 備份只包文字檔案同清單，唔包本機文件庫嘅檔案本體。文件庫要另外用上面嘅加密匯出包備份。",
 docInVault:"已存文件庫",
+ocrBtn:"辨認文字（OCR）", ocrTitle:"辨認圖片文字（OCR，可選）",
+ocrHint:"撳「開始辨認」先會下載辨認引擎同語言數據（第一次約 {size} MB，需要網絡；之後瀏覽器會快取語言數據）。影像全程喺呢部裝置辨認，唔會上傳。引擎係開源 Tesseract.js（Apache-2.0），經 jsDelivr 下載。",
+ocrLang:"辨認語言", ocrLangTc:"繁體中文＋英文", ocrLangSc:"簡體中文＋英文", ocrLangEn:"英文",
+ocrStart:"開始辨認", ocrCancel:"取消辨認", ocrClose:"收起",
+ocrStatusEngine:"下載緊辨認引擎…", ocrStatusLang:"下載緊語言數據…", ocrStatusCore:"載入緊辨認核心…", ocrStatusRecognizing:"辨認緊文字…",
+ocrDone:"辨認完成。請逐字核對先至儲存或者使用。",
+ocrFail:"辨認唔到：可能冇網絡、引擎下載失敗，或者圖片太模糊。檔案冇被改動，可以自己打字記錄。",
+ocrCancelled:"已取消辨認，冇儲存任何文字。",
+ocrReviewTitle:"待核對文字",
+ocrReviewHint:"OCR 可能認錯字，尤其手寫、歪斜或者細字。請逐字核對、自己修改，確認啱先揀儲存去邊。唔會自動填入醫療欄或者交接一頁紙。",
+ocrSaveNote:"存去文件備註", ocrSaveIndex:"存做搜尋文字", ocrCopyText:"複製文字",
+ocrSavedNote:"已存去文件備註，全檔案搜尋搵得到。", ocrSavedIndex:"已存做搜尋文字，全檔案搜尋搵得到。",
+ocrNoLinkedDoc:"呢個檔案未連結文件清單，未有備註可存。可以先存做搜尋文字，或者複製文字。",
+ocrPdfNote:"PDF 未支援 OCR：請先將嗰頁轉做圖片（PNG／JPG）加入文件庫，再辨認。",
+ocrEmpty:"辨認唔到文字。可以試吓影清楚啲、光線足啲，或者自己打字記錄。",
+ocrPlainWarn:"呢個檔案係加密存入嘅。儲存 OCR 文字會以明文存喺呢部裝置（唔再受檔案密碼保護）。確定要儲存？",
+ocrHasText:"已存 OCR 搜尋文字", ocrNoteTag:"OCR 備註",
 agenda:["孩子近況同強項（家長分享）","新學校支援安排（SENCO／班主任）","溝通同感官需要點配合","轉交文件同同意書進度","跟進事項同下次聯絡時間"],
 questions:["邊位係主要聯絡人（SENCO／班主任）？","有冇學生支援摘要／個別學習計劃？幾時檢討？","測驗考試有冇特別安排？點申請？","孩子唔舒服或者情緒唔好時，學校會點做、點聯絡家長？","家長可以用咩方式同學校保持聯絡？"],
 checkPrimary:["更新交接一頁紙（強項、溝通、感官、策略）","同幼稚園老師傾轉交資料同意書","準備評估／治療報告副本清單","參觀小學，影相俾孩子預習環境","同小學 SENCO／班主任約見面","練習新返學路線同校車安排","準備安慰物／耳機等安心用品","開學後兩星期跟進孩子適應"],
@@ -217,7 +234,7 @@ docName:"文件名称", docStatus:"状态", docHave:"已有", docRequested:"已�
 addDoc:"＋ 加入清单", deleteDoc:"删除", noDocs:"未有文件纪录。",
 docNameRequired:"请先写文件名称",
 backupTitle:"备份和还原",
-exportWarn:"汇出档案包含你写的内容。请存在安全地方，不要随便传给其他人。遮蔽版会删走医疗／紧急注意。",
+exportWarn:"汇出档案包含你写的内容。请存在安全地方，不要随便传给其他人。遮蔽版会删走医疗／紧急注意和 OCR 备注。",
 maskExport:"遮蔽版汇出（删走医疗／紧急注意）", exportBtn:"汇出备份 JSON", importBtn:"汇入备份",
 backupHint:"换手机／平板前先汇出；汇入会取代目前所有档案，请先确认。",
 importOk:"汇入完成", importFail:"汇入不到：档案格式不对，现有档案没有被改动",
@@ -227,7 +244,7 @@ contrast:"高对比", reduceMotion:"减少动画", wipe:"清除这部装置所�
 wipeConfirm:"确定清除这部装置上所有档案，连本机文件库的文件？这个动作不能还原（已汇出的备份不受影响）。",
 wiped:"已清除，可以重新开始",
 aboutTitle:"关于",
-aboutText:"SEN转衔护照 Transition Passport HK v1.4.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
+aboutText:"SEN转衔护照 Transition Passport HK v1.5.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
 disclaimer:"这个工具帮家长整理自己的纪录，不取代学校的学生支援摘要、个别学习计划（IEP）或者专业评估。医疗和紧急安排请跟医生／学校指引。",
 edbLink:"教育局融合教育常用表格（学生支援摘要、IEP、转交资料同意书）",
 footer:"免费 · 没有广告 · MIT 开源 · 只存你部装置",
@@ -343,6 +360,23 @@ vaultImportFail:"汇入不到文件库包：密码不对、文件损坏或者格
 vaultImportTooBig:"文件库包太大（汇入上限总共 50 MB、每个文件 10 MB），未汇入。",
 backupVaultNote:"留意：这里的 JSON 备份只包文字档案和清单，不包本机文件库的文件本体。文件库要另外用上面的加密汇出包备份。",
 docInVault:"已存文件库",
+ocrBtn:"辨认文字（OCR）", ocrTitle:"辨认图片文字（OCR，可选）",
+ocrHint:"按「开始辨认」才会下载辨认引擎和语言数据（第一次约 {size} MB，需要网络；之后浏览器会快取语言数据）。影像全程在这部装置辨认，不会上传。引擎是开源 Tesseract.js（Apache-2.0），经 jsDelivr 下载。",
+ocrLang:"辨认语言", ocrLangTc:"繁体中文＋英文", ocrLangSc:"简体中文＋英文", ocrLangEn:"英文",
+ocrStart:"开始辨认", ocrCancel:"取消辨认", ocrClose:"收起",
+ocrStatusEngine:"下载中辨认引擎…", ocrStatusLang:"下载中语言数据…", ocrStatusCore:"载入中辨认核心…", ocrStatusRecognizing:"辨认中文字…",
+ocrDone:"辨认完成。请逐字核对才储存或者使用。",
+ocrFail:"辨认不到：可能没有网络、引擎下载失败，或者图片太模糊。文件没有被改动，可以自己打字记录。",
+ocrCancelled:"已取消辨认，没有储存任何文字。",
+ocrReviewTitle:"待核对文字",
+ocrReviewHint:"OCR 可能认错字，尤其手写、歪斜或者细字。请逐字核对、自己修改，确认对才选储存去哪里。不会自动填入医疗栏或者交接一页纸。",
+ocrSaveNote:"存去文件备注", ocrSaveIndex:"存做搜寻文字", ocrCopyText:"复制文字",
+ocrSavedNote:"已存去文件备注，全档案搜寻找得到。", ocrSavedIndex:"已存做搜寻文字，全档案搜寻找得到。",
+ocrNoLinkedDoc:"这个文件未连结文件清单，未有备注可存。可以先存做搜寻文字，或者复制文字。",
+ocrPdfNote:"PDF 未支援 OCR：请先将那页转做图片（PNG／JPG）加入文件库，再辨认。",
+ocrEmpty:"辨认不到文字。可以试试拍清楚一点、光线足一点，或者自己打字记录。",
+ocrPlainWarn:"这个文件是加密存入的。储存 OCR 文字会以明文存在这部装置（不再受文件密码保护）。确定要储存？",
+ocrHasText:"已存 OCR 搜寻文字", ocrNoteTag:"OCR 备注",
 agenda:["孩子近况和强项（家长分享）","新学校支援安排（SENCO／班主任）","沟通和感官需要怎样配合","转交文件和同意书进度","跟进事项和下次联络时间"],
 questions:["哪位是主要联络人（SENCO／班主任）？","有没有学生支援摘要／个别学习计划？何时检讨？","测验考试有没有特别安排？怎样申请？","孩子不舒服或者情绪不好时，学校会怎样做、怎样联络家长？","家长可以用什么方式和学校保持联络？"],
 checkPrimary:["更新交接一页纸（强项、沟通、感官、策略）","和幼稚园老师谈转交资料同意书","准备评估／治疗报告副本清单","参观小学，拍照给孩子预习环境","和小学 SENCO／班主任约见面","练习新上学路线和校车安排","准备安慰物／耳机等安心用品","开学后两星期跟进孩子适应"],
@@ -390,7 +424,7 @@ docName:"Document name", docStatus:"Status", docHave:"Have it", docRequested:"Re
 addDoc:"+ Add to list", deleteDoc:"Delete", noDocs:"No documents recorded yet.",
 docNameRequired:"Please enter a document name first",
 backupTitle:"Backup and restore",
-exportWarn:"An exported file contains what you wrote. Keep it somewhere safe and do not share it casually. The masked version removes medical / emergency notes.",
+exportWarn:"An exported file contains what you wrote. Keep it somewhere safe and do not share it casually. The masked version removes medical / emergency notes and OCR notes.",
 maskExport:"Masked export (remove medical / emergency notes)", exportBtn:"Export backup JSON", importBtn:"Import backup",
 backupHint:"Export before changing phone or tablet. Importing replaces all current profiles, so please confirm first.",
 importOk:"Import complete", importFail:"Import failed: file format not recognised. Existing profiles were not changed",
@@ -400,7 +434,7 @@ contrast:"High contrast", reduceMotion:"Reduce motion", wipe:"Erase all profiles
 wipeConfirm:"Erase all profiles on this device, including files in the document vault? This cannot be undone (exported backups are not affected).",
 wiped:"Erased. You can start again",
 aboutTitle:"About",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.4.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.5.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
 disclaimer:"This tool helps parents organise their own records. It does not replace the school's Summary of Support for Student, Individual Education Plan (IEP), or professional assessment. Follow doctor and school guidance for medical and emergency arrangements.",
 edbLink:"Education Bureau common forms (Summary of Support, IEP, transfer consent forms)",
 footer:"Free · No ads · MIT open source · This device only",
@@ -516,6 +550,23 @@ vaultImportFail:"Could not import the vault package: wrong password, damaged fil
 vaultImportTooBig:"That vault package is too large (50 MB total, 10 MB per file) and was not imported.",
 backupVaultNote:"Note: this JSON backup covers text records and lists only, not vault file contents. Back up the vault separately with the encrypted export above.",
 docInVault:"In vault",
+ocrBtn:"Recognise text (OCR)", ocrTitle:"Recognise image text (OCR, optional)",
+ocrHint:"The recognition engine and language data download only when you press Start (about {size} MB the first time, needs network; language data is then cached by the browser). The image is recognised entirely on this device and is never uploaded. The engine is open-source Tesseract.js (Apache-2.0), downloaded via jsDelivr.",
+ocrLang:"Recognition language", ocrLangTc:"Traditional Chinese + English", ocrLangSc:"Simplified Chinese + English", ocrLangEn:"English",
+ocrStart:"Start recognition", ocrCancel:"Cancel", ocrClose:"Hide",
+ocrStatusEngine:"Downloading recognition engine…", ocrStatusLang:"Downloading language data…", ocrStatusCore:"Loading recognition core…", ocrStatusRecognizing:"Recognising text…",
+ocrDone:"Recognition finished. Please check every character before saving or using it.",
+ocrFail:"Recognition did not work: there may be no network, the engine download may have failed, or the image may be too blurry. The file was not changed; you can type notes yourself.",
+ocrCancelled:"Recognition cancelled. No text was saved.",
+ocrReviewTitle:"Text to check",
+ocrReviewHint:"OCR can misread characters, especially handwriting, skewed scans or small print. Check and edit it yourself, then choose where to save it. It is never filled into medical fields or the handover one-pager automatically.",
+ocrSaveNote:"Save to document note", ocrSaveIndex:"Save as searchable text", ocrCopyText:"Copy text",
+ocrSavedNote:"Saved to the document note; whole-profile search can find it.", ocrSavedIndex:"Saved as searchable text; whole-profile search can find it.",
+ocrNoLinkedDoc:"This file is not linked to a document-list entry, so there is no note to save to. Save it as searchable text, or copy the text instead.",
+ocrPdfNote:"OCR does not support PDF yet: convert that page to an image (PNG/JPG), add it to the vault, then recognise it.",
+ocrEmpty:"No text was recognised. Try a clearer photo with better light, or type notes yourself.",
+ocrPlainWarn:"This file is stored encrypted. Saving OCR text stores it in plain text on this device (no longer protected by the file password). Save anyway?",
+ocrHasText:"OCR text saved", ocrNoteTag:"OCR note",
 agenda:["How your child is doing and their strengths (parent shares)","Support arrangements at the new school (SENCO / class teacher)","Matching communication and sensory needs","Documents and consent forms progress","Follow-ups and next contact time"],
 questions:["Who is the main contact (SENCO / class teacher)?","Is there a Summary of Support / Individual Education Plan? When is it reviewed?","Are there special arrangements for tests and exams? How do we apply?","If my child is unwell or distressed, what will the school do and how will they contact me?","How can parents stay in touch with the school?"],
 checkPrimary:["Update the handover one-pager (strengths, communication, sensory, strategies)","Talk to the kindergarten about the information-transfer consent form","List copies of assessment / therapy reports","Visit the primary school and take photos to preview the environment","Book a meeting with the primary SENCO / class teacher","Practise the new school route and school-bus arrangement","Prepare comfort items / headphones","Follow up on settling in after two weeks"],
@@ -553,7 +604,7 @@ if (!state.activeId ||!state.profiles.some(p=>p.id===state.activeId)) state.acti
 function normalizeProfile(p){
 ["childVoice","goodDay","hardDay","transitionDate"].forEach(k=>{ if(typeof p[k]!=="string") p[k]="";});
 p.checklist=p.checklist||{}; p.meetings=p.meetings||[]; p.documents=p.documents||[]; p.reviews=p.reviews||[];
-p.documents.forEach(d=>{ if(!d.id) d.id=uid(); d.category=d.category||"other"; d.reviewDate=d.reviewDate||""; d.location=d.location||"";});
+p.documents.forEach(d=>{ if(!d.id) d.id=uid(); d.category=d.category||"other"; d.reviewDate=d.reviewDate||""; d.location=d.location||""; d.ocrNote=d.ocrNote||"";});
 return p;
 }
 function load(){
@@ -905,10 +956,10 @@ const cat = $("#docFilterCat")?.value||"";
 const statusLabel = {have:dict.docHave, requested:dict.docRequested, given:dict.docGiven};
 const rows = p.documents.map((d,i)=>({d,i})).filter(({d})=>
 (!cat || (d.category||"other")===cat) &&
-(!q || [d.name,d.location,docCatLabel(d.category),statusLabel[d.status]||""].join(" ").toLowerCase().includes(q)));
+(!q || [d.name,d.location,d.ocrNote||"",docCatLabel(d.category),statusLabel[d.status]||""].join(" ").toLowerCase().includes(q)));
 if(!rows.length){ wrap.innerHTML = `<p class="muted">${esc(dict.docNoMatch)}</p>`; return;}
 wrap.innerHTML = "<table><tbody>" + rows.map(({d,i})=>
-`<tr><td><strong>${esc(d.name)}</strong><br><span class="pill">${esc(docCatLabel(d.category))}</span>${d.vaultFileId&&vaultMetaCache.some(m=>m.id===d.vaultFileId)?` <span class="pill">${esc(dict.docInVault)}</span>`:""}${docDuePill(d)}${d.location?`<br><span class="small muted">${esc(d.location)}</span>`:""}</td>
+`<tr><td><strong>${esc(d.name)}</strong><br><span class="pill">${esc(docCatLabel(d.category))}</span>${d.vaultFileId&&vaultMetaCache.some(m=>m.id===d.vaultFileId)?` <span class="pill">${esc(dict.docInVault)}</span>`:""}${docDuePill(d)}${d.location?`<br><span class="small muted">${esc(d.location)}</span>`:""}${d.ocrNote?`<br><span class="pill">${esc(dict.ocrNoteTag)}</span> <span class="small muted">${esc(d.ocrNote.slice(0,120))}</span>`:""}</td>
 <td>${esc(statusLabel[d.status]||d.status)}</td>
 <td><button type="button" class="btn secondary" data-doc-del="${i}">${esc(dict.deleteDoc)}</button></td></tr>`).join("") + "</tbody></table>";
 $$("[data-doc-del]", wrap).forEach(b=>b.addEventListener("click", ()=>{
@@ -929,7 +980,7 @@ save(); renderDocs();
 function backupPayload(){
 const mask = $("#maskExport").checked;
 const data = JSON.parse(JSON.stringify(state));
-if (mask) data.profiles.forEach(p=>{ p.medical = "";});
+if (mask) data.profiles.forEach(p=>{ p.medical = ""; (p.documents||[]).forEach(d=>{ d.ocrNote = ""; }); });
 return {mask, payload:{app:"transition-passport-hk", version:APP_VERSION, exportedAt:new Date().toISOString(), masked:mask, state:data}};
 }
 function downloadBlob(blob, name){
@@ -1071,10 +1122,10 @@ items.push({where:dict.searchWhereChecklist,section:"transition",label:dict.tran
 if(text) items.push({where:dict.searchWhereMeeting,section:"meeting",label:dict.meetingRecords,text});});
 (p.reviews||[]).forEach(r=>{ const text=[r.date,r.works,r.adjust,r.discuss].filter(Boolean).join(" ");
 if(text) items.push({where:dict.searchWhereReview,section:"meeting",label:dict.reviewTitle,text});});
-(p.documents||[]).forEach(d=>{ const text=[d.name,docCatLabel(d.category),d.location,d.reviewDate].filter(Boolean).join(" ");
+(p.documents||[]).forEach(d=>{ const text=[d.name,docCatLabel(d.category),d.location,d.reviewDate,d.ocrNote].filter(Boolean).join(" ");
 items.push({where:dict.searchWhereDoc,section:"docs",label:dict.docsTitle,text});});
 vaultMetaCache.filter(m=>m.profileId===p.id).forEach(m=>
-items.push({where:dict.searchWhereDoc,section:"docs",label:dict.vaultTitle,text:[m.name,docCatLabel(m.category)].filter(Boolean).join(" ")}));
+items.push({where:dict.searchWhereDoc,section:"docs",label:dict.vaultTitle,text:[m.name,docCatLabel(m.category),m.ocrText].filter(Boolean).join(" ")}));
 return items;
 }
 function runGlobalSearch(){
@@ -1260,18 +1311,25 @@ const linkedDoc = (p.documents||[]).find(d=>d.id===m.docId);
 metaLine.textContent = [docCatLabel(m.category), formatSize(m.size), m.type,
 dict.vaultAddedOn + " " + new Date(m.addedAt||Date.now()).toLocaleDateString(),
 m.encrypted ? dict.vaultEncryptedTag : dict.vaultPlainTag,
+m.ocrText ? dict.ocrHasText : "",
 linkedDoc ? dict.vaultLinkedDoc + "：" + linkedDoc.name : ""].filter(Boolean).join(" · ");
 item.appendChild(metaLine);
 const row = document.createElement("div"); row.className = "btnrow";
-[["vaultPreview", dict.vaultPreview, "btn secondary"],
- ["vaultDownload", dict.vaultDownload, "btn secondary"],
- ["vaultDelete", dict.vaultDelete, "btn warn"]].forEach(([action,label,cls])=>{
+const actions = [["vaultPreview", dict.vaultPreview, "btn secondary"],
+ ["vaultDownload", dict.vaultDownload, "btn secondary"]];
+if (OCR_IMAGE_TYPES.has(m.type)) actions.push(["vaultOcr", dict.ocrBtn, "btn secondary"]);
+actions.push(["vaultDelete", dict.vaultDelete, "btn warn"]);
+actions.forEach(([action,label,cls])=>{
 const b = document.createElement("button"); b.type = "button"; b.className = cls;
 b.textContent = label; b.dataset.vaultAction = action; b.dataset.vaultId = m.id;
 b.setAttribute("aria-label", label + " · " + m.name);
 row.appendChild(b);
 });
 item.appendChild(row);
+if (m.type === "application/pdf"){
+const pdfNote = document.createElement("p"); pdfNote.className = "small muted";
+pdfNote.textContent = dict.ocrPdfNote; item.appendChild(pdfNote);
+}
 list.appendChild(item);
 });
 renderVaultStorage();
@@ -1437,6 +1495,7 @@ const b = e.target.closest("[data-vault-action]"); if (!b) return;
 const meta = vaultMetaCache.find(m=>m.id===b.dataset.vaultId); if (!meta) return;
 if (b.dataset.vaultAction === "vaultPreview") vaultPreview(meta);
 else if (b.dataset.vaultAction === "vaultDownload") vaultDownload(meta);
+else if (b.dataset.vaultAction === "vaultOcr") ocrOpenPanel(meta);
 else if (b.dataset.vaultAction === "vaultDelete"){
 askConfirm(t().vaultDeleteConfirm.replace("{name}", meta.name), async ()=>{
 try{
@@ -1525,7 +1584,8 @@ profileId: targetProfile.id, docId: null,
 name: String(src.name).slice(0,200), type: src.type, size: Number(src.size)||0,
 addedAt: Number(src.addedAt)||Date.now(),
 category: ["assessment","school","medical","consent","other"].includes(src.category) ? src.category : "other",
-encrypted: !!src.encrypted, salt: String(src.salt||""), iv: String(src.iv||"") };
+encrypted: !!src.encrypted, salt: String(src.salt||""), iv: String(src.iv||""),
+ocrText: typeof src.ocrText==="string" ? src.ocrText.slice(0,20000) : "" };
 const bytes = b64decode(f.dataB64);
 const dataRecord = meta.encrypted ? { id: meta.id, cipher: bytes.buffer }
 : { id: meta.id, blob: new Blob([bytes], {type: meta.type}) };
@@ -1566,6 +1626,135 @@ tx.objectStore("data").clear();
 vaultMetaCache = [];
 }catch(e){}
 }
+
+// ---- v1.5: optional on-device OCR (Tesseract.js, Apache-2.0; engine downloads
+// only when the parent presses Start; the image never leaves this device) ----
+const OCR_ENGINE_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+const OCR_ENGINE_SRI = "sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM";
+// tessdata_fast (Apache-2.0), pinned commit; full tessdata chi_tra alone is ~27 MB gz
+const OCR_LANG_PATH = "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@87416418657359cb625c412a48b6e1d6d41c29bd";
+const OCR_IMAGE_TYPES = new Set(["image/png","image/jpeg","image/webp"]);
+const OCR_SIZES_MB = {"chi_tra+eng":11, "chi_sim+eng":11, "eng":8};
+let ocrMeta = null, ocrWorker = null, ocrRunning = false, ocrCancelled = false;
+let ocrEnginePromise = null, ocrCancelReject = null;
+
+function ocrLoadEngine(){
+if (window.Tesseract) return Promise.resolve();
+if (ocrEnginePromise) return ocrEnginePromise;
+ocrEnginePromise = new Promise((resolve, reject)=>{
+const s = document.createElement("script");
+s.src = OCR_ENGINE_URL; s.integrity = OCR_ENGINE_SRI; s.crossOrigin = "anonymous";
+s.onload = ()=>{ if (window.Tesseract) resolve(); else { ocrEnginePromise = null; reject(new Error("no-tesseract")); } };
+s.onerror = ()=>{ ocrEnginePromise = null; s.remove(); reject(new Error("engine-load-fail")); };
+document.head.appendChild(s);
+});
+return ocrEnginePromise;
+}
+function ocrUpdateHint(){
+const el = $("#ocrHint"); if (!el) return;
+el.textContent = t().ocrHint.replace("{size}", OCR_SIZES_MB[$("#ocrLang").value] || 11);
+}
+function ocrSetStatus(msg, pct){
+$("#ocrStatus").textContent = msg;
+const bar = $("#ocrProgress");
+if (typeof pct === "number"){ bar.classList.remove("hidden"); bar.value = Math.max(0, Math.min(100, pct)); }
+}
+function ocrOpenPanel(meta){
+if (profile().demo){ toast(t().vaultDemoNote); return; }
+if (!OCR_IMAGE_TYPES.has(meta.type)) return;
+ocrMeta = meta;
+$("#ocrPanel").classList.remove("hidden");
+$("#ocrFileName").textContent = meta.name;
+$("#ocrReview").classList.add("hidden");
+$("#ocrText").value = meta.ocrText || "";
+if (meta.ocrText) $("#ocrReview").classList.remove("hidden");
+$("#ocrStatus").textContent = "";
+$("#ocrProgress").classList.add("hidden");
+ocrUpdateHint();
+$("#ocrPanel").scrollIntoView({block:"nearest"});
+}
+function ocrSetRunningUI(running){
+$("#ocrStart").disabled = running;
+$("#ocrCancel").classList.toggle("hidden", !running);
+$("#ocrLang").disabled = running;
+}
+async function ocrRun(){
+if (ocrRunning || !ocrMeta) return;
+const dict = t(); const meta = ocrMeta;
+// Encrypted files: password decrypts in memory on this device only (vaultGetBlob)
+let blob;
+try{ blob = await vaultGetBlob(meta); }catch(e){ return; }
+ocrRunning = true; ocrCancelled = false;
+ocrSetRunningUI(true);
+$("#ocrReview").classList.add("hidden");
+ocrSetStatus(dict.ocrStatusEngine, 2);
+const cancelPromise = new Promise((_, reject)=>{ ocrCancelReject = reject; });
+const job = (async ()=>{
+await ocrLoadEngine();
+if (ocrCancelled) throw new Error("cancelled");
+ocrWorker = await Tesseract.createWorker($("#ocrLang").value, 1, {
+langPath: OCR_LANG_PATH, gzip: false,
+logger: m=>{
+if (ocrCancelled) return;
+if (m.status === "loading language traineddata") ocrSetStatus(dict.ocrStatusLang, 10 + Math.round((m.progress||0)*20));
+else if (m.status && m.status.includes("core")) ocrSetStatus(dict.ocrStatusCore, 5);
+else if (m.status === "recognizing text") ocrSetStatus(dict.ocrStatusRecognizing, 30 + Math.round((m.progress||0)*70));
+}});
+if (ocrCancelled){ const w = ocrWorker; ocrWorker = null; try{ await w.terminate(); }catch(e){} throw new Error("cancelled"); }
+const { data } = await ocrWorker.recognize(blob);
+return (data && data.text ? data.text : "").trim();
+})();
+try{
+const text = await Promise.race([job, cancelPromise]);
+$("#ocrText").value = text;
+$("#ocrReview").classList.remove("hidden");
+ocrSetStatus(text ? dict.ocrDone : dict.ocrEmpty, 100);
+}catch(e){
+ocrSetStatus(ocrCancelled ? dict.ocrCancelled : dict.ocrFail);
+$("#ocrProgress").classList.add("hidden");
+}finally{
+ocrRunning = false; ocrCancelReject = null;
+ocrSetRunningUI(false);
+if (ocrWorker){ const w = ocrWorker; ocrWorker = null; try{ await w.terminate(); }catch(e){} }
+}
+}
+$("#ocrStart").addEventListener("click", ocrRun);
+$("#ocrCancel").addEventListener("click", ()=>{
+ocrCancelled = true;
+if (ocrCancelReject) ocrCancelReject(new Error("cancelled"));
+if (ocrWorker){ const w = ocrWorker; ocrWorker = null; w.terminate().catch(()=>{}); }
+});
+$("#ocrClose").addEventListener("click", ()=>{ $("#ocrPanel").classList.add("hidden"); });
+$("#ocrLang").addEventListener("change", ocrUpdateHint);
+async function ocrSave(kind){
+const dict = t(); const p = profile();
+const text = $("#ocrText").value.trim().slice(0, 20000);
+if (!text || !ocrMeta) return;
+const doSave = async ()=>{
+if (kind === "note"){
+const doc = (p.documents||[]).find(d=>d.id===ocrMeta.docId);
+if (!doc){ toast(dict.ocrNoLinkedDoc); return; }
+doc.ocrNote = text; save(); renderDocs(); toast(dict.ocrSavedNote);
+}else{
+ocrMeta.ocrText = text;
+try{
+await vaultTx(["meta"], "readwrite", tx=>{ tx.objectStore("meta").put(ocrMeta); });
+const cached = vaultMetaCache.find(m=>m.id===ocrMeta.id);
+if (cached) cached.ocrText = text;
+toast(dict.ocrSavedIndex);
+await renderVault();
+}catch(e){ toast(dict.vaultQuotaFail); }
+}
+};
+// Saving OCR text from an encrypted file stores plain text: say so first
+if (ocrMeta.encrypted) askConfirm(dict.ocrPlainWarn, doSave); else doSave();
+}
+$("#ocrSaveNote").addEventListener("click", ()=>ocrSave("note"));
+$("#ocrSaveIndex").addEventListener("click", ()=>ocrSave("index"));
+$("#ocrCopyText").addEventListener("click", async ()=>{
+try{ await navigator.clipboard.writeText($("#ocrText").value); toast(t().copied); }
+catch(e){ toast(t().copyFail); }
+});
 
 function renderAll(){
 applyI18n(); applyPrefs(); renderProfiles(); renderForm(); renderStarters();

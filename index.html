@@ -335,6 +335,33 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       <div class="notice small" data-i18n="vaultDemoNote">示範檔案唔可以加入真文件。請先新增自己嘅化名檔案，先至加入文件。</div>
       <p><span class="pill" id="vaultCount" role="status"></span></p>
       <div id="vaultList" aria-live="polite"></div>
+      <div id="ocrPanel" class="hidden">
+        <h3 data-i18n="ocrTitle">辨認圖片文字（OCR，可選）</h3>
+        <p class="small"><strong id="ocrFileName"></strong></p>
+        <p class="small muted" id="ocrHint"></p>
+        <label for="ocrLang" data-i18n="ocrLang">辨認語言</label>
+        <select class="field" id="ocrLang">
+          <option value="chi_tra+eng" data-i18n="ocrLangTc">繁體中文＋英文</option>
+          <option value="chi_sim+eng" data-i18n="ocrLangSc">簡體中文＋英文</option>
+          <option value="eng" data-i18n="ocrLangEn">英文</option>
+        </select>
+        <div class="btnrow">
+          <button class="btn" id="ocrStart" data-i18n="ocrStart">開始辨認</button>
+          <button class="btn secondary hidden" id="ocrCancel" data-i18n="ocrCancel">取消辨認</button>
+          <button class="btn secondary" id="ocrClose" data-i18n="ocrClose">收起</button>
+        </div>
+        <p class="small" id="ocrStatus" role="status"></p>
+        <progress id="ocrProgress" class="hidden" max="100" value="0"></progress>
+        <div id="ocrReview" class="hidden">
+          <label for="ocrText"><span data-i18n="ocrReviewTitle">待核對文字</span><span class="hint" data-i18n="ocrReviewHint">OCR 可能認錯字，尤其手寫、歪斜或者細字。請逐字核對、自己修改，確認啱先揀儲存去邊。唔會自動填入醫療欄或者交接一頁紙。</span></label>
+          <textarea id="ocrText" rows="8"></textarea>
+          <div class="btnrow">
+            <button class="btn" id="ocrSaveNote" data-i18n="ocrSaveNote">存去文件備註</button>
+            <button class="btn secondary" id="ocrSaveIndex" data-i18n="ocrSaveIndex">存做搜尋文字</button>
+            <button class="btn secondary" id="ocrCopyText" data-i18n="ocrCopyText">複製文字</button>
+          </div>
+        </div>
+      </div>
       <label for="vaultFile"><span data-i18n="vaultPick">揀檔案加入文件庫</span><span class="hint" data-i18n="vaultPickHint">PDF／PNG／JPG／WebP／GIF／TXT，每個上限 10 MB；唔收 HTML、SVG、程式檔等可執行內容</span></label>
       <input type="file" class="field" id="vaultFile" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif,text/plain,.pdf,.png,.jpg,.jpeg,.webp,.gif,.txt">
       <div class="grid">
@@ -370,7 +397,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
     <div class="card">
       <h2 data-i18n="backupTitle">備份同還原</h2>
       <p><span class="pill" id="backupHealth" role="status"></span></p>
-      <div class="notice small" data-i18n="exportWarn">匯出檔案包含你寫嘅內容。請存喺安全地方，唔好隨便傳俾其他人。遮蔽版會刪走醫療／緊急注意。</div>
+      <div class="notice small" data-i18n="exportWarn">匯出檔案包含你寫嘅內容。請存喺安全地方，唔好隨便傳俾其他人。遮蔽版會刪走醫療／緊急注意同 OCR 備註。</div>
       <label class="check" style="border:0"><input type="checkbox" id="maskExport"><span data-i18n="maskExport">遮蔽版匯出（刪走醫療／緊急注意）</span></label>
       <label for="backupPassword"><span data-i18n="backupPassword">備份密碼（加密匯出／匯入用）</span><span class="hint" data-i18n="backupPasswordHint">密碼只喺呢部裝置用嚟加密，唔會儲存、唔會上傳。唔記得密碼就開唔返加密備份，請自己記好</span></label>
       <input type="password" id="backupPassword" autocomplete="new-password">
@@ -401,7 +428,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
     </div>
     <div class="card">
       <h2 data-i18n="aboutTitle">關於</h2>
-      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.4.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
+      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.5.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
       <p class="small muted" data-i18n="disclaimer">呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。</p>
       <p class="small"><a href="https://sense.edb.gov.hk/tc/integrated-education/commonforms.html" target="_blank" rel="noopener" data-i18n="edbLink">教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）</a></p>
     </div>
