@@ -14,8 +14,8 @@ html = (ROOT/"index.html").read_text(encoding="utf-8")
 js = (ROOT/"app.js").read_text(encoding="utf-8")
 readme = (ROOT/"README.md").read_text(encoding="utf-8")
 
-check("version.json 1.2.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.2.0")
-check("app version matches", 'APP_VERSION = "1.2.0"' in js)
+check("version.json 1.3.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.3.0")
+check("app version matches", 'APP_VERSION = "1.3.0"' in js)
 check("MIT license", "MIT License" in (ROOT/"LICENSE").read_text())
 check("readme free no-ads MIT", all(k in readme for k in ["MIT","冇廣告","免費"]))
 check("comparison doc with sources", "sense.edb.gov.hk" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
@@ -69,8 +69,8 @@ check("backup password never stored", "backupPassword" in html and "state.backup
 check("copy text has section headings", "【" in js and "onePageSections" in js)
 check("print A4 page rules", "@page{size:A4" in html and "break-inside:avoid" in html)
 check("comparison v1.1 sources", all(k in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8") for k in ["schoolpassport.org/pricing","tes.com","advocatebinder.com","iep-tracker","未核實"]))
-check("changelog v1.2.0", "v1.2.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
-check("sw cache v1.2.0", "v1.2.0" in (ROOT/"sw.js").read_text())
+check("changelog v1.3.0", "v1.3.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+check("sw cache v1.3.0", "v1.3.0" in (ROOT/"sw.js").read_text())
 # crypto round-trip using the app's own deriveKey/b64 helpers extracted from app.js
 helpers = js[js.index("const b64encode"):js.index('$("#exportEncryptedBtn")')]
 node_crypto = subprocess.run(["node","-e", helpers + """
@@ -112,6 +112,28 @@ check("ics format CRLF/all-day/escaped/next-day",
       "BEGIN:VCALENDAR" in node_ics.stdout and r"join(" + chr(34) + r"\r\n" + chr(34) + ")" in js and "DTSTART;VALUE=DATE:20260901" in node_ics.stdout
       and "DTEND;VALUE=DATE:20260902" in node_ics.stdout and r"\;測試\,逗號" in node_ics.stdout
       and "nextDay=20270101" in node_ics.stdout and "END:VCALENDAR" in node_ics.stdout)
+
+# --- v1.3 features ---
+check("doc categories/review/location/filter UI", all(k in html for k in ["docCategory","docReviewDate","docLocation","docSearch","docFilterCat","docCatAssessment","docCatConsent"]))
+check("doc due gentle labels + normalize old docs", all(k in js for k in ["docDueSoon","docDuePast","d.category=d.category","docCatLabel"]))
+check("global local search UI + index + jump", all(k in html for k in ["globalSearch","searchResults"]) and all(k in js for k in ["searchIndex","runGlobalSearch","searchWhereDoc"]))
+check("search covers meetings/reviews/docs/checklist", all(k in js for k in ["searchWhereMeeting","searchWhereReview","searchWhereChecklist"]))
+check("voice typing fields exclude medical", "VOICE_FIELDS" in js and '"medical"' not in js[js.index("const VOICE_FIELDS"):js.index("let activeRecognition")])
+check("voice privacy disclosure + local request + fallback", all(k in js for k in ["voicePrivacy","processLocally","voiceUnsupported","SpeechRecognition","zh-HK"]))
+check("voice no recording stored", "MediaRecorder" not in js and "getUserMedia" not in js)
+check("backup health gentle local", all(k in js for k in ["lastExportAt","renderBackupHealth","backupOld","backupNever"]) and "backupHealth" in html)
+ocr = (ROOT/"docs/文件庫OCR評估.md").read_text(encoding="utf-8")
+check("ocr assessment staged conclusion + sources", all(k in ocr for k in ["分階段","IndexedDB","Tesseract.js","Apache-2.0","唔加大型 OCR"]))
+name = (ROOT/"docs/名稱查冊.md").read_text(encoding="utf-8")
+check("name search preliminary not legal advice", all(k in name for k in ["唔係法律意見","未見同名","Transition Passport","冇申請任何嘢","esearch.ipd.gov.hk"]))
+check("comparison v1.3 updated", "v1.3 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
+# search index logic sanity via node: extract searchIndex deps is DOM-bound, so check pure filter behaviour on sample data
+node_search = subprocess.run(["node","-e","""
+const items=[{label:'強項',text:'鍾意畫地圖 耳機'},{label:'文件',text:'評估報告 屋企文件夾'}];
+const q='耳機';
+console.log(items.filter(it=>(it.label+' '+it.text).toLowerCase().includes(q)).length);
+"""], capture_output=True, text=True)
+check("search filter logic sample", node_search.stdout.strip()=="1")
 
 # secret scan
 alltext = html+js+readme

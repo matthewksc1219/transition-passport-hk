@@ -7,7 +7,10 @@
 - **轉銜清單**：升小／升中／轉校三套清單，逐項慢慢做，唔扣分、唔催促；可填轉銜目標日子，本地顯示倒數（唔推送）。
 - **SENCO 會議包**（進階模式）：建議議程、可以問的問題（一掣複製）、會議紀錄、跟進事項連到期日同完成標示；另有「支援是否足夠」檢討紀錄（唔評分，記有用／想調整／下次想傾，可列印）。
 - **日曆匯出 .ics**：轉銜目標日子同未完成跟進到期日，本地生成，匯出前預覽；事件標題通用化（唔寫醫療／診斷細節，化名可揀包唔包），附 Apple／Google／Outlook 匯入教學。
-- **文件清單**（進階模式）：只記名稱同狀態，唔上傳檔案。
+- **文件清單**（進階模式）：分類、到期／檢討日子、存放位置備註、搜尋篩選；只記索引，唔上傳檔案本體（文件庫／OCR 評估見 docs/文件庫OCR評估.md，分階段做）。
+- **全檔案搜尋**：關鍵字本地搜尋欄位／清單／會議／檢討／文件，撳結果跳去相關分頁，唔上傳。
+- **語音填寫**：主要長欄位可語音輸入（裝置支援時，廣東話優先），唔儲存錄音；瀏覽器辨識預設可能經供應商服務處理，程式會明示並喺支援時要求本機辨識，敏感內容建議打字。
+- **備份健康提示**：本地記上次匯出日子，太耐溫和提示，唔催促。
 - **多孩子檔案**：化名切換；示範檔案係虛構人物。
 - **備份還原**：匯出／匯入 JSON，遮蔽版刪走醫療注意；另有密碼加密備份（WebCrypto AES-GCM，密碼只喺裝置用、唔儲存唔上傳，唔記得密碼就開唔返）。
 
@@ -27,7 +30,7 @@
 
 ## 產品比較
 
-見 [docs/COMPARISON.md](docs/COMPARISON.md)。家長試用包（內部文件，未對外派發）見 [docs/家長試用包.md](docs/家長試用包.md)。
+見 [docs/COMPARISON.md](docs/COMPARISON.md)。家長試用包（內部文件，未對外派發）見 [docs/家長試用包.md](docs/家長試用包.md)。文件庫／OCR 評估見 [docs/文件庫OCR評估.md](docs/文件庫OCR評估.md)，名稱初步查冊見 [docs/名稱查冊.md](docs/名稱查冊.md)（唔係法律意見）。
 
 ## 授權
 
@@ -37,4 +40,4 @@ MIT 開源，免費、冇廣告、任何人都可以用。見 [LICENSE](LICENSE)
 
 简体中文：家长自持的 SEN 转衔档案。强项为本、化名、只存本机；升小／升中／转校交接一页纸、转衔清单、SENCO 会议包。免费、没有广告、MIT 开源。
 
-English: A parent-held SEN transition record. Strengths-first with the child's own voice, pseudonym by default, stored only on your device. One-page handover, transition checklists with a target-date countdown, a SENCO meeting pack with follow-up due dates and non-scoring support review notes, privacy-first .ics calendar export with generic event titles, and password-encrypted backup. Free, no ads, MIT open source.
+English: A parent-held SEN transition record. Strengths-first with the child's own voice, pseudonym by default, stored only on your device. One-page handover, transition checklists with a target-date countdown, a SENCO meeting pack with follow-up due dates and non-scoring support review notes, privacy-first .ics calendar export with generic event titles, password-encrypted backup, categorised document index with review dates, whole-record local search, optional voice typing with privacy disclosure, and a gentle backup-health reminder. Free, no ads, MIT open source.

@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const STORE_KEY = "transitionPassportHK.v1";
 
 const I18N = {
@@ -54,7 +54,7 @@ contrast:"高對比", reduceMotion:"減少動畫", wipe:"清除呢部裝置所�
 wipeConfirm:"確定清除呢部裝置上面所有檔案？呢個動作冇得還原（已匯出嘅備份唔受影響）。",
 wiped:"已清除，可以重新開始",
 aboutTitle:"關於",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.2.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.3.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
 disclaimer:"呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。",
 edbLink:"教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）",
 footer:"免費 · 冇廣告 · MIT 開源 · 只存你部裝置",
@@ -108,6 +108,26 @@ copyQuestions:"複製議程同問題",
 demoReviewWorks:"視覺時間表同轉堂預告好幫到佢，朝早入課室安定好多。",
 demoReviewAdjust:"小息人多時想有安靜選擇，唔使一定要留喺操場。",
 demoReviewDiscuss:"下次想傾測驗特別安排同主要聯絡人。",
+searchTitle:"搵返寫過嘅嘢", searchHint:"打關鍵字，喺呢部裝置入面搵欄位、清單、會議、檢討同文件紀錄。唔上傳，慢慢打就得。",
+searchPlaceholder:"例如：耳機、視覺時間表、SENCO", searchBtn:"搜尋", searchClear:"清除",
+searchNoResult:"搵唔到相關內容，試下其他關鍵字，或者檢查係咪揀啱孩子檔案。",
+searchResultCount:"搵到 {count} 項，撳一項會跳去嗰度。",
+searchWhereProfile:"孩子簡介", searchWhereChecklist:"轉銜清單", searchWhereMeeting:"會議紀錄",
+searchWhereReview:"檢討紀錄", searchWhereDoc:"文件清單",
+voiceBtn:"🎤 語音填寫", voiceStop:"⏹ 停低", voiceListening:"聆聽緊，講完撳「停低」，文字會加入欄位俾你改。",
+voiceUnsupported:"呢個瀏覽器唔支援語音填寫，唔緊要，打字照樣得。",
+voicePrivacy:"語音填寫私隱提示：程式唔儲存錄音；但瀏覽器嘅語音辨識預設可能將聲音交俾瀏覽器供應商嘅服務處理（唔係本機），支援時程式會要求本機辨識。敏感內容建議打字，唔好講身份證號碼等資料。",
+voiceError:"語音辨識停咗（可能冇開咪高峰權限，或者裝置唔支援呢種語言）。打字照樣得，唔使急。",
+voiceAdded:"已加入語音文字，請檢查同修改。",
+docCategory:"分類", docCatAssessment:"評估報告", docCatSchool:"學校文件", docCatMedical:"醫療文件",
+docCatConsent:"同意書", docCatOther:"其他", docReviewDate:"到期／檢討日子（可留空）",
+docLocation:"存放位置備註（可留空）", docLocationHint:"例如「屋企文件夾」「雲端硬碟（自己帳號）」；唔好寫密碼",
+docSearch:"搜尋文件", docFilterAll:"全部類別", docNoMatch:"呢個篩選暫時冇文件，試下清除搜尋。",
+docDueSoon:"就到檢討日子", docDuePast:"檢討日子已到，慢慢安排就好", docReviewOn:"檢討日子",
+backupHealthTitle:"備份健康", backupNever:"未匯出過備份。換裝置或者清瀏覽器資料前，記得先匯出，唔使急，而家做都得。",
+backupRecent:"上次匯出備份：{date}。做得好，繼續定期備份就安心。",
+backupOld:"上次匯出備份係 {date}（超過 90 日）。得閒匯出一次新備份就安心，唔催促。",
+demoDoc1:"評估報告（示範）", demoDoc2:"轉交資料同意書（示範）", demoDocLoc:"屋企文件夾（示範）",
 agenda:["孩子近況同強項（家長分享）","新學校支援安排（SENCO／班主任）","溝通同感官需要點配合","轉交文件同同意書進度","跟進事項同下次聯絡時間"],
 questions:["邊位係主要聯絡人（SENCO／班主任）？","有冇學生支援摘要／個別學習計劃？幾時檢討？","測驗考試有冇特別安排？點申請？","孩子唔舒服或者情緒唔好時，學校會點做、點聯絡家長？","家長可以用咩方式同學校保持聯絡？"],
 checkPrimary:["更新交接一頁紙（強項、溝通、感官、策略）","同幼稚園老師傾轉交資料同意書","準備評估／治療報告副本清單","參觀小學，影相俾孩子預習環境","同小學 SENCO／班主任約見面","練習新返學路線同校車安排","準備安慰物／耳機等安心用品","開學後兩星期跟進孩子適應"],
@@ -165,7 +185,7 @@ contrast:"高对比", reduceMotion:"减少动画", wipe:"清除这部装置所�
 wipeConfirm:"确定清除这部装置上所有档案？这个动作不能还原（已汇出的备份不受影响）。",
 wiped:"已清除，可以重新开始",
 aboutTitle:"关于",
-aboutText:"SEN转衔护照 Transition Passport HK v1.2.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
+aboutText:"SEN转衔护照 Transition Passport HK v1.3.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
 disclaimer:"这个工具帮家长整理自己的纪录，不取代学校的学生支援摘要、个别学习计划（IEP）或者专业评估。医疗和紧急安排请跟医生／学校指引。",
 edbLink:"教育局融合教育常用表格（学生支援摘要、IEP、转交资料同意书）",
 footer:"免费 · 没有广告 · MIT 开源 · 只存你部装置",
@@ -219,6 +239,26 @@ copyQuestions:"复制议程和问题",
 demoReviewWorks:"视觉时间表和转堂预告很帮到他，早上入课室安定很多。",
 demoReviewAdjust:"小息人多时想有安静选择，不用一定要留在操场。",
 demoReviewDiscuss:"下次想谈测验特别安排和主要联络人。",
+searchTitle:"找回写过的内容", searchHint:"输入关键字，在这部装置里面找栏位、清单、会议、检讨和文件纪录。不上传，慢慢输入就可以。",
+searchPlaceholder:"例如：耳机、视觉时间表、SENCO", searchBtn:"搜寻", searchClear:"清除",
+searchNoResult:"找不到相关内容，试试其他关键字，或者检查是否选对孩子档案。",
+searchResultCount:"找到 {count} 项，按一项会跳去那里。",
+searchWhereProfile:"孩子简介", searchWhereChecklist:"转衔清单", searchWhereMeeting:"会议纪录",
+searchWhereReview:"检讨纪录", searchWhereDoc:"文件清单",
+voiceBtn:"🎤 语音填写", voiceStop:"⏹ 停下", voiceListening:"聆听中，讲完按「停下」，文字会加入栏位给你改。",
+voiceUnsupported:"这个浏览器不支持语音填写，没关系，打字照样可以。",
+voicePrivacy:"语音填写私隐提示：程式不储存录音；但浏览器的语音辨识预设可能将声音交由浏览器供应商的服务处理（不是本机），支援时程式会要求本机辨识。敏感内容建议打字，不要讲身份证号码等资料。",
+voiceError:"语音辨识停了（可能没有开麦克风权限，或者装置不支持这种语言）。打字照样可以，不用急。",
+voiceAdded:"已加入语音文字，请检查和修改。",
+docCategory:"分类", docCatAssessment:"评估报告", docCatSchool:"学校文件", docCatMedical:"医疗文件",
+docCatConsent:"同意书", docCatOther:"其他", docReviewDate:"到期／检讨日子（可留空）",
+docLocation:"存放位置备注（可留空）", docLocationHint:"例如「家里文件夾」「云端硬碟（自己帐号）」；不要写密码",
+docSearch:"搜寻文件", docFilterAll:"全部类别", docNoMatch:"这个筛选暂时没有文件，试试清除搜寻。",
+docDueSoon:"快到检讨日子", docDuePast:"检讨日子已到，慢慢安排就好", docReviewOn:"检讨日子",
+backupHealthTitle:"备份健康", backupNever:"未汇出过备份。换装置或者清浏览器资料前，记得先汇出，不用急，现在做也可以。",
+backupRecent:"上次汇出备份：{date}。做得好，继续定期备份就安心。",
+backupOld:"上次汇出备份是 {date}（超过 90 天）。有空汇出一次新备份就安心，不催促。",
+demoDoc1:"评估报告（示范）", demoDoc2:"转交资料同意书（示范）", demoDocLoc:"家里文件夾（示范）",
 agenda:["孩子近况和强项（家长分享）","新学校支援安排（SENCO／班主任）","沟通和感官需要怎样配合","转交文件和同意书进度","跟进事项和下次联络时间"],
 questions:["哪位是主要联络人（SENCO／班主任）？","有没有学生支援摘要／个别学习计划？何时检讨？","测验考试有没有特别安排？怎样申请？","孩子不舒服或者情绪不好时，学校会怎样做、怎样联络家长？","家长可以用什么方式和学校保持联络？"],
 checkPrimary:["更新交接一页纸（强项、沟通、感官、策略）","和幼稚园老师谈转交资料同意书","准备评估／治疗报告副本清单","参观小学，拍照给孩子预习环境","和小学 SENCO／班主任约见面","练习新上学路线和校车安排","准备安慰物／耳机等安心用品","开学后两星期跟进孩子适应"],
@@ -276,7 +316,7 @@ contrast:"High contrast", reduceMotion:"Reduce motion", wipe:"Erase all profiles
 wipeConfirm:"Erase all profiles on this device? This cannot be undone (exported backups are not affected).",
 wiped:"Erased. You can start again",
 aboutTitle:"About",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.2.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.3.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
 disclaimer:"This tool helps parents organise their own records. It does not replace the school's Summary of Support for Student, Individual Education Plan (IEP), or professional assessment. Follow doctor and school guidance for medical and emergency arrangements.",
 edbLink:"Education Bureau common forms (Summary of Support, IEP, transfer consent forms)",
 footer:"Free · No ads · MIT open source · This device only",
@@ -330,6 +370,26 @@ copyQuestions:"Copy agenda and questions",
 demoReviewWorks:"The visual timetable and transition warnings help a lot; mornings in the classroom are much calmer.",
 demoReviewAdjust:"A quiet option at busy recess would help, instead of always staying in the playground.",
 demoReviewDiscuss:"Next time: test special arrangements and the main contact person.",
+searchTitle:"Find what you wrote", searchHint:"Type a keyword to search fields, checklists, meetings, reviews and document records on this device. Nothing is uploaded.",
+searchPlaceholder:"e.g. headphones, visual timetable, SENCO", searchBtn:"Search", searchClear:"Clear",
+searchNoResult:"Nothing matched. Try another keyword, or check the right child profile is selected.",
+searchResultCount:"{count} match(es) found. Tap one to jump there.",
+searchWhereProfile:"About your child", searchWhereChecklist:"Transition checklist", searchWhereMeeting:"Meeting records",
+searchWhereReview:"Review notes", searchWhereDoc:"Document list",
+voiceBtn:"🎤 Voice typing", voiceStop:"⏹ Stop", voiceListening:"Listening… tap Stop when done. The text is added to the field for you to edit.",
+voiceUnsupported:"This browser does not support voice typing. Typing works just as well.",
+voicePrivacy:"Voice typing privacy: this app does not store recordings, but browser speech recognition may by default send audio to the browser vendor's service (not on-device). Where supported, the app requests on-device recognition. Type sensitive content instead, and never say ID numbers.",
+voiceError:"Voice recognition stopped (microphone permission may be off, or this language may not be supported). Typing works fine — no rush.",
+voiceAdded:"Voice text added. Please check and edit it.",
+docCategory:"Category", docCatAssessment:"Assessment report", docCatSchool:"School document", docCatMedical:"Medical document",
+docCatConsent:"Consent form", docCatOther:"Other", docReviewDate:"Expiry / review date (optional)",
+docLocation:"Where it is kept (optional)", docLocationHint:"e.g. “folder at home”, “my own cloud drive”. Never write a password here",
+docSearch:"Search documents", docFilterAll:"All categories", docNoMatch:"No documents match this filter. Try clearing the search.",
+docDueSoon:"Review date coming up", docDuePast:"Review date has arrived — arrange it gently", docReviewOn:"Review date",
+backupHealthTitle:"Backup health", backupNever:"No backup exported yet. Export one before changing device or clearing browser data — no rush, now is fine too.",
+backupRecent:"Last backup exported: {date}. Well done — regular backups keep things safe.",
+backupOld:"Last backup was exported on {date} (over 90 days ago). Export a fresh one when you have a moment — no rushing.",
+demoDoc1:"Assessment report (demo)", demoDoc2:"Information-transfer consent form (demo)", demoDocLoc:"Folder at home (demo)",
 agenda:["How your child is doing and their strengths (parent shares)","Support arrangements at the new school (SENCO / class teacher)","Matching communication and sensory needs","Documents and consent forms progress","Follow-ups and next contact time"],
 questions:["Who is the main contact (SENCO / class teacher)?","Is there a Summary of Support / Individual Education Plan? When is it reviewed?","Are there special arrangements for tests and exams? How do we apply?","If my child is unwell or distressed, what will the school do and how will they contact me?","How can parents stay in touch with the school?"],
 checkPrimary:["Update the handover one-pager (strengths, communication, sensory, strategies)","Talk to the kindergarten about the information-transfer consent form","List copies of assessment / therapy reports","Visit the primary school and take photos to preview the environment","Book a meeting with the primary SENCO / class teacher","Practise the new school route and school-bus arrangement","Prepare comfort items / headphones","Follow up on settling in after two weeks"],
@@ -348,7 +408,7 @@ schoolNow:"", schoolNext:"", strengths:t.demoStrengths, likes:t.demoLikes,
 communication:t.demoComm, sensory:t.demoSensory, strategies:t.demoStrategies,
 childVoice:t.demoChildVoice, goodDay:t.demoGoodDay, hardDay:t.demoHardDay,
 tricky:"", medical:"", parentNote:"", transitionType:"secondary", transitionDate:"",
-checklist:{}, meetings:[], documents:[],
+checklist:{}, meetings:[], documents:[{name:t.demoDoc1,status:"have",category:"assessment",reviewDate:"",location:t.demoDocLoc},{name:t.demoDoc2,status:"requested",category:"consent",reviewDate:"",location:""}],
 reviews:[{date:"", works:t.demoReviewWorks, adjust:t.demoReviewAdjust, discuss:t.demoReviewDiscuss}]};
 }
 function blankProfile(lang){
@@ -359,7 +419,7 @@ medical:"", parentNote:"", transitionType:"primary", transitionDate:"", checklis
 }
 function defaultState(){
 return { lang:"tc", mode:"simple", font:"normal", contrast:false, motion:false,
-profiles:[demoProfile("tc")], activeId:null, hideMedical:false, updateSnooze:0};
+profiles:[demoProfile("tc")], activeId:null, hideMedical:false, updateSnooze:0, lastExportAt:0};
 }
 let state = load();
 if (!state.activeId ||!state.profiles.some(p=>p.id===state.activeId)) state.activeId = state.profiles[0].id;
@@ -367,6 +427,7 @@ if (!state.activeId ||!state.profiles.some(p=>p.id===state.activeId)) state.acti
 function normalizeProfile(p){
 ["childVoice","goodDay","hardDay","transitionDate"].forEach(k=>{ if(typeof p[k]!=="string") p[k]="";});
 p.checklist=p.checklist||{}; p.meetings=p.meetings||[]; p.documents=p.documents||[]; p.reviews=p.reviews||[];
+p.documents.forEach(d=>{ d.category=d.category||"other"; d.reviewDate=d.reviewDate||""; d.location=d.location||"";});
 return p;
 }
 function load(){
@@ -408,6 +469,7 @@ document.title = dict.appName + " Transition Passport HK";
 $$("[data-i18n]").forEach(el=>{ const k = el.dataset.i18n; if (typeof dict[k]==="string") el.textContent = dict[k];});
 $("#langSel").value = state.lang; $("#modeSel").value = state.mode;
 $("#verLabel").textContent = "v" + APP_VERSION;
+const gs=$("#globalSearch"); if(gs) gs.placeholder = dict.searchPlaceholder||"";
 }
 function applyPrefs(){
 document.body.classList.toggle("large", state.font==="large");
@@ -694,22 +756,46 @@ try{ await navigator.clipboard.writeText(text); toast(dict.copied);}
 catch(e){ toast(dict.copyFail);}
 });
 
+function docCatLabel(cat){
+const dict=t();
+return {assessment:dict.docCatAssessment, school:dict.docCatSchool, medical:dict.docCatMedical,
+consent:dict.docCatConsent, other:dict.docCatOther}[cat] || dict.docCatOther;
+}
+function docDuePill(d){
+if(!d.reviewDate) return "";
+const today=new Date().toISOString().slice(0,10);
+const soon=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+if(d.reviewDate<today) return ` <span class="pill due">${esc(t().docDuePast)} · ${esc(d.reviewDate)}</span>`;
+if(d.reviewDate<=soon) return ` <span class="pill due">${esc(t().docDueSoon)} · ${esc(d.reviewDate)}</span>`;
+return ` <span class="pill">${esc(t().docReviewOn)} · ${esc(d.reviewDate)}</span>`;
+}
 function renderDocs(){
 const dict = t(); const p = profile(); const wrap = $("#docList");
 if (!p.documents.length){ wrap.innerHTML = `<p class="muted">${esc(dict.noDocs)}</p>`; return;}
+const q = ($("#docSearch")?.value||"").trim().toLowerCase();
+const cat = $("#docFilterCat")?.value||"";
 const statusLabel = {have:dict.docHave, requested:dict.docRequested, given:dict.docGiven};
-wrap.innerHTML = "<table><tbody>" + p.documents.map((d,i)=>
-`<tr><td>${esc(d.name)}</td><td>${esc(statusLabel[d.status]||d.status)}</td>
+const rows = p.documents.map((d,i)=>({d,i})).filter(({d})=>
+(!cat || (d.category||"other")===cat) &&
+(!q || [d.name,d.location,docCatLabel(d.category),statusLabel[d.status]||""].join(" ").toLowerCase().includes(q)));
+if(!rows.length){ wrap.innerHTML = `<p class="muted">${esc(dict.docNoMatch)}</p>`; return;}
+wrap.innerHTML = "<table><tbody>" + rows.map(({d,i})=>
+`<tr><td><strong>${esc(d.name)}</strong><br><span class="pill">${esc(docCatLabel(d.category))}</span>${docDuePill(d)}${d.location?`<br><span class="small muted">${esc(d.location)}</span>`:""}</td>
+<td>${esc(statusLabel[d.status]||d.status)}</td>
 <td><button type="button" class="btn secondary" data-doc-del="${i}">${esc(dict.deleteDoc)}</button></td></tr>`).join("") + "</tbody></table>";
 $$("[data-doc-del]", wrap).forEach(b=>b.addEventListener("click", ()=>{
 p.documents.splice(Number(b.dataset.docDel),1); save(); renderDocs();
 }));
 }
+$("#docSearch").addEventListener("input", renderDocs);
+$("#docFilterCat").addEventListener("change", renderDocs);
 $("#addDoc").addEventListener("click", ()=>{
 const name = $("#docName").value.trim();
 if (!name){ toast(t().docNameRequired); $("#docName").focus(); return;}
-profile().documents.push({name, status:$("#docStatus").value});
-$("#docName").value = ""; save(); renderDocs();
+profile().documents.push({name, status:$("#docStatus").value, category:$("#docCategory").value,
+reviewDate:$("#docReviewDate").value||"", location:$("#docLocation").value.trim()});
+$("#docName").value = ""; $("#docReviewDate").value=""; $("#docLocation").value="";
+save(); renderDocs();
 });
 
 function backupPayload(){
@@ -742,6 +828,7 @@ const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder
 const out={app:"transition-passport-hk", encrypted:true, version:APP_VERSION, exportedAt:new Date().toISOString(), masked:mask,
 kdf:{name:"PBKDF2",iterations:210000,hash:"SHA-256",salt:b64encode(salt)},
 cipher:{name:"AES-GCM",iv:b64encode(iv)}, data:b64encode(cipher)};
+state.lastExportAt=Date.now(); save(); renderBackupHealth();
 downloadBlob(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),
 "transition-passport-backup-encrypted"+(mask?"-masked":"")+".json");
 }catch(e){ toast(t().cryptoUnsupported);}
@@ -755,6 +842,7 @@ const a = document.createElement("a");
 a.href = URL.createObjectURL(blob);
 a.download = "transition-passport-backup" + (mask?"-masked":"") + ".json";
 a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+state.lastExportAt=Date.now(); save(); renderBackupHealth();
 });
 $("#importFile").addEventListener("change", e=>{
 const file = e.target.files[0]; if (!file) return;
@@ -824,9 +912,103 @@ if (v && v.version && v.version!== APP_VERSION) $("#updateBanner").classList.rem
 }).catch(()=>{});
 }
 
+
+// ---- v1.3: backup health (gentle, local only) ----
+function renderBackupHealth(){
+const el=$("#backupHealth"); if(!el) return;
+const dict=t(); const last=Number(state.lastExportAt||0);
+if(!last){ el.textContent=dict.backupHealthTitle+"："+dict.backupNever; return;}
+const dateStr=new Date(last).toLocaleDateString();
+el.textContent=dict.backupHealthTitle+"："+(Date.now()-last>90*86400000
+? dict.backupOld.replace("{date}",dateStr)
+: dict.backupRecent.replace("{date}",dateStr));
+}
+
+// ---- v1.3: whole-profile local search ----
+function searchIndex(){
+const dict=t(); const p=profile(); const items=[];
+const fields=[["alias",dict.alias],["schoolNow",dict.schoolNow],["schoolNext",dict.schoolNext],
+["strengths",dict.strengths],["childVoice",dict.childVoice],["likes",dict.likes],
+["communication",dict.communication],["sensory",dict.sensory],["strategies",dict.strategies],
+["tricky",dict.tricky],["goodDay",dict.goodDay],["hardDay",dict.hardDay],["parentNote",dict.parentNote]];
+fields.forEach(([key,label])=>{ if(p[key]) items.push({where:dict.searchWhereProfile,section:"home",field:key,label,text:String(p[key])});});
+["checkPrimary","checkSecondary","checkTransfer"].forEach(k=>(dict[k]||[]).forEach(text=>
+items.push({where:dict.searchWhereChecklist,section:"transition",label:dict.transitionTitle,text})));
+(p.meetings||[]).forEach(m=>{ const text=[m.date,m.who,m.notes,m.follow].filter(Boolean).join(" ");
+if(text) items.push({where:dict.searchWhereMeeting,section:"meeting",label:dict.meetingRecords,text});});
+(p.reviews||[]).forEach(r=>{ const text=[r.date,r.works,r.adjust,r.discuss].filter(Boolean).join(" ");
+if(text) items.push({where:dict.searchWhereReview,section:"meeting",label:dict.reviewTitle,text});});
+(p.documents||[]).forEach(d=>{ const text=[d.name,docCatLabel(d.category),d.location,d.reviewDate].filter(Boolean).join(" ");
+items.push({where:dict.searchWhereDoc,section:"docs",label:dict.docsTitle,text});});
+return items;
+}
+function runGlobalSearch(){
+const dict=t(); const q=($("#globalSearch").value||"").trim().toLowerCase();
+const wrap=$("#searchResults"); wrap.innerHTML="";
+if(!q) return;
+const hits=searchIndex().filter(it=>(it.label+" "+it.text).toLowerCase().includes(q)).slice(0,30);
+if(!hits.length){ wrap.innerHTML=`<p class="muted">${esc(dict.searchNoResult)}</p>`; return;}
+wrap.innerHTML=`<p><span class="pill">${esc(dict.searchResultCount.replace("{count}",hits.length))}</span></p>`;
+hits.forEach(hit=>{
+const b=document.createElement("button"); b.type="button"; b.className="search-hit";
+b.innerHTML=`<strong>${esc(hit.where)} · ${esc(hit.label)}</strong><br>${esc(hit.text.slice(0,160))}`;
+b.addEventListener("click",()=>{
+if((hit.section==="meeting"||hit.section==="docs") && state.mode!=="advanced"){
+state.mode="advanced"; save(); applyPrefs(); $("#modeSel").value="advanced";
+}
+showSection(hit.section);
+if(hit.field){ const el=$("#f-"+hit.field); if(el){ el.focus(); el.scrollIntoView({block:"center"});} }
+});
+wrap.appendChild(b);
+});
+}
+$("#globalSearchBtn").addEventListener("click", runGlobalSearch);
+$("#globalSearch").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); runGlobalSearch();}});
+$("#globalSearchClear").addEventListener("click", ()=>{ $("#globalSearch").value=""; $("#searchResults").innerHTML=""; $("#globalSearch").focus();});
+
+// ---- v1.3: voice typing (Web Speech, privacy disclosed, no recording stored) ----
+const VOICE_FIELDS=["strengths","childVoice","likes","communication","sensory","strategies","tricky","goodDay","hardDay","parentNote"];
+let activeRecognition=null, activeVoiceBtn=null;
+function voiceLang(){ return state.lang==="en"?"en-US":state.lang==="sc"?"zh-CN":"zh-HK";}
+function stopVoice(){
+if(activeRecognition){ try{activeRecognition.stop();}catch(e){} }
+}
+function renderVoiceButtons(){
+$$(".voice-btn").forEach(b=>b.remove());
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+VOICE_FIELDS.forEach(field=>{
+const el=$("#f-"+field); if(!el) return;
+const b=document.createElement("button"); b.type="button"; b.className="btn secondary voice-btn";
+b.textContent=t().voiceBtn; b.setAttribute("aria-label", t().voiceBtn+" · "+field);
+if(!SR){ b.disabled=true; b.title=t().voiceUnsupported; }
+b.addEventListener("click",()=>{
+if(activeRecognition){ stopVoice(); return;}
+if(!SR){ toast(t().voiceUnsupported); return;}
+const rec=new SR();
+rec.lang=voiceLang(); rec.interimResults=false; rec.continuous=false;
+if("processLocally" in rec){ try{ rec.processLocally=true; }catch(e){} }
+activeRecognition=rec; activeVoiceBtn=b; b.textContent=t().voiceStop;
+toast(t().voiceListening);
+rec.onresult=e=>{
+let text="";
+for(const res of e.results) if(res.isFinal) text+=res[0].transcript;
+text=text.trim();
+if(text){
+el.value=(el.value? el.value.replace(/\s+$/,"")+" ":"")+text;
+profile()[field]=el.value; save(); toast(t().voiceAdded);
+}
+};
+rec.onerror=()=>{ toast(t().voiceError); };
+rec.onend=()=>{ activeRecognition=null; if(activeVoiceBtn) activeVoiceBtn.textContent=t().voiceBtn; activeVoiceBtn=null; };
+try{ rec.start(); }catch(e){ activeRecognition=null; b.textContent=t().voiceBtn; toast(t().voiceError); }
+});
+el.insertAdjacentElement("afterend", b);
+});
+}
+
 function renderAll(){
 applyI18n(); applyPrefs(); renderProfiles(); renderForm(); renderStarters();
-renderChecklist(); renderMeetings(); renderReviews(); renderDocs(); renderOnePage(); renderIcsPreview();
+renderChecklist(); renderMeetings(); renderReviews(); renderDocs(); renderOnePage(); renderIcsPreview(); renderBackupHealth(); renderVoiceButtons();
 }
 renderAll();
 showSection("home");
