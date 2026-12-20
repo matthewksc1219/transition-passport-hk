@@ -65,6 +65,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem .4
 .starters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.45rem 0 .2rem}
 .starter{min-height:48px;padding:.4rem .8rem;border-radius:999px;border:2px dashed var(--brand);background:#fff;color:var(--brand);cursor:pointer;font-size:.9rem;text-align:left}
 .countdown{font-weight:700;color:var(--brand)}
+.print-only{display:none}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
 .pill.due{background:#fff3d6;color:#7a4d00}
 body.contrast .pill.due{background:#fff;color:#000;border:2px solid #000}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:6.2rem;z-index:30;background:#17352e;color:#fff;padding:.8rem 1.2rem;border-radius:999px;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
@@ -78,6 +80,8 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
   header,nav.tabs,.noprint,footer,.toast{display:none!important}
   body{background:#fff}main{padding:0;max-width:none}
   section{display:none!important}section#printSection{display:block!important}
+  body.printing-reviews section#printSection{display:none!important}
+  body.printing-reviews .print-only{display:block!important}
   .onepage{border:2px solid #000}
   .onepage h3{break-after:avoid}.onepage p{break-inside:avoid}
 }
@@ -88,7 +92,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
 <header>
   <div class="hrow">
     <img src="assets/icon.svg" alt="">
-    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.1.0</span></div></div>
+    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.2.0</span></div></div>
     <div class="hspacer"></div>
     <label class="hidden" for="langSel" data-i18n="language">語言</label>
     <select id="langSel" aria-label="Language">
@@ -203,6 +207,15 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       <div id="checklist"></div>
       <div class="notice small" data-i18n="consentNote">提提你：學校之間轉交 SEN 資料通常要家長同意書。你可以向原校查詢教育局「轉交有特殊教育需要學生資料」家長同意書，簽唔簽由你決定。</div>
     </div>
+    <div class="card noprint">
+      <h3 data-i18n="icsTitle">日曆匯出（.ics）</h3>
+      <p class="muted" data-i18n="icsHint">將轉銜目標日子同未完成嘅會議跟進到期日，匯出做日曆檔，本地生成、唔上傳。事件標題用通用講法，唔寫醫療／診斷細節。</p>
+      <label class="check" style="border:0"><input type="checkbox" id="icsIncludeAlias"><span data-i18n="icsIncludeAlias">事件標題包括化名</span></label>
+      <p><strong data-i18n="icsPreview">匯出前預覽（會入日曆嘅就係呢啲）</strong></p>
+      <div id="icsPreview" aria-live="polite"></div>
+      <div class="btnrow"><button class="btn" id="icsDownload" data-i18n="icsDownload">下載 .ics 日曆檔</button></div>
+      <p class="small muted" data-i18n="icsHow">點匯入：iPhone／iPad 用「檔案」開 .ics 檔揀加入日曆；Google 日曆喺電腦版設定入面揀「匯入及匯出」；Outlook 喺「新增行事曆」揀「從檔案上傳」。唔肯定就唔好匯入，日子照樣喺呢度睇到。</p>
+    </div>
   </section>
 
   <!-- MEETING -->
@@ -214,13 +227,24 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       <ol id="agendaList"></ol>
       <h3 data-i18n="questionTemplate">可以問嘅問題</h3>
       <ul id="questionList"></ul>
+      <div class="btnrow"><button class="btn secondary" id="copyQuestions" data-i18n="copyQuestions">複製議程同問題</button></div>
     </div>
     <div class="card">
       <h3 data-i18n="meetingRecords">會議紀錄</h3>
       <div id="meetingList"></div>
       <div class="btnrow"><button class="btn" id="addMeeting" data-i18n="addMeeting">＋ 新增會議紀錄</button></div>
     </div>
+    <div class="card">
+      <h3 data-i18n="reviewTitle">支援是否足夠 — 檢討紀錄</h3>
+      <p class="muted" data-i18n="reviewHint">唔評分、唔排名。記低邊啲支援真係有用、邊啲想調整、下次想同學校傾乜，開會嗰陣慢慢講。</p>
+      <div id="reviewList"></div>
+      <div class="btnrow">
+        <button class="btn" id="addReview" data-i18n="addReview">＋ 新增檢討紀錄</button>
+        <button class="btn secondary" id="printReviews" data-i18n="printReviews">列印檢討紀錄</button>
+      </div>
+    </div>
   </section>
+  <div class="print-only"><div class="onepage" id="reviewPrintBody"></div></div>
 
   <!-- ONE PAGE -->
   <section id="sec-onepage" class="hidden" aria-labelledby="oneH">
@@ -286,7 +310,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
     </div>
     <div class="card">
       <h2 data-i18n="aboutTitle">關於</h2>
-      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.1.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
+      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.2.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
       <p class="small muted" data-i18n="disclaimer">呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。</p>
       <p class="small"><a href="https://sense.edb.gov.hk/tc/integrated-education/commonforms.html" target="_blank" rel="noopener" data-i18n="edbLink">教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）</a></p>
     </div>

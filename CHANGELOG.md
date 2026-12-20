@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 (2026-12-20)
+- .ics 日曆匯出：轉銜目標日子＋未完成會議跟進到期日，本地生成、匯出前預覽；事件標題通用化唔寫醫療／診斷細節，化名可揀包唔包；附 Apple／Google／Outlook 匯入教學（三語）
+- 「支援是否足夠」檢討紀錄（進階模式會議包）：非評分式，記有用支援／想調整／下次想傾，可列印
+- 家長試用包內部文件（docs/家長試用包.md）：3–5 位試用流程、任務、回饋問題、私隱說明；未對外派發，要批准先接觸
+- 快速複製議程同問題（一掣複製，貼俾學校／自己準備）
+
 ## v1.1.0 (2026-12-20)
 - 深入產品比較更新（docs/COMPARISON.md）：教育局 SENSE／通告 4/2022、Tes Provision Map、School Passport、One Page Profile／Communication & Sensory Passport、家長 IEP 工具、GitHub 開源同類（授權）
 - 密碼加密備份匯出／匯入（WebCrypto AES-GCM + PBKDF2，密碼唔儲存唔上傳；唔記得密碼開唔返）

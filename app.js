@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const STORE_KEY = "transitionPassportHK.v1";
 
 const I18N = {
@@ -54,7 +54,7 @@ contrast:"高對比", reduceMotion:"減少動畫", wipe:"清除呢部裝置所�
 wipeConfirm:"確定清除呢部裝置上面所有檔案？呢個動作冇得還原（已匯出嘅備份唔受影響）。",
 wiped:"已清除，可以重新開始",
 aboutTitle:"關於",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.1.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.2.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
 disclaimer:"呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。",
 edbLink:"教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）",
 footer:"免費 · 冇廣告 · MIT 開源 · 只存你部裝置",
@@ -89,6 +89,25 @@ startersStrengths:["佢最叻係……","同學欣賞佢……","佢專注起上
 startersChildVoice:["我想老師知……","對我最重要係……","我唔舒服嗰陣，希望你……"],
 startersCommunication:["講短句加圖示最容易明白……","佢表達需要嘅方式係……","俾多啲時間佢回應……"],
 startersStrategies:["轉活動前預告……","視覺時間表幫到佢……","完成後具體讚賞……"],
+icsTitle:"日曆匯出（.ics）", icsHint:"將轉銜目標日子同未完成嘅會議跟進到期日，匯出做日曆檔，本地生成、唔上傳。事件標題用通用講法，唔寫醫療／診斷細節。",
+icsIncludeAlias:"事件標題包括化名", icsPreview:"匯出前預覽（會入日曆嘅就係呢啲）",
+icsNoEvents:"暫時未有日子可匯出：填轉銜目標日子，或者喺會議包填跟進到期日。",
+icsDownload:"下載 .ics 日曆檔", icsDone:"已下載日曆檔，跟下面教學匯入就得",
+icsHow:"點匯入：iPhone／iPad 用「檔案」開 .ics 檔揀加入日曆；Google 日曆喺電腦版設定入面揀「匯入及匯出」；Outlook 喺「新增行事曆」揀「從檔案上傳」。唔肯定就唔好匯入，日子照樣喺呢度睇到。",
+icsEventTransition:"轉銜準備日子", icsEventFollow:"學校會議跟進",
+icsDesc:"由 SEN轉銜護照匯出。詳情請睇返你裝置入面嘅檔案，唔好將敏感內容寫入日曆標題。",
+reviewTitle:"支援是否足夠 — 檢討紀錄",
+reviewHint:"唔評分、唔排名。記低邊啲支援真係有用、邊啲想調整、下次想同學校傾乜，開會嗰陣慢慢講。",
+addReview:"＋ 新增檢討紀錄", reviewDate:"檢討日期",
+reviewWorks:"邊啲支援有用", reviewWorksHint:"例如視覺時間表、預告、安靜角……寫低邊樣幫到孩子",
+reviewAdjust:"邊啲想調整", reviewAdjustHint:"唔係邊個做錯，係邊度可以再配合啲",
+reviewDiscuss:"下次想傾", reviewDiscussHint:"下次見 SENCO／班主任想提出嘅事",
+deleteReview:"刪除呢次檢討", noReviews:"未有檢討紀錄。開學後一段時間先記都得，唔使急。",
+printReviews:"列印檢討紀錄", reviewPrintTitle:"支援檢討紀錄（家長整理）",
+copyQuestions:"複製議程同問題",
+demoReviewWorks:"視覺時間表同轉堂預告好幫到佢，朝早入課室安定好多。",
+demoReviewAdjust:"小息人多時想有安靜選擇，唔使一定要留喺操場。",
+demoReviewDiscuss:"下次想傾測驗特別安排同主要聯絡人。",
 agenda:["孩子近況同強項（家長分享）","新學校支援安排（SENCO／班主任）","溝通同感官需要點配合","轉交文件同同意書進度","跟進事項同下次聯絡時間"],
 questions:["邊位係主要聯絡人（SENCO／班主任）？","有冇學生支援摘要／個別學習計劃？幾時檢討？","測驗考試有冇特別安排？點申請？","孩子唔舒服或者情緒唔好時，學校會點做、點聯絡家長？","家長可以用咩方式同學校保持聯絡？"],
 checkPrimary:["更新交接一頁紙（強項、溝通、感官、策略）","同幼稚園老師傾轉交資料同意書","準備評估／治療報告副本清單","參觀小學，影相俾孩子預習環境","同小學 SENCO／班主任約見面","練習新返學路線同校車安排","準備安慰物／耳機等安心用品","開學後兩星期跟進孩子適應"],
@@ -146,7 +165,7 @@ contrast:"高对比", reduceMotion:"减少动画", wipe:"清除这部装置所�
 wipeConfirm:"确定清除这部装置上所有档案？这个动作不能还原（已汇出的备份不受影响）。",
 wiped:"已清除，可以重新开始",
 aboutTitle:"关于",
-aboutText:"SEN转衔护照 Transition Passport HK v1.1.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
+aboutText:"SEN转衔护照 Transition Passport HK v1.2.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
 disclaimer:"这个工具帮家长整理自己的纪录，不取代学校的学生支援摘要、个别学习计划（IEP）或者专业评估。医疗和紧急安排请跟医生／学校指引。",
 edbLink:"教育局融合教育常用表格（学生支援摘要、IEP、转交资料同意书）",
 footer:"免费 · 没有广告 · MIT 开源 · 只存你部装置",
@@ -181,6 +200,25 @@ startersStrengths:["他最擅长是……","同学欣赏他……","他专注起
 startersChildVoice:["我想老师知道……","对我最重要是……","我不舒服时，希望你……"],
 startersCommunication:["讲短句加图示最容易明白……","他表达需要的方式是……","给他多一点时间回应……"],
 startersStrategies:["转活动前预告……","视觉时间表帮到他……","完成后具体赞赏……"],
+icsTitle:"日历汇出（.ics）", icsHint:"将转衔目标日子和未完成的会议跟进到期日，汇出做日历档，本地生成、不上传。事件标题用通用说法，不写医疗／诊断细节。",
+icsIncludeAlias:"事件标题包括化名", icsPreview:"汇出前预览（会入日历的就是这些）",
+icsNoEvents:"暂时未有日子可汇出：填转衔目标日子，或者在会议包填跟进到期日。",
+icsDownload:"下载 .ics 日历档", icsDone:"已下载日历档，跟下面教学汇入就可以",
+icsHow:"怎样汇入：iPhone／iPad 用「档案」开 .ics 档选加入日历；Google 日历在电脑版设定里面选「汇入及汇出」；Outlook 在「新增行事历」选「从档案上传」。不肯定就不要汇入，日子照样在这里看到。",
+icsEventTransition:"转衔准备日子", icsEventFollow:"学校会议跟进",
+icsDesc:"由 SEN转衔护照汇出。详情请看回你装置里面的档案，不要将敏感内容写进日历标题。",
+reviewTitle:"支援是否足够 — 检讨纪录",
+reviewHint:"不评分、不排名。记下哪些支援真的有用、哪些想调整、下次想和学校谈什么，开会时慢慢讲。",
+addReview:"＋ 新增检讨纪录", reviewDate:"检讨日期",
+reviewWorks:"哪些支援有用", reviewWorksHint:"例如视觉时间表、预告、安静角……写下哪样帮到孩子",
+reviewAdjust:"哪些想调整", reviewAdjustHint:"不是谁做错，是哪里可以再配合一点",
+reviewDiscuss:"下次想谈", reviewDiscussHint:"下次见 SENCO／班主任想提出的事",
+deleteReview:"删除这次检讨", noReviews:"未有检讨纪录。开学后一段时间才记也可以，不用急。",
+printReviews:"列印检讨纪录", reviewPrintTitle:"支援检讨纪录（家长整理）",
+copyQuestions:"复制议程和问题",
+demoReviewWorks:"视觉时间表和转堂预告很帮到他，早上入课室安定很多。",
+demoReviewAdjust:"小息人多时想有安静选择，不用一定要留在操场。",
+demoReviewDiscuss:"下次想谈测验特别安排和主要联络人。",
 agenda:["孩子近况和强项（家长分享）","新学校支援安排（SENCO／班主任）","沟通和感官需要怎样配合","转交文件和同意书进度","跟进事项和下次联络时间"],
 questions:["哪位是主要联络人（SENCO／班主任）？","有没有学生支援摘要／个别学习计划？何时检讨？","测验考试有没有特别安排？怎样申请？","孩子不舒服或者情绪不好时，学校会怎样做、怎样联络家长？","家长可以用什么方式和学校保持联络？"],
 checkPrimary:["更新交接一页纸（强项、沟通、感官、策略）","和幼稚园老师谈转交资料同意书","准备评估／治疗报告副本清单","参观小学，拍照给孩子预习环境","和小学 SENCO／班主任约见面","练习新上学路线和校车安排","准备安慰物／耳机等安心用品","开学后两星期跟进孩子适应"],
@@ -238,7 +276,7 @@ contrast:"High contrast", reduceMotion:"Reduce motion", wipe:"Erase all profiles
 wipeConfirm:"Erase all profiles on this device? This cannot be undone (exported backups are not affected).",
 wiped:"Erased. You can start again",
 aboutTitle:"About",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.1.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.2.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
 disclaimer:"This tool helps parents organise their own records. It does not replace the school's Summary of Support for Student, Individual Education Plan (IEP), or professional assessment. Follow doctor and school guidance for medical and emergency arrangements.",
 edbLink:"Education Bureau common forms (Summary of Support, IEP, transfer consent forms)",
 footer:"Free · No ads · MIT open source · This device only",
@@ -273,6 +311,25 @@ startersStrengths:["They are really good at…","Classmates appreciate them for�
 startersChildVoice:["I want my teacher to know…","What matters most to me is…","When I feel unwell, I hope you will…"],
 startersCommunication:["Short sentences with visuals are easiest to understand…","They express needs by…","Give them extra time to respond…"],
 startersStrategies:["Warn before changing activities…","A visual timetable helps by…","Specific praise after finishing…"],
+icsTitle:"Calendar export (.ics)", icsHint:"Export the transition target date and unfinished meeting follow-up due dates as a calendar file, generated locally with no upload. Event titles stay generic and never include medical or diagnosis details.",
+icsIncludeAlias:"Include the pseudonym in event titles", icsPreview:"Preview before export (exactly what goes into the calendar)",
+icsNoEvents:"No dates to export yet: set a transition target date, or add a follow-up due date in the meeting pack.",
+icsDownload:"Download .ics calendar file", icsDone:"Calendar file downloaded — follow the steps below to import it",
+icsHow:"How to import: on iPhone/iPad, open the .ics file in Files and add it to Calendar; in Google Calendar on a computer, use Settings > Import & export; in Outlook, use Add calendar > Upload from file. If unsure, skip importing — the dates still show here.",
+icsEventTransition:"Transition preparation day", icsEventFollow:"School meeting follow-up",
+icsDesc:"Exported from Transition Passport HK. See the record on your device for details; do not put sensitive content in calendar titles.",
+reviewTitle:"Is the support enough? — review notes",
+reviewHint:"No scores, no ranking. Note which support genuinely helps, what you would like adjusted, and what to raise next time, then talk it through at the meeting.",
+addReview:"+ New review note", reviewDate:"Review date",
+reviewWorks:"Support that helps", reviewWorksHint:"For example the visual timetable, advance warnings, the quiet corner — note what helps your child",
+reviewAdjust:"What to adjust", reviewAdjustHint:"Not about anyone doing wrong — where a little more matching would help",
+reviewDiscuss:"To raise next time", reviewDiscussHint:"Things to bring up with the SENCO / class teacher next time",
+deleteReview:"Delete this review note", noReviews:"No review notes yet. Adding one a while after term starts is fine — no rush.",
+printReviews:"Print review notes", reviewPrintTitle:"Support review notes (prepared by the parent)",
+copyQuestions:"Copy agenda and questions",
+demoReviewWorks:"The visual timetable and transition warnings help a lot; mornings in the classroom are much calmer.",
+demoReviewAdjust:"A quiet option at busy recess would help, instead of always staying in the playground.",
+demoReviewDiscuss:"Next time: test special arrangements and the main contact person.",
 agenda:["How your child is doing and their strengths (parent shares)","Support arrangements at the new school (SENCO / class teacher)","Matching communication and sensory needs","Documents and consent forms progress","Follow-ups and next contact time"],
 questions:["Who is the main contact (SENCO / class teacher)?","Is there a Summary of Support / Individual Education Plan? When is it reviewed?","Are there special arrangements for tests and exams? How do we apply?","If my child is unwell or distressed, what will the school do and how will they contact me?","How can parents stay in touch with the school?"],
 checkPrimary:["Update the handover one-pager (strengths, communication, sensory, strategies)","Talk to the kindergarten about the information-transfer consent form","List copies of assessment / therapy reports","Visit the primary school and take photos to preview the environment","Book a meeting with the primary SENCO / class teacher","Practise the new school route and school-bus arrangement","Prepare comfort items / headphones","Follow up on settling in after two weeks"],
@@ -291,13 +348,14 @@ schoolNow:"", schoolNext:"", strengths:t.demoStrengths, likes:t.demoLikes,
 communication:t.demoComm, sensory:t.demoSensory, strategies:t.demoStrategies,
 childVoice:t.demoChildVoice, goodDay:t.demoGoodDay, hardDay:t.demoHardDay,
 tricky:"", medical:"", parentNote:"", transitionType:"secondary", transitionDate:"",
-checklist:{}, meetings:[], documents:[]};
+checklist:{}, meetings:[], documents:[],
+reviews:[{date:"", works:t.demoReviewWorks, adjust:t.demoReviewAdjust, discuss:t.demoReviewDiscuss}]};
 }
 function blankProfile(lang){
 const t = I18N[lang] || I18N.tc;
 return { id: uid(), demo:false, alias:t.newAlias, stage:"primary", schoolNow:"", schoolNext:"",
 strengths:"", childVoice:"", likes:"", communication:"", sensory:"", strategies:"", tricky:"", goodDay:"", hardDay:"",
-medical:"", parentNote:"", transitionType:"primary", transitionDate:"", checklist:{}, meetings:[], documents:[]};
+medical:"", parentNote:"", transitionType:"primary", transitionDate:"", checklist:{}, meetings:[], documents:[], reviews:[]};
 }
 function defaultState(){
 return { lang:"tc", mode:"simple", font:"normal", contrast:false, motion:false,
@@ -308,7 +366,7 @@ if (!state.activeId ||!state.profiles.some(p=>p.id===state.activeId)) state.acti
 
 function normalizeProfile(p){
 ["childVoice","goodDay","hardDay","transitionDate"].forEach(k=>{ if(typeof p[k]!=="string") p[k]="";});
-p.checklist=p.checklist||{}; p.meetings=p.meetings||[]; p.documents=p.documents||[];
+p.checklist=p.checklist||{}; p.meetings=p.meetings||[]; p.documents=p.documents||[]; p.reviews=p.reviews||[];
 return p;
 }
 function load(){
@@ -372,8 +430,8 @@ $$("nav.tabs button").forEach(b=>{
 if (b.dataset.nav===name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
 });
 if (name==="onepage") renderOnePage();
-if (name==="transition") renderChecklist();
-if (name==="meeting") renderMeetings();
+if (name==="transition"){ renderChecklist(); renderIcsPreview();}
+if (name==="meeting"){ renderMeetings(); renderReviews();}
 if (name==="docs") renderDocs();
 window.scrollTo({top:0});
 }
@@ -464,7 +522,7 @@ cd.textContent = days>0? t().countdownFuture.replace("{days}",days)
 }else cd.textContent="";
 }
 $("#transitionDate").addEventListener("change", e=>{
-profile().transitionDate=e.target.value; save(); renderChecklist();
+profile().transitionDate=e.target.value; save(); renderChecklist(); renderIcsPreview();
 });
 $("#transType").addEventListener("change", e=>{
 profile().transitionType = e.target.value; save(); renderChecklist();
@@ -487,11 +545,11 @@ card.innerHTML = `
 <label class="check" style="border:0"><input type="checkbox" data-m-done ${m.followDone?"checked":""}><span>${esc(dict.followDone)}</span></label>
 <p><span class="pill ${(!m.followDone&&m.followDate&&m.followDate<=new Date(Date.now()+7*86400000).toISOString().slice(0,10))?"due":""}">${esc(m.followDone?dict.followCompleted:(m.followDate&&m.followDate<=new Date(Date.now()+7*86400000).toISOString().slice(0,10)?dict.followDueSoon:dict.followWaiting))}</span></p>
 <div class="btnrow"><button type="button" class="btn warn" data-del>${esc(dict.deleteMeeting)}</button></div>`;
-card.querySelectorAll("[data-m]").forEach(el=>el.addEventListener("input", ()=>{ m[el.dataset.m]=el.value; save(); if(el.dataset.m==="followDate") renderMeetings();}));
+card.querySelectorAll("[data-m]").forEach(el=>el.addEventListener("input", ()=>{ m[el.dataset.m]=el.value; save(); if(el.dataset.m==="followDate"){ renderMeetings(); renderIcsPreview();}}));
 const doneBox=card.querySelector("[data-m-done]");
-if(doneBox) doneBox.addEventListener("change", ()=>{ m.followDone=doneBox.checked; save(); renderMeetings();});
+if(doneBox) doneBox.addEventListener("change", ()=>{ m.followDone=doneBox.checked; save(); renderMeetings(); renderIcsPreview();});
 card.querySelector("[data-del]").addEventListener("click", ()=>{
-p.meetings.splice(idx,1); save(); renderMeetings();
+p.meetings.splice(idx,1); save(); renderMeetings(); renderIcsPreview();
 });
 wrap.appendChild(card);
 });
@@ -536,6 +594,104 @@ $("#hideMedical").addEventListener("change", e=>{ state.hideMedical = e.target.c
 $("#copyOnePage").addEventListener("click", async ()=>{
 try{ await navigator.clipboard.writeText(onePageText()); toast(t().copied);}
 catch(e){ toast(t().copyFail);}
+});
+
+
+// ---- v1.2: .ics calendar export (local only, generic titles for privacy) ----
+function icsEscape(s){ return String(s??"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+function icsDay(dateStr){ return dateStr.replace(/-/g,"");}
+function icsNextDay(dateStr){
+const d=new Date(dateStr+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+1);
+return d.toISOString().slice(0,10).replace(/-/g,"");
+}
+function icsEvents(includeAlias){
+const dict=t(); const p=profile(); const events=[];
+const suffix = includeAlias && p.alias ? "（"+p.alias+"）" : "";
+if (p.transitionDate) events.push({date:p.transitionDate, title:dict.icsEventTransition+suffix});
+(p.meetings||[]).forEach(m=>{
+if (m.followDate && !m.followDone) events.push({date:m.followDate, title:dict.icsEventFollow+suffix});
+});
+return events.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+}
+function buildIcs(events, description){
+const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Transition Passport HK//SEN//ZH","CALSCALE:GREGORIAN"];
+events.forEach((ev,i)=>{
+lines.push("BEGIN:VEVENT",
+"UID:transition-passport-"+icsDay(ev.date)+"-"+i+"@local",
+"DTSTAMP:"+stamp,
+"DTSTART;VALUE=DATE:"+icsDay(ev.date),
+"DTEND;VALUE=DATE:"+icsNextDay(ev.date),
+"SUMMARY:"+icsEscape(ev.title),
+"DESCRIPTION:"+icsEscape(description),
+"BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P1D","DESCRIPTION:"+icsEscape(ev.title),"END:VALARM",
+"END:VEVENT");
+});
+lines.push("END:VCALENDAR");
+return lines.join("\r\n")+"\r\n";
+}
+function renderIcsPreview(){
+const wrap=$("#icsPreview"); if(!wrap) return;
+const includeAlias=$("#icsIncludeAlias").checked;
+const events=icsEvents(includeAlias);
+$("#icsDownload").disabled = !events.length;
+wrap.innerHTML = events.length
+? "<ul>"+events.map(ev=>`<li>${esc(ev.date)} · ${esc(ev.title)}</li>`).join("")+"</ul>"
+: `<p class="muted">${esc(t().icsNoEvents)}</p>`;
+}
+$("#icsIncludeAlias").addEventListener("change", renderIcsPreview);
+$("#icsDownload").addEventListener("click", ()=>{
+const events=icsEvents($("#icsIncludeAlias").checked);
+if(!events.length){ toast(t().icsNoEvents); return;}
+downloadBlob(new Blob([buildIcs(events, t().icsDesc)],{type:"text/calendar;charset=utf-8"}),
+"transition-passport-calendar.ics");
+toast(t().icsDone);
+});
+
+// ---- v1.2: support review notes (non-scoring) ----
+function renderReviews(){
+const dict=t(); const p=profile(); const wrap=$("#reviewList"); if(!wrap) return;
+wrap.innerHTML="";
+if(!p.reviews.length){ wrap.innerHTML=`<p class="muted">${esc(dict.noReviews)}</p>`; return;}
+p.reviews.forEach((r,idx)=>{
+const card=document.createElement("div"); card.className="card";
+card.innerHTML=`
+<label>${esc(dict.reviewDate)}<input type="date" data-r="date" value="${esc(r.date||"")}"></label>
+<label>${esc(dict.reviewWorks)}<span class="hint">${esc(dict.reviewWorksHint)}</span><textarea data-r="works">${esc(r.works||"")}</textarea></label>
+<label>${esc(dict.reviewAdjust)}<span class="hint">${esc(dict.reviewAdjustHint)}</span><textarea data-r="adjust">${esc(r.adjust||"")}</textarea></label>
+<label>${esc(dict.reviewDiscuss)}<span class="hint">${esc(dict.reviewDiscussHint)}</span><textarea data-r="discuss">${esc(r.discuss||"")}</textarea></label>
+<div class="btnrow"><button type="button" class="btn warn" data-r-del>${esc(dict.deleteReview)}</button></div>`;
+card.querySelectorAll("[data-r]").forEach(el=>el.addEventListener("input",()=>{ r[el.dataset.r]=el.value; save();}));
+card.querySelector("[data-r-del]").addEventListener("click",()=>{ p.reviews.splice(idx,1); save(); renderReviews();});
+wrap.appendChild(card);
+});
+}
+$("#addReview").addEventListener("click",()=>{
+profile().reviews.unshift({date:new Date().toISOString().slice(0,10), works:"", adjust:"", discuss:""});
+save(); renderReviews();
+});
+$("#printReviews").addEventListener("click",()=>{
+const dict=t(); const p=profile();
+let html=`<p class="pill">${esc(dict.reviewPrintTitle)}</p><h2>${esc(p.alias||dict.newAlias)}</h2>`;
+if(!p.reviews.length) html+=`<p>${esc(dict.noReviews)}</p>`;
+p.reviews.forEach(r=>{
+html+=`<h3>${esc(r.date||dict.reviewDate)}</h3>`
++`<p><strong>${esc(dict.reviewWorks)}：</strong>${esc(r.works||dict.emptyField)}</p>`
++`<p><strong>${esc(dict.reviewAdjust)}：</strong>${esc(r.adjust||dict.emptyField)}</p>`
++`<p><strong>${esc(dict.reviewDiscuss)}：</strong>${esc(r.discuss||dict.emptyField)}</p>`;
+});
+html+=`<p class="small muted" style="margin-top:1rem">${esc(dict.generatedBy)} · ${new Date().toLocaleDateString()}</p>`;
+$("#reviewPrintBody").innerHTML=html;
+document.body.classList.add("printing-reviews");
+window.print();
+setTimeout(()=>document.body.classList.remove("printing-reviews"),300);
+});
+$("#copyQuestions").addEventListener("click", async ()=>{
+const dict=t();
+const text=dict.agendaTemplate+"\n"+dict.agenda.map((x,i)=>(i+1)+". "+x).join("\n")
++"\n\n"+dict.questionTemplate+"\n"+dict.questions.map(x=>"• "+x).join("\n");
+try{ await navigator.clipboard.writeText(text); toast(dict.copied);}
+catch(e){ toast(dict.copyFail);}
 });
 
 function renderDocs(){
@@ -670,7 +826,7 @@ if (v && v.version && v.version!== APP_VERSION) $("#updateBanner").classList.rem
 
 function renderAll(){
 applyI18n(); applyPrefs(); renderProfiles(); renderForm(); renderStarters();
-renderChecklist(); renderMeetings(); renderDocs(); renderOnePage();
+renderChecklist(); renderMeetings(); renderReviews(); renderDocs(); renderOnePage(); renderIcsPreview();
 }
 renderAll();
 showSection("home");

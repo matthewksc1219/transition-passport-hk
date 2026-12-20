@@ -14,8 +14,8 @@ html = (ROOT/"index.html").read_text(encoding="utf-8")
 js = (ROOT/"app.js").read_text(encoding="utf-8")
 readme = (ROOT/"README.md").read_text(encoding="utf-8")
 
-check("version.json 1.1.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.1.0")
-check("app version matches", 'APP_VERSION = "1.1.0"' in js)
+check("version.json 1.2.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.2.0")
+check("app version matches", 'APP_VERSION = "1.2.0"' in js)
 check("MIT license", "MIT License" in (ROOT/"LICENSE").read_text())
 check("readme free no-ads MIT", all(k in readme for k in ["MIT","冇廣告","免費"]))
 check("comparison doc with sources", "sense.edb.gov.hk" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
@@ -35,7 +35,7 @@ check("reduced motion", "prefers-reduced-motion" in html)
 check("demo fictional labelled", "示範" in js and "虛構" in js)
 check("mask export + hide medical", "maskExport" in js and "hideMedical" in js)
 check("import validation", "importFail" in js and "Array.isArray(s.profiles)" in js)
-check("no negative scoring words in UI", not re.search(r"扣分|排名|失敗畫面", html.replace("唔扣分","")))
+check("no negative scoring words in UI", not re.search(r"扣分|排名|失敗畫面", html.replace("唔扣分","").replace("唔排名","")))
 
 # i18n completeness: evaluate the I18N literal with Node for accuracy
 import subprocess
@@ -69,8 +69,8 @@ check("backup password never stored", "backupPassword" in html and "state.backup
 check("copy text has section headings", "【" in js and "onePageSections" in js)
 check("print A4 page rules", "@page{size:A4" in html and "break-inside:avoid" in html)
 check("comparison v1.1 sources", all(k in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8") for k in ["schoolpassport.org/pricing","tes.com","advocatebinder.com","iep-tracker","未核實"]))
-check("changelog v1.1.0", "v1.1.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
-check("sw cache v1.1.0", "v1.1.0" in (ROOT/"sw.js").read_text())
+check("changelog v1.2.0", "v1.2.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+check("sw cache v1.2.0", "v1.2.0" in (ROOT/"sw.js").read_text())
 # crypto round-trip using the app's own deriveKey/b64 helpers extracted from app.js
 helpers = js[js.index("const b64encode"):js.index('$("#exportEncryptedBtn")')]
 node_crypto = subprocess.run(["node","-e", helpers + """
@@ -90,6 +90,28 @@ console.log("wrongFailed="+wrongFailed);
 """], capture_output=True, text=True)
 check("crypto round-trip + wrong password rejected",
       '"hello":"SEN"' in node_crypto.stdout and "wrongFailed=true" in node_crypto.stdout)
+
+# --- v1.2 features ---
+check("ics export UI + preview + alias choice", all(k in html for k in ["icsDownload","icsPreview","icsIncludeAlias","icsHow"]))
+check("ics builder local, no notification/upload", all(k in js for k in ["buildIcs","icsEvents","BEGIN:VCALENDAR","VALUE=DATE"]) and "Notification" not in js)
+check("ics generic titles, no medical in events", "icsEventTransition" in js and "icsEventFollow" in js and "p.medical" not in js[js.index("function icsEvents"):js.index("function buildIcs")])
+check("review notes UI non-scoring", all(k in html for k in ["reviewList","addReview","printReviews"]) and "renderReviews" in js)
+check("review print area", "reviewPrintBody" in html and "printing-reviews" in html and "printing-reviews" in js)
+check("copy agenda+questions", "copyQuestions" in html and "copyQuestions" in js)
+trial = (ROOT/"docs/家長試用包.md").read_text(encoding="utf-8")
+check("parent trial pack internal not distributed", all(k in trial for k in ["未對外派發","Kenny","化名","回饋問題","唔接觸"]))
+check("comparison v1.2 gaps updated", "v1.2 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
+# ICS logic: extract pure helpers and run in Node
+ics_helpers = js[js.index("function icsEscape"):js.index("function renderIcsPreview")]
+node_ics = subprocess.run(["node","-e", ics_helpers + """
+const out = buildIcs([{date:"2026-09-01",title:"轉銜準備日子（小朗）"},{date:"2026-12-31",title:"學校會議跟進;測試,逗號"}], "詳情睇返裝置檔案");
+console.log(out);
+console.log("nextDay=" + icsNextDay("2026-12-31"));
+"""], capture_output=True, text=True)
+check("ics format CRLF/all-day/escaped/next-day",
+      "BEGIN:VCALENDAR" in node_ics.stdout and r"join(" + chr(34) + r"\r\n" + chr(34) + ")" in js and "DTSTART;VALUE=DATE:20260901" in node_ics.stdout
+      and "DTEND;VALUE=DATE:20260902" in node_ics.stdout and r"\;測試\,逗號" in node_ics.stdout
+      and "nextDay=20270101" in node_ics.stdout and "END:VCALENDAR" in node_ics.stdout)
 
 # secret scan
 alltext = html+js+readme
