@@ -70,6 +70,16 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem .4
 .pill.due{background:#fff3d6;color:#7a4d00}
 body.contrast .pill.due{background:#fff;color:#000;border:2px solid #000}
 .voice-btn{margin:.35rem 0 .2rem}.search-hit{display:block;width:100%;text-align:left;margin:.45rem 0;padding:.8rem 1rem;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;min-height:56px}.search-hit strong{color:var(--brand)}
+.vault-item{border:2px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:.7rem 0;background:#fff}
+.vault-item strong{overflow-wrap:anywhere}
+.vault-meta{color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+input[type=file].field{width:100%;min-height:56px;padding:.8rem;border:2px dashed var(--brand);border-radius:14px;background:var(--soft)}
+#vaultPreviewDlg{max-width:min(860px,94vw);width:94vw}
+#vaultPreviewBody img{max-width:100%;height:auto;border-radius:10px}
+#vaultPreviewBody iframe{width:100%;height:min(70vh,640px);border:2px solid var(--line);border-radius:10px;background:#fff}
+#vaultPreviewBody pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto;background:var(--soft);padding:1rem;border-radius:10px;font:inherit}
+.meter{height:18px;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.meter>div{height:100%;background:var(--brand);width:0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:6.2rem;z-index:30;background:#17352e;color:#fff;padding:.8rem 1.2rem;border-radius:999px;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 dialog{border:2px solid var(--line);border-radius:var(--radius);max-width:min(560px,92vw);padding:1.3rem;color:var(--ink)}
 dialog::backdrop{background:rgba(10,40,34,.5)}
@@ -78,8 +88,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
 @media(max-width:560px){header{padding:.45rem .7rem}.hrow img{width:34px;height:34px}h1{font-size:1.02rem}.hsub{font-size:.72rem}header select{min-height:44px;padding:.2rem .4rem}}
 @page{size:A4;margin:14mm}
 @media print{
-  header,nav.tabs,.noprint,footer,.voice-btn{margin:.35rem 0 .2rem}.search-hit{display:block;width:100%;text-align:left;margin:.45rem 0;padding:.8rem 1rem;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;min-height:56px}.search-hit strong{color:var(--brand)}
-.toast{display:none!important}
+  header,nav.tabs,.noprint,footer,.voice-btn,.toast,dialog{display:none!important}
   body{background:#fff}main{padding:0;max-width:none}
   section{display:none!important}section#printSection{display:block!important}
   body.printing-reviews section#printSection{display:none!important}
@@ -94,7 +103,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
 <header>
   <div class="hrow">
     <img src="assets/icon.svg" alt="">
-    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.3.0</span></div></div>
+    <div><h1 data-i18n="appName">SEN轉銜護照</h1><div class="hsub">Transition Passport HK · <span id="verLabel">v1.4.0</span></div></div>
     <div class="hspacer"></div>
     <label class="hidden" for="langSel" data-i18n="language">語言</label>
     <select id="langSel" aria-label="Language">
@@ -150,6 +159,10 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
         <button class="btn warn adv-only" id="deleteProfile" data-i18n="deleteProfile">刪除目前檔案</button>
       </div>
       <p class="small muted" id="savedAt" role="status"></p>
+      <div class="simple-only">
+        <p class="small muted" id="vaultSimpleHint" role="status"></p>
+        <div class="btnrow"><button class="btn secondary" id="vaultSimpleGo" data-i18n="vaultSimpleGo">去進階模式睇文件庫</button></div>
+      </div>
     </div>
 
     <form class="card" id="profileForm" autocomplete="off">
@@ -280,7 +293,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
   <section id="sec-docs" class="hidden" aria-labelledby="docsH">
     <div class="card">
       <h2 id="docsH" data-i18n="docsTitle">文件清單</h2>
-      <p class="muted" data-i18n="docsHint">只記文件名稱同狀態，唔上傳檔案本身。評估報告等正本請自己妥善保管。</p>
+      <p class="muted" data-i18n="docsHint">記文件名稱、分類同狀態；檔案本體可以另外存入下面嘅本機文件庫（只存呢部裝置，唔上傳）。評估報告等正本請自己妥善保管。</p>
       <div class="grid">
         <div><label for="docSearch" data-i18n="docSearch">搜尋文件</label><input type="text" id="docSearch" autocomplete="off"></div>
         <div><label for="docFilterCat" data-i18n="docCategory">分類</label>
@@ -316,6 +329,44 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
       <input type="text" id="docLocation">
       <div class="btnrow"><button class="btn" id="addDoc" data-i18n="addDoc">＋ 加入清單</button></div>
     </div>
+    <div class="card" id="vaultCard">
+      <h2 data-i18n="vaultTitle">本機文件庫（原型）</h2>
+      <p class="muted" data-i18n="vaultHint">家長主動揀檔存入呢部裝置嘅瀏覽器（IndexedDB），唔上傳、冇帳號。只收 PDF、圖片（PNG／JPG／WebP／GIF）同純文字檔，每個檔案上限 10 MB。唔好當唯一副本：瀏覽器可能清理儲存，請另外備份正本。</p>
+      <div class="notice small" data-i18n="vaultDemoNote">示範檔案唔可以加入真文件。請先新增自己嘅化名檔案，先至加入文件。</div>
+      <p><span class="pill" id="vaultCount" role="status"></span></p>
+      <div id="vaultList" aria-live="polite"></div>
+      <label for="vaultFile"><span data-i18n="vaultPick">揀檔案加入文件庫</span><span class="hint" data-i18n="vaultPickHint">PDF／PNG／JPG／WebP／GIF／TXT，每個上限 10 MB；唔收 HTML、SVG、程式檔等可執行內容</span></label>
+      <input type="file" class="field" id="vaultFile" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif,text/plain,.pdf,.png,.jpg,.jpeg,.webp,.gif,.txt">
+      <div class="grid">
+        <div><label for="vaultCategory" data-i18n="docCategory">分類</label>
+          <select class="field" id="vaultCategory">
+            <option value="assessment" data-i18n="docCatAssessment">評估報告</option>
+            <option value="school" data-i18n="docCatSchool">學校文件</option>
+            <option value="medical" data-i18n="docCatMedical">醫療文件</option>
+            <option value="consent" data-i18n="docCatConsent">同意書</option>
+            <option value="other" data-i18n="docCatOther">其他</option>
+          </select></div>
+        <div><label for="vaultLink" data-i18n="vaultLink">連結文件清單</label>
+          <select class="field" id="vaultLink"></select></div>
+      </div>
+      <label class="check" style="border:0"><input type="checkbox" id="vaultEncrypt"><span data-i18n="vaultEncrypt">用密碼加密呢個檔案先存入（建議敏感文件用）</span></label>
+      <label for="vaultPassword"><span data-i18n="vaultPassword">文件庫密碼</span><span class="hint" data-i18n="vaultPasswordHint">加密存入、開啟加密檔、文件庫匯出／匯入都用呢個密碼（最少 8 個字元）。密碼只喺呢部裝置用，唔儲存、唔上傳；唔記得密碼就開唔返加密檔</span></label>
+      <input type="password" id="vaultPassword" autocomplete="new-password">
+      <div class="btnrow"><button class="btn" id="vaultAdd" data-i18n="vaultAdd">加入文件庫</button></div>
+      <h3 data-i18n="vaultStorageTitle">儲存用量</h3>
+      <p class="small" id="vaultStorageText" role="status"></p>
+      <div class="meter" aria-hidden="true"><div id="vaultStorageBar"></div></div>
+      <p class="small muted" id="vaultPersistText" role="status"></p>
+      <div class="btnrow"><button class="btn secondary" id="vaultPersistBtn" data-i18n="vaultPersistBtn">申請持久儲存</button></div>
+      <p class="small muted" data-i18n="vaultStorageWarn">瀏覽器喺磁碟緊張或者你清除網站資料時，可能清走文件庫。重要文件請保留正本同另外備份，唔好只靠呢度。</p>
+      <h3 data-i18n="vaultBackupTitle">文件庫匯出／匯入（加密包）</h3>
+      <p class="small muted" data-i18n="vaultBackupHint">上面嘅 JSON 備份唔包文件庫檔案本體。要搬文件庫去另一部裝置，請用文件庫密碼加密匯出成一個包，再喺新裝置匯入；包入面嘅未加密檔都會被包一層加密。匯入上限總共 50 MB。</p>
+      <div class="btnrow">
+        <button class="btn secondary" id="vaultExportBtn" data-i18n="vaultExportBtn">加密匯出文件庫</button>
+        <label class="btn secondary" for="vaultImportFile" data-i18n="vaultImportBtn">匯入文件庫包</label>
+        <input type="file" id="vaultImportFile" accept="application/json,.json" class="hidden">
+      </div>
+    </div>
     <div class="card">
       <h2 data-i18n="backupTitle">備份同還原</h2>
       <p><span class="pill" id="backupHealth" role="status"></span></p>
@@ -330,6 +381,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
         <input type="file" id="importFile" accept="application/json,.json" class="hidden">
       </div>
       <p class="small muted" data-i18n="backupHint">換手機／平板前先匯出；匯入會取代目前所有檔案，請先確認。</p>
+      <p class="small muted" data-i18n="backupVaultNote">留意：呢度嘅 JSON 備份只包文字檔案同清單，唔包本機文件庫嘅檔案本體。文件庫要另外用上面嘅加密匯出包備份。</p>
     </div>
   </section>
 
@@ -349,7 +401,7 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
     </div>
     <div class="card">
       <h2 data-i18n="aboutTitle">關於</h2>
-      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.3.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
+      <p data-i18n="aboutText">SEN轉銜護照 Transition Passport HK v1.4.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。</p>
       <p class="small muted" data-i18n="disclaimer">呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。</p>
       <p class="small"><a href="https://sense.edb.gov.hk/tc/integrated-education/commonforms.html" target="_blank" rel="noopener" data-i18n="edbLink">教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）</a></p>
     </div>
@@ -371,6 +423,14 @@ footer{max-width:1100px;margin:auto;padding:0 .9rem 2rem;color:var(--muted);font
   <p id="confirmText"></p>
   <div class="btnrow"><button class="btn warn" id="confirmYes" data-i18n="confirmYes">確定</button>
   <button class="btn secondary" id="confirmNo" data-i18n="confirmNo">取消</button></div>
+</dialog>
+<dialog id="vaultPreviewDlg" aria-labelledby="vaultPreviewTitle">
+  <h3 id="vaultPreviewTitle"></h3>
+  <div id="vaultPreviewBody"></div>
+  <div class="btnrow">
+    <button class="btn secondary" id="vaultPreviewDownload" data-i18n="vaultDownload">下載返呢個檔案</button>
+    <button class="btn" id="vaultPreviewClose" data-i18n="vaultPreviewClose">關閉預覽</button>
+  </div>
 </dialog>
 <div class="toast hidden" id="toast" role="status"></div>
 

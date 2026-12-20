@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "1.4.0";
 const STORE_KEY = "transitionPassportHK.v1";
 
 const I18N = {
@@ -10,7 +10,7 @@ updateAvailable:"有新版本可用，重新整理頁面即可更新。你的檔
 updateNow:"立即更新", updateLater:"稍後 7 日",
 heroPill:"家長自持 · 化名 · 只存呢部裝置", heroTitle:"唔使每次由頭講過",
 heroText:"將孩子嘅強項、溝通方式同有效支援寫低一次。升小、升中、轉校或者見 SENCO 嗰陣，一頁紙交接，慢慢嚟，唔使急。",
-privacyNote:"私隱：所有內容只存喺你呢部裝置嘅瀏覽器，唔上傳、冇帳號、冇廣告、唔接外部 AI。建議用化名，唔好寫身份證號碼。",
+privacyNote:"私隱：所有內容只存喺你呢部裝置嘅瀏覽器（文字檔案同本機文件庫），唔上傳、冇帳號、冇廣告、唔接外部 AI。建議用化名，唔好寫身份證號碼。",
 goOnePage:"睇交接一頁紙", goChecklist:"轉銜清單", readAloud:"朗讀呢頁", stopRead:"停止朗讀",
 profiles:"孩子檔案（化名）", profilesHint:"可以為每個孩子開一份檔案。示範檔案係虛構人物，隨時可以刪除。",
 addProfile:"＋ 新增檔案", deleteProfile:"刪除目前檔案", demoTag:"（示範·虛構）",
@@ -39,7 +39,7 @@ onePageTitle:"交接一頁紙", onePageHint:"俾新老師／SENCO 快速認識�
 print:"列印／儲存 PDF", copyText:"複製文字", copied:"已複製，可以貼俾學校",
 copyFail:"複製唔到，請用列印／儲存 PDF", hideMedical:"列印時遮蔽醫療／緊急注意",
 onePageOf:"轉銜交接一頁紙", emptyField:"（未填寫）", generatedBy:"由家長用 SEN轉銜護照整理 · 化名檔案",
-docsTitle:"文件清單", docsHint:"只記文件名稱同狀態，唔上傳檔案本身。評估報告等正本請自己妥善保管。",
+docsTitle:"文件清單", docsHint:"記文件名稱、分類同狀態；檔案本體可以另外存入下面嘅本機文件庫（只存呢部裝置，唔上傳）。評估報告等正本請自己妥善保管。",
 docName:"文件名稱", docStatus:"狀態", docHave:"已有", docRequested:"已申請／等緊", docGiven:"已交俾學校",
 addDoc:"＋ 加入清單", deleteDoc:"刪除", noDocs:"未有文件紀錄。",
 docNameRequired:"請先寫文件名稱",
@@ -51,10 +51,10 @@ importOk:"匯入完成", importFail:"匯入唔到：檔案格式唔啱，現有�
 importConfirm:"匯入會取代目前所有檔案，確定繼續？",
 settings:"設定同無障礙", fontSize:"字體大小", fontNormal:"標準", fontLarge:"大字", fontXLarge:"特大字",
 contrast:"高對比", reduceMotion:"減少動畫", wipe:"清除呢部裝置所有檔案",
-wipeConfirm:"確定清除呢部裝置上面所有檔案？呢個動作冇得還原（已匯出嘅備份唔受影響）。",
+wipeConfirm:"確定清除呢部裝置上面所有檔案，連本機文件庫嘅檔案？呢個動作冇得還原（已匯出嘅備份唔受影響）。",
 wiped:"已清除，可以重新開始",
 aboutTitle:"關於",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.3.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.4.0。免費、冇廣告、MIT 開源，任何人都可以用。唔需要 AI Key，本機功能全部照用；為咗私隱，呢個程式唔接外部 AI。",
 disclaimer:"呢個工具幫家長整理自己嘅紀錄，唔取代學校嘅學生支援摘要、個別學習計劃（IEP）或者專業評估。醫療同緊急安排請跟醫生／學校指引。",
 edbLink:"教育局融合教育常用表格（學生支援摘要、IEP、轉交資料同意書）",
 footer:"免費 · 冇廣告 · MIT 開源 · 只存你部裝置",
@@ -128,6 +128,48 @@ backupHealthTitle:"備份健康", backupNever:"未匯出過備份。換裝置或
 backupRecent:"上次匯出備份：{date}。做得好，繼續定期備份就安心。",
 backupOld:"上次匯出備份係 {date}（超過 90 日）。得閒匯出一次新備份就安心，唔催促。",
 demoDoc1:"評估報告（示範）", demoDoc2:"轉交資料同意書（示範）", demoDocLoc:"屋企文件夾（示範）",
+vaultTitle:"本機文件庫（原型）",
+vaultHint:"家長主動揀檔存入呢部裝置嘅瀏覽器（IndexedDB），唔上傳、冇帳號。只收 PDF、圖片（PNG／JPG／WebP／GIF）同純文字檔，每個檔案上限 10 MB。唔好當唯一副本：瀏覽器可能清理儲存，請另外備份正本。",
+vaultDemoNote:"示範檔案唔可以加入真文件。請先新增自己嘅化名檔案，先至加入文件。",
+vaultSimpleHint:"本機文件庫有 {count} 個檔案（進階模式管理）。",
+vaultSimpleGo:"去進階模式睇文件庫",
+vaultCount:"呢個檔案有 {count} 個文件庫檔案 · 共 {size}",
+vaultEmpty:"文件庫暫時未有檔案。揀一個 PDF、圖片或者文字檔加入，慢慢嚟。",
+vaultPick:"揀檔案加入文件庫", vaultPickHint:"PDF／PNG／JPG／WebP／GIF／TXT，每個上限 10 MB；唔收 HTML、SVG、程式檔等可執行內容",
+vaultLink:"連結文件清單", vaultLinkNew:"新增一筆清單紀錄", vaultLinkNone:"唔連結清單", vaultLinkedDoc:"已連結清單",
+vaultEncrypt:"用密碼加密呢個檔案先存入（建議敏感文件用）",
+vaultPassword:"文件庫密碼",
+vaultPasswordHint:"加密存入、開啟加密檔、文件庫匯出／匯入都用呢個密碼（最少 8 個字元）。密碼只喺呢部裝置用，唔儲存、唔上傳；唔記得密碼就開唔返加密檔",
+vaultAdd:"加入文件庫", vaultAdded:"已加入文件庫，只存喺呢部裝置。",
+vaultNoFile:"請先揀一個檔案。", vaultTooBig:"呢個檔案超過 10 MB 上限，未加入。請揀細啲嘅檔案，或者先壓縮。",
+vaultBadType:"呢種檔案類型唔收（只收 PDF、PNG、JPG、WebP、GIF、TXT）。未加入任何檔案。",
+vaultUnsupported:"呢個瀏覽器唔支援本機文件庫（IndexedDB）。文件清單照樣用到，檔案正本請自己保管。",
+vaultQuotaFail:"存唔入：裝置儲存空間可能唔夠。請刪走唔需要嘅檔案，或者先備份再清理。",
+vaultEncryptedTag:"已加密", vaultPlainTag:"未加密",
+vaultAddedOn:"加入日子", vaultPreview:"預覽", vaultDownload:"下載返呢個檔案", vaultDelete:"刪除檔案",
+vaultDeleteConfirm:"確定刪除文件庫入面嘅「{name}」？刪除後冇得還原（清單紀錄會保留）。",
+vaultDeleted:"已刪除文件庫檔案。",
+vaultPasswordRequired:"請輸入文件庫密碼（最少 8 個字元）。",
+vaultDecryptFail:"開唔到呢個加密檔：密碼唔啱或者檔案損壞。檔案本身冇被改動，慢慢再試。",
+vaultPreviewClose:"關閉預覽", vaultTextPreview:"純文字預覽（唔會執行入面嘅內容）",
+vaultStorageTitle:"儲存用量",
+vaultStorageText:"呢個程式已用約 {used}，瀏覽器配額約 {quota}（估算）。",
+vaultStorageUnknown:"呢個瀏覽器冇提供儲存用量估算，唔知實際用咗幾多。請唔好當文件庫係唯一副本。",
+vaultPersistYes:"持久儲存：已啟用，瀏覽器冇咁容易自動清走（但清除網站資料仍然會刪走）。",
+vaultPersistNo:"持久儲存：未啟用，瀏覽器喺磁碟緊張時可能清走文件庫。可以撳下面申請。",
+vaultPersistUnknown:"持久儲存：呢個瀏覽器唔支援查詢或者申請。",
+vaultPersistBtn:"申請持久儲存", vaultPersistDone:"已申請持久儲存，結果見上面狀態。",
+vaultStorageWarn:"瀏覽器喺磁碟緊張或者你清除網站資料時，可能清走文件庫。重要文件請保留正本同另外備份，唔好只靠呢度。",
+vaultBackupTitle:"文件庫匯出／匯入（加密包）",
+vaultBackupHint:"上面嘅 JSON 備份唔包文件庫檔案本體。要搬文件庫去另一部裝置，請用文件庫密碼加密匯出成一個包（包所有孩子檔案嘅文件），再喺新裝置匯入；包入面嘅未加密檔都會被包一層加密。匯入上限總共 50 MB。",
+vaultExportBtn:"加密匯出文件庫", vaultImportBtn:"匯入文件庫包",
+vaultExportEmpty:"文件庫未有檔案，未有嘢可匯出。",
+vaultExportDone:"已加密匯出文件庫包。請存喺安全地方，記住密碼。",
+vaultImportOk:"已匯入 {count} 個文件庫檔案。",
+vaultImportFail:"匯入唔到文件庫包：密碼唔啱、檔案損壞或者格式唔啱。現有文件庫冇被改動。",
+vaultImportTooBig:"文件庫包太大（匯入上限總共 50 MB、每個檔案 10 MB），未匯入。",
+backupVaultNote:"留意：呢度嘅 JSON 備份只包文字檔案同清單，唔包本機文件庫嘅檔案本體。文件庫要另外用上面嘅加密匯出包備份。",
+docInVault:"已存文件庫",
 agenda:["孩子近況同強項（家長分享）","新學校支援安排（SENCO／班主任）","溝通同感官需要點配合","轉交文件同同意書進度","跟進事項同下次聯絡時間"],
 questions:["邊位係主要聯絡人（SENCO／班主任）？","有冇學生支援摘要／個別學習計劃？幾時檢討？","測驗考試有冇特別安排？點申請？","孩子唔舒服或者情緒唔好時，學校會點做、點聯絡家長？","家長可以用咩方式同學校保持聯絡？"],
 checkPrimary:["更新交接一頁紙（強項、溝通、感官、策略）","同幼稚園老師傾轉交資料同意書","準備評估／治療報告副本清單","參觀小學，影相俾孩子預習環境","同小學 SENCO／班主任約見面","練習新返學路線同校車安排","準備安慰物／耳機等安心用品","開學後兩星期跟進孩子適應"],
@@ -141,7 +183,7 @@ updateAvailable:"有新版本可用，刷新页面即可更新。你的档案只
 updateNow:"立即更新", updateLater:"稍后 7 天",
 heroPill:"家长自持 · 化名 · 只存这部装置", heroTitle:"不用每次从头讲起",
 heroText:"把孩子的强项、沟通方式和有效支援写一次。升小、升中、转校或者见 SENCO 时，一页纸交接，慢慢来，不用急。",
-privacyNote:"私隐：所有内容只存在你这部装置的浏览器，不上传、没有帐号、没有广告、不接外部 AI。建议用化名，不要写身份证号码。",
+privacyNote:"私隐：所有内容只存在你这部装置的浏览器（文字档案和本机文件库），不上传、没有帐号、没有广告、不接外部 AI。建议用化名，不要写身份证号码。",
 goOnePage:"看交接一页纸", goChecklist:"转衔清单", readAloud:"朗读本页", stopRead:"停止朗读",
 profiles:"孩子档案（化名）", profilesHint:"可以为每个孩子开一份档案。示范档案是虚构人物，随时可以删除。",
 addProfile:"＋ 新增档案", deleteProfile:"删除目前档案", demoTag:"（示范·虚构）",
@@ -170,7 +212,7 @@ onePageTitle:"交接一页纸", onePageHint:"给新老师／SENCO 快速认识�
 print:"列印／储存 PDF", copyText:"复制文字", copied:"已复制，可以贴给学校",
 copyFail:"复制不到，请用列印／储存 PDF", hideMedical:"列印时遮蔽医疗／紧急注意",
 onePageOf:"转衔交接一页纸", emptyField:"（未填写）", generatedBy:"由家长用 SEN转衔护照整理 · 化名档案",
-docsTitle:"文件清单", docsHint:"只记文件名称和状态，不上传文件本身。评估报告等正本请自己妥善保管。",
+docsTitle:"文件清单", docsHint:"记文件名称、分类和状态；文件本体可以另外存入下面的本机文件库（只存这部装置，不上传）。评估报告等正本请自己妥善保管。",
 docName:"文件名称", docStatus:"状态", docHave:"已有", docRequested:"已申请／等待中", docGiven:"已交给学校",
 addDoc:"＋ 加入清单", deleteDoc:"删除", noDocs:"未有文件纪录。",
 docNameRequired:"请先写文件名称",
@@ -182,10 +224,10 @@ importOk:"汇入完成", importFail:"汇入不到：档案格式不对，现有�
 importConfirm:"汇入会取代目前所有档案，确定继续？",
 settings:"设定和无障碍", fontSize:"字体大小", fontNormal:"标准", fontLarge:"大字", fontXLarge:"特大字",
 contrast:"高对比", reduceMotion:"减少动画", wipe:"清除这部装置所有档案",
-wipeConfirm:"确定清除这部装置上所有档案？这个动作不能还原（已汇出的备份不受影响）。",
+wipeConfirm:"确定清除这部装置上所有档案，连本机文件库的文件？这个动作不能还原（已汇出的备份不受影响）。",
 wiped:"已清除，可以重新开始",
 aboutTitle:"关于",
-aboutText:"SEN转衔护照 Transition Passport HK v1.3.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
+aboutText:"SEN转衔护照 Transition Passport HK v1.4.0。免费、没有广告、MIT 开源，任何人都可以用。不需要 AI Key，本机功能全部照用；为了私隐，这个程式不接外部 AI。",
 disclaimer:"这个工具帮家长整理自己的纪录，不取代学校的学生支援摘要、个别学习计划（IEP）或者专业评估。医疗和紧急安排请跟医生／学校指引。",
 edbLink:"教育局融合教育常用表格（学生支援摘要、IEP、转交资料同意书）",
 footer:"免费 · 没有广告 · MIT 开源 · 只存你部装置",
@@ -259,6 +301,48 @@ backupHealthTitle:"备份健康", backupNever:"未汇出过备份。换装置或
 backupRecent:"上次汇出备份：{date}。做得好，继续定期备份就安心。",
 backupOld:"上次汇出备份是 {date}（超过 90 天）。有空汇出一次新备份就安心，不催促。",
 demoDoc1:"评估报告（示范）", demoDoc2:"转交资料同意书（示范）", demoDocLoc:"家里文件夾（示范）",
+vaultTitle:"本机文件库（原型）",
+vaultHint:"家长主动选文件存入这部装置的浏览器（IndexedDB），不上传、没有帐号。只收 PDF、图片（PNG／JPG／WebP／GIF）和纯文字文件，每个文件上限 10 MB。不要当唯一副本：浏览器可能清理储存，请另外备份正本。",
+vaultDemoNote:"示范档案不可以加入真文件。请先新增自己的化名档案，才加入文件。",
+vaultSimpleHint:"本机文件库有 {count} 个文件（进阶模式管理）。",
+vaultSimpleGo:"去进阶模式看文件库",
+vaultCount:"这个档案有 {count} 个文件库文件 · 共 {size}",
+vaultEmpty:"文件库暂时未有文件。选一个 PDF、图片或者文字文件加入，慢慢来。",
+vaultPick:"选文件加入文件库", vaultPickHint:"PDF／PNG／JPG／WebP／GIF／TXT，每个上限 10 MB；不收 HTML、SVG、程式文件等可执行内容",
+vaultLink:"连结文件清单", vaultLinkNew:"新增一笔清单纪录", vaultLinkNone:"不连结清单", vaultLinkedDoc:"已连结清单",
+vaultEncrypt:"用密码加密这个文件才存入（建议敏感文件用）",
+vaultPassword:"文件库密码",
+vaultPasswordHint:"加密存入、开启加密文件、文件库汇出／汇入都用这个密码（最少 8 个字元）。密码只在这部装置用，不储存、不上传；忘记密码就打不开加密文件",
+vaultAdd:"加入文件库", vaultAdded:"已加入文件库，只存在这部装置。",
+vaultNoFile:"请先选一个文件。", vaultTooBig:"这个文件超过 10 MB 上限，未加入。请选小一点的文件，或者先压缩。",
+vaultBadType:"这种文件类型不收（只收 PDF、PNG、JPG、WebP、GIF、TXT）。未加入任何文件。",
+vaultUnsupported:"这个浏览器不支持本机文件库（IndexedDB）。文件清单照样可以用，文件正本请自己保管。",
+vaultQuotaFail:"存不入：装置储存空间可能不够。请删走不需要的文件，或者先备份再清理。",
+vaultEncryptedTag:"已加密", vaultPlainTag:"未加密",
+vaultAddedOn:"加入日子", vaultPreview:"预览", vaultDownload:"下载回这个文件", vaultDelete:"删除文件",
+vaultDeleteConfirm:"确定删除文件库里面的「{name}」？删除后不能还原（清单纪录会保留）。",
+vaultDeleted:"已删除文件库文件。",
+vaultPasswordRequired:"请输入文件库密码（最少 8 个字元）。",
+vaultDecryptFail:"打不开这个加密文件：密码不对或者文件损坏。文件本身没有被改动，慢慢再试。",
+vaultPreviewClose:"关闭预览", vaultTextPreview:"纯文字预览（不会执行里面的内容）",
+vaultStorageTitle:"储存用量",
+vaultStorageText:"这个程式已用约 {used}，浏览器配额约 {quota}（估算）。",
+vaultStorageUnknown:"这个浏览器没有提供储存用量估算，不知道实际用了多少。请不要当文件库是唯一副本。",
+vaultPersistYes:"持久储存：已启用，浏览器没那么容易自动清走（但清除网站资料仍然会删走）。",
+vaultPersistNo:"持久储存：未启用，浏览器在磁碟紧张时可能清走文件库。可以按下面申请。",
+vaultPersistUnknown:"持久储存：这个浏览器不支持查询或者申请。",
+vaultPersistBtn:"申请持久储存", vaultPersistDone:"已申请持久储存，结果见上面状态。",
+vaultStorageWarn:"浏览器在磁碟紧张或者你清除网站资料时，可能清走文件库。重要文件请保留正本和另外备份，不要只靠这里。",
+vaultBackupTitle:"文件库汇出／汇入（加密包）",
+vaultBackupHint:"上面的 JSON 备份不包文件库文件本体。要搬文件库去另一部装置，请用文件库密码加密汇出成一个包（包所有孩子档案的文件），再在新装置汇入；包里面的未加密文件都会被包一层加密。汇入上限总共 50 MB。",
+vaultExportBtn:"加密汇出文件库", vaultImportBtn:"汇入文件库包",
+vaultExportEmpty:"文件库未有文件，未有东西可汇出。",
+vaultExportDone:"已加密汇出文件库包。请存在安全地方，记住密码。",
+vaultImportOk:"已汇入 {count} 个文件库文件。",
+vaultImportFail:"汇入不到文件库包：密码不对、文件损坏或者格式不对。现有文件库没有被改动。",
+vaultImportTooBig:"文件库包太大（汇入上限总共 50 MB、每个文件 10 MB），未汇入。",
+backupVaultNote:"留意：这里的 JSON 备份只包文字档案和清单，不包本机文件库的文件本体。文件库要另外用上面的加密汇出包备份。",
+docInVault:"已存文件库",
 agenda:["孩子近况和强项（家长分享）","新学校支援安排（SENCO／班主任）","沟通和感官需要怎样配合","转交文件和同意书进度","跟进事项和下次联络时间"],
 questions:["哪位是主要联络人（SENCO／班主任）？","有没有学生支援摘要／个别学习计划？何时检讨？","测验考试有没有特别安排？怎样申请？","孩子不舒服或者情绪不好时，学校会怎样做、怎样联络家长？","家长可以用什么方式和学校保持联络？"],
 checkPrimary:["更新交接一页纸（强项、沟通、感官、策略）","和幼稚园老师谈转交资料同意书","准备评估／治疗报告副本清单","参观小学，拍照给孩子预习环境","和小学 SENCO／班主任约见面","练习新上学路线和校车安排","准备安慰物／耳机等安心用品","开学后两星期跟进孩子适应"],
@@ -272,7 +356,7 @@ updateAvailable:"A new version is available. Refresh to update. Your records sta
 updateNow:"Update now", updateLater:"Later (7 days)",
 heroPill:"Parent-held · Pseudonym · This device only", heroTitle:"No need to start from scratch every time",
 heroText:"Write down your child's strengths, communication style and what support works — once. For Primary 1, Secondary 1, a school transfer or a SENCO meeting, hand over one page. Take your time.",
-privacyNote:"Privacy: everything is stored only in this device's browser. No upload, no account, no ads, no external AI. Use a pseudonym; never enter an ID number.",
+privacyNote:"Privacy: everything is stored only in this device's browser (text records and the on-device document vault). No upload, no account, no ads, no external AI. Use a pseudonym; never enter an ID number.",
 goOnePage:"View handover one-pager", goChecklist:"Transition checklist", readAloud:"Read this page aloud", stopRead:"Stop reading",
 profiles:"Child profiles (pseudonyms)", profilesHint:"One profile per child. The demo profile is fictional and can be deleted any time.",
 addProfile:"+ New profile", deleteProfile:"Delete current profile", demoTag:" (demo, fictional)",
@@ -301,7 +385,7 @@ onePageTitle:"Handover one-pager", onePageHint:"Helps a new teacher or SENCO get
 print:"Print / Save PDF", copyText:"Copy text", copied:"Copied — you can paste it to the school",
 copyFail:"Copy failed. Please use Print / Save PDF", hideMedical:"Hide medical / emergency notes when printing",
 onePageOf:"Transition handover one-pager", emptyField:"(not filled in yet)", generatedBy:"Prepared by the parent with Transition Passport HK · pseudonym profile",
-docsTitle:"Document list", docsHint:"Names and status only — files themselves are never uploaded. Keep original assessment reports safe yourself.",
+docsTitle:"Document list", docsHint:"Names, categories and status. File copies can also be kept in the on-device document vault below (this device only, never uploaded). Keep original assessment reports safe yourself.",
 docName:"Document name", docStatus:"Status", docHave:"Have it", docRequested:"Requested / waiting", docGiven:"Given to school",
 addDoc:"+ Add to list", deleteDoc:"Delete", noDocs:"No documents recorded yet.",
 docNameRequired:"Please enter a document name first",
@@ -313,10 +397,10 @@ importOk:"Import complete", importFail:"Import failed: file format not recognise
 importConfirm:"Importing will replace all current profiles. Continue?",
 settings:"Settings and accessibility", fontSize:"Text size", fontNormal:"Standard", fontLarge:"Large", fontXLarge:"Extra large",
 contrast:"High contrast", reduceMotion:"Reduce motion", wipe:"Erase all profiles on this device",
-wipeConfirm:"Erase all profiles on this device? This cannot be undone (exported backups are not affected).",
+wipeConfirm:"Erase all profiles on this device, including files in the document vault? This cannot be undone (exported backups are not affected).",
 wiped:"Erased. You can start again",
 aboutTitle:"About",
-aboutText:"SEN轉銜護照 Transition Passport HK v1.3.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
+aboutText:"SEN轉銜護照 Transition Passport HK v1.4.0. Free, no ads, MIT open source, for anyone to use. No AI key needed and every local feature works; for privacy this app connects to no external AI.",
 disclaimer:"This tool helps parents organise their own records. It does not replace the school's Summary of Support for Student, Individual Education Plan (IEP), or professional assessment. Follow doctor and school guidance for medical and emergency arrangements.",
 edbLink:"Education Bureau common forms (Summary of Support, IEP, transfer consent forms)",
 footer:"Free · No ads · MIT open source · This device only",
@@ -390,6 +474,48 @@ backupHealthTitle:"Backup health", backupNever:"No backup exported yet. Export o
 backupRecent:"Last backup exported: {date}. Well done — regular backups keep things safe.",
 backupOld:"Last backup was exported on {date} (over 90 days ago). Export a fresh one when you have a moment — no rushing.",
 demoDoc1:"Assessment report (demo)", demoDoc2:"Information-transfer consent form (demo)", demoDocLoc:"Folder at home (demo)",
+vaultTitle:"On-device document vault (prototype)",
+vaultHint:"Files you choose are stored in this device's browser (IndexedDB) — never uploaded, no account. PDF, images (PNG/JPG/WebP/GIF) and plain text only, up to 10 MB per file. Do not treat this as your only copy: the browser may clear storage, so keep originals backed up elsewhere.",
+vaultDemoNote:"Real documents cannot be added to the demo profile. Create your own pseudonym profile first.",
+vaultSimpleHint:"The document vault holds {count} file(s) (managed in Advanced mode).",
+vaultSimpleGo:"Open the vault in Advanced mode",
+vaultCount:"{count} vault file(s) for this profile · {size} in total",
+vaultEmpty:"The vault is empty for now. Add a PDF, image or text file whenever you are ready.",
+vaultPick:"Choose a file for the vault", vaultPickHint:"PDF / PNG / JPG / WebP / GIF / TXT, up to 10 MB each. HTML, SVG and program files are not accepted",
+vaultLink:"Link to document list", vaultLinkNew:"Add a new list entry", vaultLinkNone:"Do not link", vaultLinkedDoc:"Linked to list",
+vaultEncrypt:"Encrypt this file with a password before storing (recommended for sensitive files)",
+vaultPassword:"Vault password",
+vaultPasswordHint:"Used for encrypted storing, opening encrypted files, and vault export/import (at least 8 characters). Used only on this device, never stored or uploaded. If you forget it, encrypted files cannot be opened",
+vaultAdd:"Add to vault", vaultAdded:"Added to the vault on this device only.",
+vaultNoFile:"Please choose a file first.", vaultTooBig:"That file is over the 10 MB limit and was not added. Choose a smaller file, or compress it first.",
+vaultBadType:"That file type is not accepted (PDF, PNG, JPG, WebP, GIF, TXT only). Nothing was added.",
+vaultUnsupported:"This browser does not support the on-device vault (IndexedDB). The document list still works; keep originals safe yourself.",
+vaultQuotaFail:"Could not store the file: device storage may be full. Delete files you no longer need, or back up and clear space first.",
+vaultEncryptedTag:"Encrypted", vaultPlainTag:"Not encrypted",
+vaultAddedOn:"Added", vaultPreview:"Preview", vaultDownload:"Download this file", vaultDelete:"Delete file",
+vaultDeleteConfirm:"Delete “{name}” from the vault? This cannot be undone (the list entry is kept).",
+vaultDeleted:"Vault file deleted.",
+vaultPasswordRequired:"Please enter the vault password (at least 8 characters).",
+vaultDecryptFail:"Could not open this encrypted file: wrong password or damaged file. The file itself was not changed — take your time and try again.",
+vaultPreviewClose:"Close preview", vaultTextPreview:"Plain-text preview (contents are never executed)",
+vaultStorageTitle:"Storage use",
+vaultStorageText:"This app is using about {used} of an estimated {quota} browser quota.",
+vaultStorageUnknown:"This browser does not provide a storage estimate, so actual use is unknown. Do not treat the vault as your only copy.",
+vaultPersistYes:"Persistent storage: on, so the browser is less likely to clear it automatically (clearing site data still deletes it).",
+vaultPersistNo:"Persistent storage: off, so the browser may clear the vault when disk space is tight. You can request it below.",
+vaultPersistUnknown:"Persistent storage: this browser does not support checking or requesting it.",
+vaultPersistBtn:"Request persistent storage", vaultPersistDone:"Persistent storage requested — see the status above.",
+vaultStorageWarn:"The browser may clear the vault when disk space is tight or when you clear site data. Keep originals and a separate backup of important documents.",
+vaultBackupTitle:"Vault export / import (encrypted package)",
+vaultBackupHint:"The JSON backup above does not include vault file contents. To move the vault to another device, export it as one encrypted package (all child profiles) with the vault password and import it there; unencrypted files inside are wrapped in encryption too. Import limit: 50 MB in total.",
+vaultExportBtn:"Export vault (encrypted)", vaultImportBtn:"Import vault package",
+vaultExportEmpty:"The vault is empty, so there is nothing to export yet.",
+vaultExportDone:"Encrypted vault package exported. Keep it somewhere safe and remember the password.",
+vaultImportOk:"Imported {count} vault file(s).",
+vaultImportFail:"Could not import the vault package: wrong password, damaged file, or unrecognised format. Your existing vault was not changed.",
+vaultImportTooBig:"That vault package is too large (50 MB total, 10 MB per file) and was not imported.",
+backupVaultNote:"Note: this JSON backup covers text records and lists only, not vault file contents. Back up the vault separately with the encrypted export above.",
+docInVault:"In vault",
 agenda:["How your child is doing and their strengths (parent shares)","Support arrangements at the new school (SENCO / class teacher)","Matching communication and sensory needs","Documents and consent forms progress","Follow-ups and next contact time"],
 questions:["Who is the main contact (SENCO / class teacher)?","Is there a Summary of Support / Individual Education Plan? When is it reviewed?","Are there special arrangements for tests and exams? How do we apply?","If my child is unwell or distressed, what will the school do and how will they contact me?","How can parents stay in touch with the school?"],
 checkPrimary:["Update the handover one-pager (strengths, communication, sensory, strategies)","Talk to the kindergarten about the information-transfer consent form","List copies of assessment / therapy reports","Visit the primary school and take photos to preview the environment","Book a meeting with the primary SENCO / class teacher","Practise the new school route and school-bus arrangement","Prepare comfort items / headphones","Follow up on settling in after two weeks"],
@@ -427,7 +553,7 @@ if (!state.activeId ||!state.profiles.some(p=>p.id===state.activeId)) state.acti
 function normalizeProfile(p){
 ["childVoice","goodDay","hardDay","transitionDate"].forEach(k=>{ if(typeof p[k]!=="string") p[k]="";});
 p.checklist=p.checklist||{}; p.meetings=p.meetings||[]; p.documents=p.documents||[]; p.reviews=p.reviews||[];
-p.documents.forEach(d=>{ d.category=d.category||"other"; d.reviewDate=d.reviewDate||""; d.location=d.location||"";});
+p.documents.forEach(d=>{ if(!d.id) d.id=uid(); d.category=d.category||"other"; d.reviewDate=d.reviewDate||""; d.location=d.location||"";});
 return p;
 }
 function load(){
@@ -479,6 +605,7 @@ document.body.classList.toggle("reduce-motion",!!state.motion);
 $("#fontSel").value = state.font; $("#contrastChk").checked =!!state.contrast; $("#motionChk").checked =!!state.motion;
 const adv = state.mode==="advanced";
 $$(".adv-only").forEach(el=>el.classList.toggle("hidden",!adv));
+$$(".simple-only").forEach(el=>el.classList.toggle("hidden",adv));
 if (!adv && ["meeting","docs"].includes(currentSection)) showSection("home");
 }
 
@@ -494,7 +621,7 @@ if (b.dataset.nav===name) b.setAttribute("aria-current","page"); else b.removeAt
 if (name==="onepage") renderOnePage();
 if (name==="transition"){ renderChecklist(); renderIcsPreview();}
 if (name==="meeting"){ renderMeetings(); renderReviews();}
-if (name==="docs") renderDocs();
+if (name==="docs"){ renderDocs(); renderVault();}
 window.scrollTo({top:0});
 }
 $$("nav.tabs button").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.nav)));
@@ -532,6 +659,7 @@ $("#f-alias").focus(); $("#f-alias").select();
 $("#deleteProfile").addEventListener("click", ()=>{
 if (state.profiles.length<=1){ toast(t().lastProfile); return;}
 askConfirm(t().deleteProfileConfirm, ()=>{
+vaultDeleteProfile(state.activeId);
 state.profiles = state.profiles.filter(p=>p.id!==state.activeId);
 state.activeId = state.profiles[0].id; save(); renderAll();
 });
@@ -780,7 +908,7 @@ const rows = p.documents.map((d,i)=>({d,i})).filter(({d})=>
 (!q || [d.name,d.location,docCatLabel(d.category),statusLabel[d.status]||""].join(" ").toLowerCase().includes(q)));
 if(!rows.length){ wrap.innerHTML = `<p class="muted">${esc(dict.docNoMatch)}</p>`; return;}
 wrap.innerHTML = "<table><tbody>" + rows.map(({d,i})=>
-`<tr><td><strong>${esc(d.name)}</strong><br><span class="pill">${esc(docCatLabel(d.category))}</span>${docDuePill(d)}${d.location?`<br><span class="small muted">${esc(d.location)}</span>`:""}</td>
+`<tr><td><strong>${esc(d.name)}</strong><br><span class="pill">${esc(docCatLabel(d.category))}</span>${d.vaultFileId&&vaultMetaCache.some(m=>m.id===d.vaultFileId)?` <span class="pill">${esc(dict.docInVault)}</span>`:""}${docDuePill(d)}${d.location?`<br><span class="small muted">${esc(d.location)}</span>`:""}</td>
 <td>${esc(statusLabel[d.status]||d.status)}</td>
 <td><button type="button" class="btn secondary" data-doc-del="${i}">${esc(dict.deleteDoc)}</button></td></tr>`).join("") + "</tbody></table>";
 $$("[data-doc-del]", wrap).forEach(b=>b.addEventListener("click", ()=>{
@@ -792,7 +920,7 @@ $("#docFilterCat").addEventListener("change", renderDocs);
 $("#addDoc").addEventListener("click", ()=>{
 const name = $("#docName").value.trim();
 if (!name){ toast(t().docNameRequired); $("#docName").focus(); return;}
-profile().documents.push({name, status:$("#docStatus").value, category:$("#docCategory").value,
+profile().documents.push({id:uid(), name, status:$("#docStatus").value, category:$("#docCategory").value,
 reviewDate:$("#docReviewDate").value||"", location:$("#docLocation").value.trim()});
 $("#docName").value = ""; $("#docReviewDate").value=""; $("#docLocation").value="";
 save(); renderDocs();
@@ -808,7 +936,11 @@ function downloadBlob(blob, name){
 const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click();
 setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-const b64encode = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+function b64encode(buf){
+const bytes=new Uint8Array(buf); let out="";
+for(let i=0;i<bytes.length;i+=0x8000) out+=String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000));
+return btoa(out);
+}
 const b64decode = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
 async function deriveKey(password, salt){
 const base=await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
@@ -892,6 +1024,7 @@ $("#contrastChk").addEventListener("change", e=>{ state.contrast = e.target.chec
 $("#motionChk").addEventListener("change", e=>{ state.motion = e.target.checked; save(); applyPrefs();});
 $("#wipeBtn").addEventListener("click", ()=>{
 askConfirm(t().wipeConfirm, ()=>{
+vaultClearAll();
 localStorage.removeItem(STORE_KEY);
 state = defaultState(); state.activeId = state.profiles[0].id;
 save(); renderAll(); showSection("home"); toast(t().wiped);
@@ -940,6 +1073,8 @@ if(text) items.push({where:dict.searchWhereMeeting,section:"meeting",label:dict.
 if(text) items.push({where:dict.searchWhereReview,section:"meeting",label:dict.reviewTitle,text});});
 (p.documents||[]).forEach(d=>{ const text=[d.name,docCatLabel(d.category),d.location,d.reviewDate].filter(Boolean).join(" ");
 items.push({where:dict.searchWhereDoc,section:"docs",label:dict.docsTitle,text});});
+vaultMetaCache.filter(m=>m.profileId===p.id).forEach(m=>
+items.push({where:dict.searchWhereDoc,section:"docs",label:dict.vaultTitle,text:[m.name,docCatLabel(m.category)].filter(Boolean).join(" ")}));
 return items;
 }
 function runGlobalSearch(){
@@ -1006,9 +1141,435 @@ el.insertAdjacentElement("afterend", b);
 });
 }
 
+// ---- v1.4: on-device document vault (IndexedDB, prototype; no OCR, no upload) ----
+const VAULT_MAX_FILE = 10*1024*1024;
+const VAULT_MAX_IMPORT = 50*1024*1024;
+const VAULT_EXT_TYPES = {pdf:"application/pdf", png:"image/png", jpg:"image/jpeg", jpeg:"image/jpeg",
+webp:"image/webp", gif:"image/gif", txt:"text/plain"};
+const VAULT_MIMES = new Set(Object.values(VAULT_EXT_TYPES));
+let vaultMetaCache = [];
+let vaultDbPromise = null;
+let vaultPreviewUrl = null;
+let vaultPreviewMeta = null;
+
+function vaultSupported(){ return "indexedDB" in window; }
+function vaultDb(){
+if (!vaultSupported()) return Promise.reject(new Error("no-idb"));
+if (!vaultDbPromise){
+vaultDbPromise = new Promise((resolve, reject)=>{
+const req = indexedDB.open("transitionPassportHK.vault", 1);
+req.onupgradeneeded = ()=>{
+const db = req.result;
+if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", {keyPath:"id"});
+if (!db.objectStoreNames.contains("data")) db.createObjectStore("data", {keyPath:"id"});
+};
+req.onsuccess = ()=>resolve(req.result);
+req.onerror = ()=>reject(req.error);
+});
+}
+return vaultDbPromise;
+}
+function idbRequest(req){
+return new Promise((resolve, reject)=>{
+req.onsuccess = ()=>resolve(req.result);
+req.onerror = ()=>reject(req.error);
+});
+}
+async function vaultTx(stores, mode, fn){
+const db = await vaultDb();
+return new Promise((resolve, reject)=>{
+const tx = db.transaction(stores, mode);
+let result;
+try{ result = fn(tx); }catch(e){ reject(e); return; }
+tx.oncomplete = ()=>resolve(result);
+tx.onerror = ()=>reject(tx.error);
+tx.onabort = ()=>reject(tx.error || new Error("idb-abort"));
+});
+}
+async function vaultLoadMeta(){
+if (!vaultSupported()){ vaultMetaCache = []; return vaultMetaCache; }
+try{
+const db = await vaultDb();
+vaultMetaCache = await idbRequest(db.transaction("meta","readonly").objectStore("meta").getAll()) || [];
+}catch(e){ vaultMetaCache = []; }
+return vaultMetaCache;
+}
+function formatSize(bytes){
+const n = Number(bytes)||0;
+if (n < 1024) return n + " B";
+if (n < 1024*1024) return (n/1024).toFixed(1) + " KB";
+if (n < 1024*1024*1024) return (n/1024/1024).toFixed(1) + " MB";
+return (n/1024/1024/1024).toFixed(2) + " GB";
+}
+function vaultFileType(file){
+const ext = (String(file.name||"").split(".").pop()||"").toLowerCase();
+const byExt = VAULT_EXT_TYPES[ext];
+if (!byExt) return null;
+const mime = String(file.type||"").toLowerCase();
+if (mime && !VAULT_MIMES.has(mime)) return null;
+return byExt;
+}
+function vaultPasswordValue(){ return $("#vaultPassword").value || ""; }
+function vaultRequirePassword(){
+const pw = vaultPasswordValue();
+if (!pw || pw.length < 8){ toast(t().vaultPasswordRequired); $("#vaultPassword").focus(); return null; }
+if (!window.crypto || !crypto.subtle){ toast(t().cryptoUnsupported); return null; }
+return pw;
+}
+
+async function renderVault(){
+const list = $("#vaultList"); if (!list) return;
+const dict = t(); const p = profile();
+await vaultLoadMeta();
+const mine = vaultMetaCache.filter(m=>m.profileId===p.id)
+.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+const total = mine.reduce((sum,m)=>sum+(Number(m.size)||0),0);
+$("#vaultCount").textContent = dict.vaultCount.replace("{count}",mine.length).replace("{size}",formatSize(total));
+const simpleHint = $("#vaultSimpleHint");
+if (simpleHint) simpleHint.textContent = dict.vaultSimpleHint.replace("{count}",mine.length);
+const demoNote = $("#vaultCard .notice");
+if (demoNote) demoNote.classList.toggle("hidden", !p.demo);
+const canAdd = vaultSupported() && !p.demo;
+$("#vaultFile").disabled = !canAdd;
+$("#vaultAdd").disabled = !canAdd;
+$("#vaultEncrypt").disabled = !canAdd;
+// link-to-list options (textContent only: document names are user input)
+const linkSel = $("#vaultLink"); const keep = linkSel.value;
+linkSel.innerHTML = "";
+[[ "__new", dict.vaultLinkNew ],[ "__none", dict.vaultLinkNone ]].forEach(([v,label])=>{
+const o = document.createElement("option"); o.value = v; o.textContent = label; linkSel.appendChild(o);
+});
+(p.documents||[]).forEach(d=>{
+const o = document.createElement("option"); o.value = d.id;
+o.textContent = dict.vaultLinkedDoc + "：" + d.name; linkSel.appendChild(o);
+});
+if ([...linkSel.options].some(o=>o.value===keep)) linkSel.value = keep;
+list.innerHTML = "";
+if (!vaultSupported()){
+const msg = document.createElement("p"); msg.className = "muted";
+msg.textContent = dict.vaultUnsupported; list.appendChild(msg);
+}else if (!mine.length){
+const msg = document.createElement("p"); msg.className = "muted";
+msg.textContent = dict.vaultEmpty; list.appendChild(msg);
+}
+mine.forEach(m=>{
+const item = document.createElement("div"); item.className = "vault-item";
+const title = document.createElement("strong"); title.textContent = m.name; item.appendChild(title);
+const metaLine = document.createElement("div"); metaLine.className = "vault-meta";
+const linkedDoc = (p.documents||[]).find(d=>d.id===m.docId);
+metaLine.textContent = [docCatLabel(m.category), formatSize(m.size), m.type,
+dict.vaultAddedOn + " " + new Date(m.addedAt||Date.now()).toLocaleDateString(),
+m.encrypted ? dict.vaultEncryptedTag : dict.vaultPlainTag,
+linkedDoc ? dict.vaultLinkedDoc + "：" + linkedDoc.name : ""].filter(Boolean).join(" · ");
+item.appendChild(metaLine);
+const row = document.createElement("div"); row.className = "btnrow";
+[["vaultPreview", dict.vaultPreview, "btn secondary"],
+ ["vaultDownload", dict.vaultDownload, "btn secondary"],
+ ["vaultDelete", dict.vaultDelete, "btn warn"]].forEach(([action,label,cls])=>{
+const b = document.createElement("button"); b.type = "button"; b.className = cls;
+b.textContent = label; b.dataset.vaultAction = action; b.dataset.vaultId = m.id;
+b.setAttribute("aria-label", label + " · " + m.name);
+row.appendChild(b);
+});
+item.appendChild(row);
+list.appendChild(item);
+});
+renderVaultStorage();
+}
+async function renderVaultStorage(){
+const textEl = $("#vaultStorageText"); if (!textEl) return;
+const dict = t();
+if (navigator.storage && typeof navigator.storage.estimate === "function"){
+try{
+const est = await navigator.storage.estimate();
+if (typeof est.usage === "number" && typeof est.quota === "number" && est.quota > 0){
+textEl.textContent = dict.vaultStorageText
+.replace("{used}", formatSize(est.usage)).replace("{quota}", formatSize(est.quota));
+$("#vaultStorageBar").style.width = Math.min(100, Math.round(est.usage/est.quota*100)) + "%";
+}else{
+textEl.textContent = dict.vaultStorageUnknown;
+$("#vaultStorageBar").style.width = "0";
+}
+}catch(e){ textEl.textContent = dict.vaultStorageUnknown; }
+}else{
+textEl.textContent = dict.vaultStorageUnknown;
+}
+const persistEl = $("#vaultPersistText");
+if (navigator.storage && typeof navigator.storage.persisted === "function"){
+try{
+const persisted = await navigator.storage.persisted();
+persistEl.textContent = persisted ? dict.vaultPersistYes : dict.vaultPersistNo;
+$("#vaultPersistBtn").disabled = persisted;
+}catch(e){ persistEl.textContent = dict.vaultPersistUnknown; }
+}else{
+persistEl.textContent = dict.vaultPersistUnknown;
+$("#vaultPersistBtn").disabled = true;
+}
+}
+$("#vaultPersistBtn").addEventListener("click", async ()=>{
+if (navigator.storage && typeof navigator.storage.persist === "function"){
+try{ await navigator.storage.persist(); }catch(e){}
+toast(t().vaultPersistDone);
+}
+renderVaultStorage();
+});
+$("#vaultSimpleGo").addEventListener("click", ()=>{
+state.mode = "advanced"; save(); applyPrefs(); $("#modeSel").value = "advanced";
+showSection("docs");
+});
+
+$("#vaultAdd").addEventListener("click", async ()=>{
+const dict = t(); const p = profile();
+if (p.demo){ toast(dict.vaultDemoNote); return; }
+if (!vaultSupported()){ toast(dict.vaultUnsupported); return; }
+const file = $("#vaultFile").files[0];
+if (!file){ toast(dict.vaultNoFile); $("#vaultFile").focus(); return; }
+if (file.size > VAULT_MAX_FILE){ toast(dict.vaultTooBig); return; }
+const type = vaultFileType(file);
+if (!type){ toast(dict.vaultBadType); return; }
+const encrypt = $("#vaultEncrypt").checked;
+let password = null;
+if (encrypt){ password = vaultRequirePassword(); if (!password) return; }
+const meta = { id: uid(), profileId: p.id, docId: null,
+name: String(file.name||"document").slice(0,200), type, size: file.size,
+addedAt: Date.now(), category: $("#vaultCategory").value, encrypted: !!encrypt, salt:"", iv:"" };
+try{
+let dataRecord;
+if (encrypt){
+const salt = crypto.getRandomValues(new Uint8Array(16));
+const iv = crypto.getRandomValues(new Uint8Array(12));
+const key = await deriveKey(password, salt);
+const cipher = await crypto.subtle.encrypt({name:"AES-GCM",iv}, key, await file.arrayBuffer());
+meta.salt = b64encode(salt); meta.iv = b64encode(iv);
+dataRecord = { id: meta.id, cipher };
+}else{
+dataRecord = { id: meta.id, blob: new Blob([await file.arrayBuffer()], {type}) };
+}
+// link to the document list (create / existing / none)
+const link = $("#vaultLink").value;
+if (link === "__new"){
+const doc = { id: uid(), name: meta.name, status:"have", category: meta.category,
+reviewDate:"", location: dict.vaultTitle, vaultFileId: meta.id };
+p.documents.push(doc); meta.docId = doc.id;
+}else if (link && link !== "__none"){
+const doc = (p.documents||[]).find(d=>d.id===link);
+if (doc){ doc.vaultFileId = meta.id; meta.docId = doc.id; }
+}
+await vaultTx(["meta","data"], "readwrite", tx=>{
+tx.objectStore("meta").put(meta);
+tx.objectStore("data").put(dataRecord);
+});
+save();
+$("#vaultFile").value = "";
+toast(dict.vaultAdded);
+await renderVault(); renderDocs();
+}catch(e){
+toast(dict.vaultQuotaFail);
+}
+});
+
+async function vaultGetBlob(meta){
+const db = await vaultDb();
+const record = await idbRequest(db.transaction("data","readonly").objectStore("data").get(meta.id));
+if (!record) throw new Error("missing-data");
+if (!meta.encrypted){
+if (record.blob) return record.blob.type === meta.type ? record.blob : new Blob([record.blob], {type: meta.type});
+if (record.cipher) return new Blob([record.cipher], {type: meta.type});
+throw new Error("missing-data");
+}
+const password = vaultRequirePassword();
+if (!password) throw new Error("password-required");
+try{
+const key = await deriveKey(password, b64decode(meta.salt));
+const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64decode(meta.iv)}, key, record.cipher);
+return new Blob([plain], {type: meta.type});
+}catch(e){
+toast(t().vaultDecryptFail);
+throw new Error("decrypt-failed");
+}
+}
+function vaultRevokePreview(){
+if (vaultPreviewUrl){ URL.revokeObjectURL(vaultPreviewUrl); vaultPreviewUrl = null; }
+}
+async function vaultPreview(meta){
+let blob;
+try{ blob = await vaultGetBlob(meta); }catch(e){ return; }
+vaultRevokePreview();
+vaultPreviewMeta = meta;
+$("#vaultPreviewTitle").textContent = meta.name;
+const body = $("#vaultPreviewBody"); body.innerHTML = "";
+if (meta.type.startsWith("image/")){
+vaultPreviewUrl = URL.createObjectURL(blob);
+const img = document.createElement("img");
+img.src = vaultPreviewUrl; img.alt = meta.name;
+body.appendChild(img);
+}else if (meta.type === "application/pdf"){
+vaultPreviewUrl = URL.createObjectURL(blob);
+const frame = document.createElement("iframe");
+frame.src = vaultPreviewUrl; frame.title = meta.name;
+body.appendChild(frame);
+}else{
+const note = document.createElement("p"); note.className = "small muted";
+note.textContent = t().vaultTextPreview; body.appendChild(note);
+const pre = document.createElement("pre");
+pre.textContent = (await blob.text()).slice(0, 200000);
+body.appendChild(pre);
+}
+const dlg = $("#vaultPreviewDlg");
+if (typeof dlg.showModal === "function") dlg.showModal();
+}
+async function vaultDownload(meta){
+let blob;
+try{ blob = await vaultGetBlob(meta); }catch(e){ return; }
+downloadBlob(blob, meta.name);
+}
+$("#vaultPreviewClose").addEventListener("click", ()=>$("#vaultPreviewDlg").close());
+$("#vaultPreviewDlg").addEventListener("close", ()=>{
+vaultRevokePreview();
+$("#vaultPreviewBody").innerHTML = "";
+vaultPreviewMeta = null;
+});
+$("#vaultPreviewDownload").addEventListener("click", ()=>{
+if (vaultPreviewMeta) vaultDownload(vaultPreviewMeta);
+});
+$("#vaultList").addEventListener("click", e=>{
+const b = e.target.closest("[data-vault-action]"); if (!b) return;
+const meta = vaultMetaCache.find(m=>m.id===b.dataset.vaultId); if (!meta) return;
+if (b.dataset.vaultAction === "vaultPreview") vaultPreview(meta);
+else if (b.dataset.vaultAction === "vaultDownload") vaultDownload(meta);
+else if (b.dataset.vaultAction === "vaultDelete"){
+askConfirm(t().vaultDeleteConfirm.replace("{name}", meta.name), async ()=>{
+try{
+await vaultTx(["meta","data"], "readwrite", tx=>{
+tx.objectStore("meta").delete(meta.id);
+tx.objectStore("data").delete(meta.id);
+});
+state.profiles.forEach(pr=>(pr.documents||[]).forEach(d=>{
+if (d.vaultFileId === meta.id) delete d.vaultFileId;
+}));
+save(); toast(t().vaultDeleted);
+await renderVault(); renderDocs();
+}catch(err){ toast(t().vaultQuotaFail); }
+});
+}
+});
+
+$("#vaultExportBtn").addEventListener("click", async ()=>{
+const dict = t();
+if (!vaultSupported()){ toast(dict.vaultUnsupported); return; }
+const password = vaultRequirePassword(); if (!password) return;
+await vaultLoadMeta();
+if (!vaultMetaCache.length){ toast(dict.vaultExportEmpty); return; }
+try{
+const db = await vaultDb();
+const files = [];
+for (const meta of vaultMetaCache){
+const record = await idbRequest(db.transaction("data","readonly").objectStore("data").get(meta.id));
+if (!record) continue;
+const raw = meta.encrypted ? record.cipher
+: await (record.blob ? record.blob.arrayBuffer() : new Blob([record.cipher]).arrayBuffer());
+files.push({ meta, dataB64: b64encode(raw) });
+}
+const salt = crypto.getRandomValues(new Uint8Array(16));
+const iv = crypto.getRandomValues(new Uint8Array(12));
+const key = await deriveKey(password, salt);
+const cipher = await crypto.subtle.encrypt({name:"AES-GCM",iv}, key,
+new TextEncoder().encode(JSON.stringify({files})));
+const out = { app:"transition-passport-hk", vaultExport:true, encrypted:true, version:APP_VERSION,
+exportedAt:new Date().toISOString(),
+kdf:{name:"PBKDF2",iterations:210000,hash:"SHA-256",salt:b64encode(salt)},
+cipher:{name:"AES-GCM",iv:b64encode(iv)}, data:b64encode(cipher) };
+downloadBlob(new Blob([JSON.stringify(out)], {type:"application/json"}),
+"transition-passport-vault-encrypted.json");
+toast(dict.vaultExportDone);
+}catch(e){ toast(dict.vaultImportFail); }
+});
+$("#vaultImportFile").addEventListener("change", e=>{
+const file = e.target.files[0]; e.target.value = "";
+if (!file) return;
+const dict = t();
+if (!vaultSupported()){ toast(dict.vaultUnsupported); return; }
+const password = vaultRequirePassword(); if (!password) return;
+file.text().then(async text=>{
+let parsed;
+try{ parsed = JSON.parse(text); }catch(err){ toast(dict.vaultImportFail); return; }
+if (!parsed || !parsed.vaultExport || !parsed.encrypted){ toast(dict.vaultImportFail); return; }
+let payload;
+try{
+const key = await deriveKey(password, b64decode(parsed.kdf.salt));
+const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:b64decode(parsed.cipher.iv)}, key, b64decode(parsed.data));
+payload = JSON.parse(new TextDecoder().decode(plain));
+}catch(err){ toast(dict.vaultImportFail); return; }
+if (!payload || !Array.isArray(payload.files) || payload.files.length > 200){
+toast(dict.vaultImportFail); return;
+}
+let totalBytes = 0;
+for (const f of payload.files){
+if (!f || !f.meta || typeof f.dataB64 !== "string" || !VAULT_MIMES.has(f.meta.type)
+|| typeof f.meta.name !== "string"){ toast(dict.vaultImportFail); return; }
+totalBytes += Number(f.meta.size)||0;
+if ((Number(f.meta.size)||0) > VAULT_MAX_FILE || totalBytes > VAULT_MAX_IMPORT){
+toast(dict.vaultImportTooBig); return;
+}
+}
+await vaultLoadMeta();
+const existingIds = new Set(vaultMetaCache.map(m=>m.id));
+let imported = 0;
+try{
+for (const f of payload.files){
+const src = f.meta;
+if (src.id && existingIds.has(src.id)) continue; // already in vault: skip, no duplicates
+const targetProfile = state.profiles.find(pr=>pr.id===src.profileId) || profile();
+const meta = { id: String(src.id||uid()),
+profileId: targetProfile.id, docId: null,
+name: String(src.name).slice(0,200), type: src.type, size: Number(src.size)||0,
+addedAt: Number(src.addedAt)||Date.now(),
+category: ["assessment","school","medical","consent","other"].includes(src.category) ? src.category : "other",
+encrypted: !!src.encrypted, salt: String(src.salt||""), iv: String(src.iv||"") };
+const bytes = b64decode(f.dataB64);
+const dataRecord = meta.encrypted ? { id: meta.id, cipher: bytes.buffer }
+: { id: meta.id, blob: new Blob([bytes], {type: meta.type}) };
+const doc = (targetProfile.documents||[]).find(d=>d.id===src.docId);
+if (doc){ meta.docId = doc.id; doc.vaultFileId = meta.id; }
+await vaultTx(["meta","data"], "readwrite", tx=>{
+tx.objectStore("meta").put(meta);
+tx.objectStore("data").put(dataRecord);
+});
+imported++;
+}
+save();
+toast(dict.vaultImportOk.replace("{count}", imported));
+await renderVault(); renderDocs();
+}catch(err){ toast(dict.vaultQuotaFail); }
+}).catch(()=>toast(dict.vaultImportFail));
+});
+
+async function vaultDeleteProfile(profileId){
+if (!vaultSupported()) return;
+try{
+await vaultLoadMeta();
+const ids = vaultMetaCache.filter(m=>m.profileId===profileId).map(m=>m.id);
+if (!ids.length) return;
+await vaultTx(["meta","data"], "readwrite", tx=>{
+ids.forEach(id=>{ tx.objectStore("meta").delete(id); tx.objectStore("data").delete(id); });
+});
+vaultMetaCache = vaultMetaCache.filter(m=>m.profileId!==profileId);
+}catch(e){}
+}
+async function vaultClearAll(){
+if (!vaultSupported()) return;
+try{
+await vaultTx(["meta","data"], "readwrite", tx=>{
+tx.objectStore("meta").clear();
+tx.objectStore("data").clear();
+});
+vaultMetaCache = [];
+}catch(e){}
+}
+
 function renderAll(){
 applyI18n(); applyPrefs(); renderProfiles(); renderForm(); renderStarters();
-renderChecklist(); renderMeetings(); renderReviews(); renderDocs(); renderOnePage(); renderIcsPreview(); renderBackupHealth(); renderVoiceButtons();
+renderChecklist(); renderMeetings(); renderReviews(); renderDocs(); renderOnePage(); renderIcsPreview(); renderBackupHealth(); renderVoiceButtons(); renderVault();
 }
 renderAll();
 showSection("home");

@@ -14,14 +14,14 @@ html = (ROOT/"index.html").read_text(encoding="utf-8")
 js = (ROOT/"app.js").read_text(encoding="utf-8")
 readme = (ROOT/"README.md").read_text(encoding="utf-8")
 
-check("version.json 1.3.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.3.0")
-check("app version matches", 'APP_VERSION = "1.3.0"' in js)
+check("version.json 1.4.0", json.loads((ROOT/"version.json").read_text())["version"]=="1.4.0")
+check("app version matches", 'APP_VERSION = "1.4.0"' in js)
 check("MIT license", "MIT License" in (ROOT/"LICENSE").read_text())
 check("readme free no-ads MIT", all(k in readme for k in ["MIT","冇廣告","免費"]))
 check("comparison doc with sources", "sense.edb.gov.hk" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
 check("no ads/tracker keywords", not re.search(r"adsense|googletagmanager|analytics|廣告位", html+js, re.I))
 check("no external AI endpoint", not re.search(r"api\.openai|anthropic|generativelanguage", js, re.I))
-check("localStorage only persistence", "localStorage" in js and "fetch(" in js and js.count("fetch(")==1)  # only version check
+check("local persistence, one fetch (version check)", "localStorage" in js and "fetch(" in js and js.count("fetch(")==1)  # only version check
 check("viewport + lang", 'name="viewport"' in html and 'lang="zh-Hant-HK"' in html)
 check("manifest valid + icons exist", all((ROOT/i["src"]).exists() for i in json.loads((ROOT/"manifest.webmanifest").read_text())["icons"]))
 for size in (32,180,192,512):
@@ -69,10 +69,10 @@ check("backup password never stored", "backupPassword" in html and "state.backup
 check("copy text has section headings", "【" in js and "onePageSections" in js)
 check("print A4 page rules", "@page{size:A4" in html and "break-inside:avoid" in html)
 check("comparison v1.1 sources", all(k in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8") for k in ["schoolpassport.org/pricing","tes.com","advocatebinder.com","iep-tracker","未核實"]))
-check("changelog v1.3.0", "v1.3.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
-check("sw cache v1.3.0", "v1.3.0" in (ROOT/"sw.js").read_text())
+check("changelog v1.4.0", "v1.4.0" in (ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
+check("sw cache v1.4.0", "v1.4.0" in (ROOT/"sw.js").read_text())
 # crypto round-trip using the app's own deriveKey/b64 helpers extracted from app.js
-helpers = js[js.index("const b64encode"):js.index('$("#exportEncryptedBtn")')]
+helpers = js[js.index("function b64encode"):js.index('$("#exportEncryptedBtn")')]
 node_crypto = subprocess.run(["node","-e", helpers + """
 (async()=>{
 const salt=crypto.getRandomValues(new Uint8Array(16));
@@ -134,6 +134,52 @@ const q='耳機';
 console.log(items.filter(it=>(it.label+' '+it.text).toLowerCase().includes(q)).length);
 """], capture_output=True, text=True)
 check("search filter logic sample", node_search.stdout.strip()=="1")
+
+# --- v1.4 on-device document vault (IndexedDB prototype, no OCR) ---
+check("vault UI ids", all(k in html for k in ["vaultCard","vaultFile","vaultAdd","vaultList","vaultCategory","vaultLink","vaultEncrypt","vaultPassword","vaultStorageText","vaultPersistBtn","vaultExportBtn","vaultImportFile","vaultPreviewDlg","vaultSimpleHint","vaultSimpleGo"]))
+_accept = html.split('id="vaultFile"')[1].split(">")[0]
+check("vault accept whitelist, no svg/html", all(k in _accept for k in ["application/pdf","image/png","image/jpeg","text/plain"]) and "svg" not in _accept and "html" not in _accept)
+check("vault indexeddb meta/data stores", all(k in js for k in ['indexedDB.open("transitionPassportHK.vault"','createObjectStore("meta"','createObjectStore("data"',"vaultLoadMeta","vaultTx"]))
+check("vault 10MB cap + type whitelist logic", "VAULT_MAX_FILE = 10*1024*1024" in js and "VAULT_EXT_TYPES" in js and "vaultBadType" in js and "vaultTooBig" in js)
+check("vault per-file encryption reuses backup params", "vaultEncrypt" in js and js.count("deriveKey(")>=4 and "vaultEncryptedTag" in js and "vaultPlainTag" in js and "vaultDecryptFail" in js)
+check("vault storage estimate + persistent + honest warning", all(k in js for k in ["navigator.storage.estimate","navigator.storage.persisted","navigator.storage.persist","vaultStorageUnknown","vaultStorageWarn"]))
+check("backup excludes vault body + vault package caps", "backupVaultNote" in html and "vaultExport" in js and "VAULT_MAX_IMPORT = 50*1024*1024" in js and "vaultImportTooBig" in js)
+check("vault demo profile blocked", "p.demo" in js and "vaultDemoNote" in js)
+check("vault delete confirm + profile/wipe cleanup", all(k in js for k in ["vaultDeleteConfirm","vaultDeleteProfile","vaultClearAll"]))
+check("vault XSS-safe name + text preview not executed", "title.textContent = m.name" in js and "pre.textContent" in js and "vaultTextPreview" in js)
+check("vault object URL revoked", "URL.revokeObjectURL" in js and "vaultRevokePreview" in js)
+check("vault preview image/pdf/text", all(k in js for k in ['startsWith("image/")','"application/pdf"',"createElement(\"iframe\")","createElement(\"img\")"]))
+check("vault linked to doc list + in-vault pill", "vaultFileId" in js and "docInVault" in js and "vaultLinkNew" in js)
+check("no OCR engine added", not re.search(r"tesseract|ocr\.js", html+js, re.I))
+check("comparison v1.4 updated", "v1.4 按比較實作" in (ROOT/"docs/COMPARISON.md").read_text(encoding="utf-8"))
+check("ocr doc v1.4 prototype noted", "v1.4 已做原型" in ocr)
+# vault pure logic in Node: extract whitelist + formatSize + vaultFileType from app.js
+vault_pure = (js[js.index("const VAULT_EXT_TYPES"):js.index("let vaultMetaCache")]
+  + js[js.index("function formatSize"):js.index("function vaultFileType")]
+  + js[js.index("function vaultFileType"):js.index("function vaultPasswordValue")])
+node_vault = subprocess.run(["node","-e", vault_pure + """
+const cases=[
+ [{name:"report.PDF",type:"application/pdf"},"application/pdf"],
+ [{name:"photo.jpg",type:"image/jpeg"},"image/jpeg"],
+ [{name:"note.txt",type:""},"text/plain"],
+ [{name:"evil.html",type:"text/html"},null],
+ [{name:"evil.svg",type:"image/svg+xml"},null],
+ [{name:"evil.exe",type:"application/pdf"},null],
+ [{name:"fake.pdf",type:"text/html"},null],
+ [{name:"noext",type:"application/pdf"},null]];
+console.log(cases.map(([f,want])=>vaultFileType(f)===want).join(","));
+console.log([formatSize(512),formatSize(1536),formatSize(5*1024*1024)].join("|"));
+"""], capture_output=True, text=True)
+check("vault file-type whitelist logic (node)", node_vault.stdout.splitlines()[0]=="true,true,true,true,true,true,true,true")
+check("vault formatSize logic (node)", "512 B|1.5 KB|5.0 MB" in node_vault.stdout)
+# chunked b64 round-trip on a large buffer (vault-sized)
+node_b64 = subprocess.run(["node","-e", helpers + """
+const big=new Uint8Array(300000); for(let i=0;i<big.length;i++) big[i]=i%251;
+const back=b64decode(b64encode(big));
+console.log(back.length===big.length && back[123456]===big[123456] && back[299999]===big[299999]);
+"""], capture_output=True, text=True)
+check("chunked b64 large round-trip", node_b64.stdout.strip()=="true")
+
 
 # secret scan
 alltext = html+js+readme
